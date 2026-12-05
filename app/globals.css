@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-mukta), system-ui, -apple-system, sans-serif;
+  --font-gurmukhi: var(--font-gurmukhi), var(--font-mukta), sans-serif;
+  --font-devanagari: var(--font-devanagari), var(--font-mukta), sans-serif;
+}
+
+html {
+  scroll-padding-top: 6.25rem;
+}
+
+body {
+  font-family: var(--font-mukta), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+.lang-pa {
+  font-family: var(--font-gurmukhi), var(--font-mukta), sans-serif;
+}
+
+.lang-hi {
+  font-family: var(--font-devanagari), var(--font-mukta), sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

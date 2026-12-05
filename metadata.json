@@ -1,0 +1,6 @@
+{
+  "name": "Lakish — Ward No. 32, Chandigarh",
+  "description": "Official candidate and public information website for Lakish (Shiromani Akali Dal), Ward No. 32 (Sectors 44 & 51), Municipal Corporation Chandigarh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

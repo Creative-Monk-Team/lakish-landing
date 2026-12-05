@@ -1,0 +1,275 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
+import type { PublicUpdateItem, SiteContent } from '@/lib/content';
+
+interface PublicUpdatesThreeColSectionProps {
+  content: SiteContent;
+  updateImages: Record<string, string>;
+}
+
+export default function PublicUpdatesThreeColSection({
+  content,
+  updateImages,
+}: PublicUpdatesThreeColSectionProps) {
+  const [selectedUpdate, setSelectedUpdate] = useState<PublicUpdateItem | null>(
+    null
+  );
+  const closeModalBtnRef = useRef<HTMLButtonElement | null>(null);
+  const scrollTrackRef = useRef<HTMLDivElement | null>(null);
+
+  function scrollCards(direction: 'left' | 'right') {
+    const el = scrollTrackRef.current;
+    if (!el) return;
+    const distance = Math.max(300, Math.round(el.clientWidth * 0.8));
+    el.scrollBy({
+      left: direction === 'left' ? -distance : distance,
+      behavior: 'smooth',
+    });
+  }
+
+  useEffect(() => {
+    if (!selectedUpdate) return;
+    closeModalBtnRef.current?.focus();
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setSelectedUpdate(null);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedUpdate]);
+
+  return (
+    <>
+      {/* 1. Public Updates & Civic Bulletins — Horizontal Scrollable Cards */}
+      <section
+        id="updates"
+        className="w-full bg-[#F3F3F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
+      >
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#CBD5E1] pb-7 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-[14px] font-extrabold tracking-wide text-[#19479B] sm:text-[15px]">
+                {content.updates.editionLabel} · {content.updates.kicker}
+              </p>
+              <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
+                {content.updates.heading}
+              </h2>
+            </div>
+
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between lg:items-center lg:gap-6">
+              <p className="max-w-[50ch] text-[16px] leading-[1.7] text-[#475569] sm:text-[17px]">
+                {content.updates.subheading}
+              </p>
+              <div className="flex items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollCards('left')}
+                  aria-label="Scroll updates left"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#10245C]/30 bg-white text-[#10245C] hover:bg-[#10245C] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                >
+                  <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCards('right')}
+                  aria-label="Scroll updates right"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#10245C]/30 bg-white text-[#10245C] hover:bg-[#10245C] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                >
+                  <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div
+            ref={scrollTrackRef}
+            className="mt-9 flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 lg:mt-11 lg:gap-7"
+          >
+            {content.updates.items.map((item) => {
+              const thumb = updateImages[item.imageKey];
+              return (
+                <article
+                  key={item.id}
+                  className="flex w-[84vw] max-w-[380px] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-[#CBD5E1] bg-white sm:w-[370px] lg:w-[410px]"
+                >
+                  {thumb && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedUpdate(item)}
+                      aria-label={item.headline}
+                      className="group relative block aspect-[16/10] w-full overflow-hidden border-b border-[#DCE2EA] bg-[#10245C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                    >
+                      <Image
+                        src={thumb}
+                        alt={item.headline}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 640px) 84vw, 410px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        referrerPolicy="no-referrer"
+                      />
+                    </button>
+                  )}
+
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <p className="text-[13px] font-extrabold text-[#19479B] sm:text-[14px]">
+                      <span>{item.date}</span>
+                      <span className="mx-2 text-[#94A3B8]" aria-hidden="true">
+                        ·
+                      </span>
+                      <span className="text-[#B45309]">{item.categoryLabel}</span>
+                    </p>
+
+                    <h3 className="mt-2.5 text-[20px] font-extrabold leading-[1.3] text-[#10245C] sm:text-[21px]">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedUpdate(item)}
+                        className="text-left hover:text-[#19479B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                      >
+                        {item.headline}
+                      </button>
+                    </h3>
+
+                    <p className="mt-3 flex-1 text-[15px] leading-[1.68] text-[#334155] sm:text-[16px]">
+                      {item.summary}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedUpdate(item)}
+                        className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-extrabold text-[#10245C] underline underline-offset-4 decoration-2 decoration-[#FF8A00] hover:text-[#19479B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                      >
+                        <span>{content.updates.readFullLabel}</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <span className="text-[13px] text-[#64748B]">
+                        {item.sourceNote}
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Dedicated Ward No. 32 Constituency Overview Band (Separated from Updates Sidebar) */}
+      <section className="w-full bg-[#10245C] text-white py-14 sm:py-16 lg:py-24 border-t-4 border-[#FF8A00]">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
+          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
+            <div className="lg:col-span-5">
+              <p className="text-[14px] font-extrabold tracking-wide text-[#FFB600] sm:text-[15px]">
+                {content.wardInfo.kicker}
+              </p>
+              <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-white leading-[1.14] text-balance">
+                {content.constituencyShort}
+              </h2>
+              <p className="mt-5 max-w-[52ch] text-[16px] leading-[1.72] text-[#EEF2F8] sm:text-[17px] lg:text-[18px]">
+                {content.wardInfo.subheading}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#sector-44-block"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#FF8A00] px-6 py-3 text-[15px] font-extrabold text-[#081735] hover:bg-[#FFB600] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Sector 44</span>
+                </a>
+                <a
+                  href="#sector-51-block"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#FFB600] px-6 py-3 text-[15px] font-extrabold text-[#081735] hover:bg-[#FF8A00] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Sector 51</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7">
+              <dl className="divide-y divide-white/20 border-t border-b border-white/25">
+                {content.about.facts.slice(1, 5).map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="grid grid-cols-1 gap-1.5 py-5 sm:grid-cols-[210px_1fr] sm:gap-6"
+                  >
+                    <dt className="text-[14px] font-extrabold text-[#FFB600] sm:text-[15px]">
+                      {fact.label}
+                    </dt>
+                    <dd className="text-[16px] leading-[1.65] text-white sm:text-[17px]">
+                      {fact.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Accessible Full Notice Reading Modal */}
+      {selectedUpdate && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="update-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#081735]/85 p-5"
+          onClick={() => setSelectedUpdate(null)}
+        >
+          <div
+            className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[4px] border-t-4 border-[#FF8A00] bg-white p-6 sm:p-9"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[#DCE2EA] pb-5">
+              <div>
+                <p className="text-[14px] font-extrabold text-[#19479B]">
+                  {selectedUpdate.categoryLabel} · {selectedUpdate.date}
+                </p>
+                <h3
+                  id="update-modal-title"
+                  className="mt-2 text-[24px] font-extrabold leading-snug text-[#10245C] sm:text-[26px]"
+                >
+                  {selectedUpdate.headline}
+                </h3>
+              </div>
+              <button
+                ref={closeModalBtnRef}
+                type="button"
+                onClick={() => setSelectedUpdate(null)}
+                aria-label={content.updates.closeLabel}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-[#CBD5E1] text-[#10245C] hover:bg-[#F3F3F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="mt-6 space-y-5 text-[16px] leading-[1.72] text-[#1E293B] sm:text-[17px]">
+              {selectedUpdate.body.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DCE2EA] pt-5">
+              <p className="text-[14px] font-medium text-[#475569]">
+                {selectedUpdate.sourceNote}
+              </p>
+              <button
+                type="button"
+                onClick={() => setSelectedUpdate(null)}
+                className="min-h-[44px] rounded-[4px] bg-[#10245C] px-6 py-2.5 text-[14px] font-extrabold text-white hover:bg-[#19479B] transition-colors"
+              >
+                {content.updates.closeLabel}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}

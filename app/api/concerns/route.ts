@@ -1,0 +1,438 @@
+import { NextRequest, NextResponse } from 'next/server';
+import crypto from 'node:crypto';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
+
+interface ConcernPayload {
+  name?: unknown;
+  contact?: unknown;
+  locality?: unknown;
+  category?: unknown;
+  message?: unknown;
+  consent?: unknown;
+  language?: unknown;
+  website?: unknown; // Invisible anti-spam honeypot field
+}
+
+interface StoredConcern {
+  referenceId: string;
+  name: string;
+  contact: string;
+  locality: string;
+  category: string;
+  message: string;
+  language: string;
+  submittedAt: string;
+  dedupeHash: string;
+  createdAtMs: number;
+}
+
+const VALID_LOCALITIES = new Set([
+  'sector-44',
+  'sector-51',
+  'ward-32-general',
+]);
+
+const VALID_CATEGORIES = new Set([
+  'roads',
+  'water',
+  'drainage',
+  'sanitation',
+  'parks-lights',
+  'parking',
+  'other',
+]);
+
+const VALID_LANGUAGES = new Set(['en', 'hi', 'pa']);
+
+const MAX_BODY_BYTES = 16 * 1024; // 16 KB ceiling
+const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const DEDUPE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+
+const recentSubmissions: StoredConcern[] = [];
+const rateLimitBuckets = new Map<string, number[]>();
+
+const NO_STORE_HEADERS = {
+  'Cache-Control': 'no-store, no-cache, must-revalidate',
+};
+
+function stripControlChars(input: string): string {
+  return input.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+}
+
+function sanitizeString(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return '';
+  return stripControlChars(value).replace(/\s+/g, ' ').trim().slice(0, maxLength);
+}
+
+function sanitizeMultiline(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return '';
+  return stripControlChars(value).trim().slice(0, maxLength);
+}
+
+function isValidContact(contact: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const digitsOnly = contact.replace(/[\s\-()+]/g, '');
+  const indianMobileRegex = /^(?:91|0)?[6-9]\d{9}$/;
+  return emailRegex.test(contact) || indianMobileRegex.test(digitsOnly);
+}
+
+function getClientIp(req: NextRequest): string {
+  const forwarded = req.headers.get('x-forwarded-for');
+  if (forwarded) {
+    const firstIp = forwarded.split(',')[0]?.trim();
+    if (firstIp) return firstIp;
+  }
+  return req.headers.get('x-real-ip')?.trim() || 'unknown';
+}
+
+function isOriginAllowed(req: NextRequest): boolean {
+  const origin = req.headers.get('origin');
+  if (!origin) return true; // Non-browser/same-origin requests without Origin header
+
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = (
+      req.headers.get('x-forwarded-host') ||
+      req.headers.get('host') ||
+      ''
+    )
+      .split(',')[0]
+      ?.trim()
+      .toLowerCase();
+
+    if (requestHost && originHost === requestHost) {
+      return true;
+    }
+
+    const allowedHosts = new Set(['lakish.net', 'www.lakish.net']);
+    const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+    if (configuredSiteUrl) {
+      try {
+        allowedHosts.add(new URL(configuredSiteUrl).host.toLowerCase());
+      } catch {
+        // Ignore malformed optional env URL
+      }
+    }
+    const vercelUrl = process.env.VERCEL_URL?.trim();
+    if (vercelUrl) {
+      allowedHosts.add(vercelUrl.replace(/^https?:\/\//i, '').toLowerCase());
+    }
+
+    return allowedHosts.has(originHost);
+  } catch {
+    return false;
+  }
+}
+
+function parseSafeWebhookUrl(rawUrl: string | undefined): string | null {
+  if (!rawUrl) return null;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host.endsWith('.local') ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.') ||
+      host.startsWith('169.254.')
+    ) {
+      return null;
+    }
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+function checkRateLimit(clientKey: string, now: number): {
+  allowed: boolean;
+  retryAfterSeconds: number;
+} {
+  // Prune old buckets periodically to cap memory usage
+  if (rateLimitBuckets.size > 500) {
+    for (const [key, timestamps] of rateLimitBuckets.entries()) {
+      const active = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+      if (active.length === 0) {
+        rateLimitBuckets.delete(key);
+      } else {
+        rateLimitBuckets.set(key, active);
+      }
+    }
+  }
+
+  const existing = rateLimitBuckets.get(clientKey) ?? [];
+  const recent = existing.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    const oldest = recent[0] ?? now;
+    const retryAfterSeconds = Math.max(
+      1,
+      Math.ceil((RATE_LIMIT_WINDOW_MS - (now - oldest)) / 1000)
+    );
+    rateLimitBuckets.set(clientKey, recent);
+    return { allowed: false, retryAfterSeconds };
+  }
+
+  recent.push(now);
+  rateLimitBuckets.set(clientKey, recent);
+  return { allowed: true, retryAfterSeconds: 0 };
+}
+
+export async function GET() {
+  return NextResponse.json(
+    { ok: false, error: 'Method not allowed.' },
+    {
+      status: 405,
+      headers: {
+        ...NO_STORE_HEADERS,
+        Allow: 'POST',
+      },
+    }
+  );
+}
+
+export async function POST(req: NextRequest) {
+  if (!isOriginAllowed(req)) {
+    return NextResponse.json(
+      { ok: false, error: 'Forbidden request origin.' },
+      { status: 403, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  const contentType = req.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return NextResponse.json(
+      { ok: false, error: 'Content-Type must be application/json.' },
+      { status: 415, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  const contentLengthHeader = req.headers.get('content-length');
+  if (contentLengthHeader) {
+    const declaredLength = Number(contentLengthHeader);
+    if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
+      return NextResponse.json(
+        { ok: false, error: 'Request payload is too large.' },
+        { status: 413, headers: NO_STORE_HEADERS }
+      );
+    }
+  }
+
+  let rawText: string;
+  try {
+    rawText = await req.text();
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: 'Invalid request payload.' },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  if (Buffer.byteLength(rawText, 'utf8') > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      { ok: false, error: 'Request payload is too large.' },
+      { status: 413, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  let body: ConcernPayload;
+  try {
+    body = JSON.parse(rawText) as ConcernPayload;
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      throw new Error('Malformed JSON object');
+    }
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: 'Invalid request payload.' },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  // Anti-spam honeypot check
+  const honeypot = sanitizeString(body.website, 100);
+  if (honeypot.length > 0) {
+    return NextResponse.json(
+      { ok: false, error: 'Submission rejected.' },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  const now = Date.now();
+  const clientIp = getClientIp(req);
+  const rateCheck = checkRateLimit(clientIp, now);
+  if (!rateCheck.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: 'Too many submissions. Please wait before submitting again.',
+      },
+      {
+        status: 429,
+        headers: {
+          ...NO_STORE_HEADERS,
+          'Retry-After': String(rateCheck.retryAfterSeconds),
+        },
+      }
+    );
+  }
+
+  const name = sanitizeString(body.name, 100);
+  const contact = sanitizeString(body.contact, 120);
+  const locality = sanitizeString(body.locality, 40);
+  const category = sanitizeString(body.category, 40);
+  const message = sanitizeMultiline(body.message, 1000);
+  const consent = body.consent === true;
+  const rawLang = sanitizeString(body.language, 10).toLowerCase();
+  const language = VALID_LANGUAGES.has(rawLang) ? rawLang : 'en';
+
+  const fieldErrors: Record<string, string> = {};
+
+  if (name.length < 2) {
+    fieldErrors.name = 'nameRequired';
+  }
+  if (!contact) {
+    fieldErrors.contact = 'contactRequired';
+  } else if (!isValidContact(contact)) {
+    fieldErrors.contact = 'contactInvalid';
+  }
+  if (!VALID_LOCALITIES.has(locality)) {
+    fieldErrors.locality = 'invalidLocality';
+  }
+  if (!VALID_CATEGORIES.has(category)) {
+    fieldErrors.category = 'invalidCategory';
+  }
+  if (!message) {
+    fieldErrors.message = 'messageRequired';
+  } else if (message.length < 15) {
+    fieldErrors.message = 'messageShort';
+  }
+  if (!consent) {
+    fieldErrors.consent = 'consentRequired';
+  }
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return NextResponse.json(
+      { ok: false, fieldErrors },
+      { status: 400, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  // Deduplicate identical submissions within 10 minutes
+  const dedupeHash = crypto
+    .createHash('sha256')
+    .update(`${contact.toLowerCase()}|${locality}|${category}|${message.toLowerCase()}`)
+    .digest('hex');
+
+  const duplicate = recentSubmissions.find(
+    (entry) =>
+      entry.dedupeHash === dedupeHash && now - entry.createdAtMs < DEDUPE_WINDOW_MS
+  );
+
+  if (duplicate) {
+    return NextResponse.json(
+      {
+        ok: true,
+        referenceId: duplicate.referenceId,
+        submittedAt: duplicate.submittedAt,
+        deduplicated: true,
+      },
+      { status: 200, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  const randomSuffix = crypto.randomBytes(3).toString('hex').toUpperCase();
+  const referenceId = `W32-${new Date().getFullYear()}-${randomSuffix}`;
+  const submittedAt = new Date().toISOString();
+
+  const record: StoredConcern = {
+    referenceId,
+    name,
+    contact,
+    locality,
+    category,
+    message,
+    language,
+    submittedAt,
+    dedupeHash,
+    createdAtMs: now,
+  };
+
+  // Optional durable intake forwarding for Vercel stateless serverless functions
+  const webhookUrl = parseSafeWebhookUrl(process.env.CONCERN_WEBHOOK_URL);
+  let persisted = false;
+
+  if (webhookUrl) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const headers: Record<string, string> = {
+        'Content-Type': 'application/json',
+      };
+      const webhookSecret = process.env.CONCERN_WEBHOOK_SECRET?.trim();
+      if (webhookSecret) {
+        headers.Authorization = `Bearer ${webhookSecret}`;
+      }
+
+      const webhookResponse = await fetch(webhookUrl, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          referenceId,
+          name,
+          contact,
+          locality,
+          category,
+          message,
+          language,
+          submittedAt,
+          ward: 'Ward No. 32, Chandigarh',
+        }),
+        signal: controller.signal,
+      });
+
+      if (!webhookResponse.ok) {
+        return NextResponse.json(
+          {
+            ok: false,
+            error:
+              'Unable to deliver your submission right now. Please try again shortly.',
+          },
+          { status: 502, headers: NO_STORE_HEADERS }
+        );
+      }
+      persisted = true;
+    } catch {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            'Unable to reach the submission intake service right now. Please try again shortly.',
+        },
+        { status: 502, headers: NO_STORE_HEADERS }
+      );
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  recentSubmissions.unshift(record);
+  if (recentSubmissions.length > 200) {
+    recentSubmissions.length = 200;
+  }
+
+  return NextResponse.json(
+    {
+      ok: true,
+      referenceId,
+      submittedAt,
+      persisted,
+    },
+    { status: 201, headers: NO_STORE_HEADERS }
+  );
+}
