@@ -12,16 +12,19 @@ import {
   MapPin,
   X,
 } from 'lucide-react';
-import type { PublicUpdateItem, SiteContent } from '@/lib/content';
+import type { LanguageCode, PublicUpdateItem, SiteContent } from '@/lib/content';
+import { UI_STRINGS } from '@/lib/ui-strings';
 
 interface PublicUpdatesThreeColSectionProps {
   content: SiteContent;
+  language: LanguageCode;
   updateImages: Record<string, string>;
   onSelectLocalityForConcern?: (localityId: 'sector-44' | 'sector-51') => void;
 }
 
 export default function PublicUpdatesThreeColSection({
   content,
+  language,
   updateImages,
   onSelectLocalityForConcern,
 }: PublicUpdatesThreeColSectionProps) {
@@ -229,6 +232,18 @@ export default function PublicUpdatesThreeColSection({
                   </a>
                 </div>
 
+                {/* Live map of the sector (no API key needed; loads only when scrolled near) */}
+                <div className="relative h-[240px] w-full bg-[#EEF2F7] sm:h-[280px]">
+                  <iframe
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(locality.name)}&z=15&output=embed&hl=${language}`}
+                    title={UI_STRINGS[language].sectorMapTitle(locality.sectorNumber)}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="absolute inset-0 h-full w-full border-0"
+                  />
+                </div>
+
+                {locality.rows.length > 0 && (
                 <dl className="flex-1 divide-y divide-[#E2E8F0] px-6 sm:px-8">
                   {locality.rows.map((row) => (
                     <div key={row.label} className="py-4">
@@ -241,8 +256,9 @@ export default function PublicUpdatesThreeColSection({
                     </div>
                   ))}
                 </dl>
+                )}
 
-                <div className="border-t border-[#E2E8F0] bg-[#FFF9F3] px-6 py-4 sm:px-8">
+                <div className="mt-auto border-t border-[#E2E8F0] bg-[#FFF9F3] px-6 py-4 sm:px-8">
                   <button
                     type="button"
                     onClick={() => onSelectLocalityForConcern?.(locality.id)}

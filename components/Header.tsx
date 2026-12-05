@@ -13,10 +13,10 @@ interface HeaderProps {
   bjpLogo: string | null;
 }
 
-const LANGUAGES: Array<{ code: LanguageCode; label: string }> = [
-  { code: 'en', label: 'English' },
-  { code: 'hi', label: 'हिन्दी' },
-  { code: 'pa', label: 'ਪੰਜਾਬੀ' },
+const LANGUAGES: Array<{ code: LanguageCode; label: string; short: string }> = [
+  { code: 'en', label: 'English', short: 'EN' },
+  { code: 'hi', label: 'हिन्दी', short: 'हिं' },
+  { code: 'pa', label: 'ਪੰਜਾਬੀ', short: 'ਪੰ' },
 ];
 
 export default function Header({
@@ -214,7 +214,29 @@ export default function Header({
           </nav>
 
           {/* Clean Single Action CTA + Accessible Mobile Menu Button */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 sm:gap-3">
+            {/* Compact language picker, always visible on phones and tablets */}
+            <div className="relative hidden rounded-[4px] min-[372px]:inline-flex lg:hidden has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-[#10245C]">
+              <span
+                className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#FF6B00]/45 bg-[#FFF4EA] text-[14px] font-extrabold text-[#C2410C]"
+                aria-hidden="true"
+              >
+                {LANGUAGES.find((l) => l.code === language)?.short}
+              </span>
+              <select
+                value={language}
+                onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
+                aria-label={content.utilityBar.languageLabel}
+                className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
+              >
+                {LANGUAGES.map((lang) => (
+                  <option key={lang.code} value={lang.code}>
+                    {lang.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <a
               href="#concern"
               className="hidden xl:inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-[#FF6B00] px-5 py-2.5 text-[14px] font-extrabold text-white shadow-xs hover:bg-[#E05A00] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"

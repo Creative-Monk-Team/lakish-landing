@@ -413,24 +413,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           name: 'Sector 44, Chandigarh',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+44,+Chandigarh',
           mapLabel: 'View on Google Maps',
-          rows: [
-            {
-              label: 'Municipal information',
-              value: 'Verified details will be published here soon.',
-            },
-            {
-              label: 'Public facilities',
-              value: 'Verified details will be published here soon.',
-            },
-            {
-              label: 'Community spaces',
-              value: 'Verified details will be published here soon.',
-            },
-            {
-              label: 'Relevant civic information',
-              value: 'Verified details will be published here soon.',
-            },
-          ],
+          rows: [],
           tellUsLabel: 'Know something we should add? Tell us.',
         },
         {
@@ -440,24 +423,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           name: 'Sector 51, Chandigarh',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+51,+Chandigarh',
           mapLabel: 'View on Google Maps',
-          rows: [
-            {
-              label: 'Municipal information',
-              value: 'Verified details will be published here soon.',
-            },
-            {
-              label: 'Residential communities',
-              value: 'Verified details will be published here soon.',
-            },
-            {
-              label: 'Public facilities',
-              value: 'Verified details will be published here soon.',
-            },
-            {
-              label: 'Relevant civic information',
-              value: 'Verified details will be published here soon.',
-            },
-          ],
+          rows: [],
           tellUsLabel: 'Know something we should add? Tell us.',
         },
       ],
@@ -950,24 +916,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           name: 'ਸੈਕਟਰ 44, ਚੰਡੀਗੜ੍ਹ',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+44,+Chandigarh',
           mapLabel: 'ਗੂਗਲ ਮੈਪਸ ’ਤੇ ਵੇਖੋ',
-          rows: [
-            {
-              label: 'ਨਗਰ ਨਿਗਮ ਜਾਣਕਾਰੀ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-            {
-              label: 'ਜਨਤਕ ਸਹੂਲਤਾਂ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-            {
-              label: 'ਭਾਈਚਾਰਕ ਥਾਵਾਂ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-            {
-              label: 'ਸੰਬੰਧਿਤ ਨਾਗਰਿਕ ਜਾਣਕਾਰੀ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-          ],
+          rows: [],
           tellUsLabel: 'ਕੋਈ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਕਰਵਾਉਣੀ ਹੈ? ਸਾਨੂੰ ਦੱਸੋ।',
         },
         {
@@ -977,24 +926,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           name: 'ਸੈਕਟਰ 51, ਚੰਡੀਗੜ੍ਹ',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+51,+Chandigarh',
           mapLabel: 'ਗੂਗਲ ਮੈਪਸ ’ਤੇ ਵੇਖੋ',
-          rows: [
-            {
-              label: 'ਨਗਰ ਨਿਗਮ ਜਾਣਕਾਰੀ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-            {
-              label: 'ਰਿਹਾਇਸ਼ੀ ਭਾਈਚਾਰੇ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-            {
-              label: 'ਜਨਤਕ ਸਹੂਲਤਾਂ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-            {
-              label: 'ਸੰਬੰਧਿਤ ਨਾਗਰਿਕ ਜਾਣਕਾਰੀ',
-              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
-            },
-          ],
+          rows: [],
           tellUsLabel: 'ਕੋਈ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਕਰਵਾਉਣੀ ਹੈ? ਸਾਨੂੰ ਦੱਸੋ।',
         },
       ],
@@ -1464,24 +1396,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           name: 'सेक्टर 44, चंडीगढ़',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+44,+Chandigarh',
           mapLabel: 'गूगल मैप्स पर देखें',
-          rows: [
-            {
-              label: 'नगर निगम जानकारी',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-            {
-              label: 'सार्वजनिक सुविधाएँ',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-            {
-              label: 'सामुदायिक स्थान',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-            {
-              label: 'संबंधित नागरिक जानकारी',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-          ],
+          rows: [],
           tellUsLabel: 'कुछ ऐसा जानते हैं जो हमें जोड़ना चाहिए? हमें बताएं।',
         },
         {
@@ -1491,24 +1406,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           name: 'सेक्टर 51, चंडीगढ़',
           mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+51,+Chandigarh',
           mapLabel: 'गूगल मैप्स पर देखें',
-          rows: [
-            {
-              label: 'नगर निगम जानकारी',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-            {
-              label: 'आवासीय समुदाय',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-            {
-              label: 'सार्वजनिक सुविधाएँ',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-            {
-              label: 'संबंधित नागरिक जानकारी',
-              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
-            },
-          ],
+          rows: [],
           tellUsLabel: 'कुछ ऐसा जानते हैं जो हमें जोड़ना चाहिए? हमें बताएं।',
         },
       ],

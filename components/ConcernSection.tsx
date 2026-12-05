@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { CheckCircle2, Lock, Send, AlertCircle, Clock } from 'lucide-react';
+import { CheckCircle2, Lock, Send, AlertCircle, Clock, Copy, Check } from 'lucide-react';
 import {
   CONCERN_CONSTRAINTS,
   type ConcernCategory,
@@ -11,6 +11,8 @@ import {
 import type { LanguageCode, SiteContent } from '@/lib/content';
 import { LEADS_SUBMIT_URL } from '@/lib/leads-api';
 import CaptchaWidget, { type CaptchaHandle } from '@/components/CaptchaWidget';
+import { UI_STRINGS } from '@/lib/ui-strings';
+import ShareWhatsAppLink from '@/components/ShareWhatsAppLink';
 
 interface ConcernSectionProps {
   content: SiteContent;
@@ -46,6 +48,19 @@ export default function ConcernSection({
   const [submitted, setSubmitted] = useState(false);
   const [savedReferenceId, setSavedReferenceId] = useState<string | null>(null);
   const captchaRef = useRef<CaptchaHandle>(null);
+  const [copied, setCopied] = useState(false);
+  const ui = UI_STRINGS[language];
+
+  async function copyReferenceId() {
+    if (!savedReferenceId) return;
+    try {
+      await navigator.clipboard.writeText(savedReferenceId);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard can be blocked; the ID stays visible to copy by hand.
+    }
+  }
 
   const locality = selectedLocality || 'sector-44';
   const formText = content.concern.form;
@@ -321,15 +336,29 @@ export default function ConcernSection({
                     </p>
 
                     {savedReferenceId && (
-                      <div className="mt-5 inline-flex items-center gap-2 rounded-[4px] border border-[#FDBA74] bg-white px-4 py-2 text-[14px] font-extrabold text-[#10245C]">
-                        <span>Reference ID:</span>
-                        <span className="font-mono tracking-wider text-[#C2410C]">
-                          {savedReferenceId}
-                        </span>
+                      <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
+                        <div className="inline-flex items-center gap-2 rounded-[4px] border border-[#FDBA74] bg-white px-4 py-2 text-[14px] font-extrabold text-[#10245C]">
+                          <span>Reference ID:</span>
+                          <span className="font-mono tracking-wider text-[#C2410C]">
+                            {savedReferenceId}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={copyReferenceId}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[4px] border border-[#10245C]/25 bg-white px-3 py-2 text-[13.5px] font-extrabold text-[#10245C] hover:border-[#10245C] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                        >
+                          {copied ? (
+                            <Check className="h-4 w-4 text-[#15803D]" aria-hidden="true" />
+                          ) : (
+                            <Copy className="h-4 w-4" aria-hidden="true" />
+                          )}
+                          <span aria-live="polite">{copied ? ui.copied : ui.copyReference}</span>
+                        </button>
                       </div>
                     )}
 
-                    <div className="mt-8">
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                       <button
                         type="button"
                         onClick={() => {
@@ -340,6 +369,7 @@ export default function ConcernSection({
                       >
                         {formText.resetLabel}
                       </button>
+                      <ShareWhatsAppLink language={language} className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[4px] border border-[#138808]/40 bg-white px-6 py-3.5 text-[15px] font-extrabold text-[#0F6B06] hover:border-[#138808] hover:bg-[#F0FDF4] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]" />
                     </div>
                   </div>
                 ) : (

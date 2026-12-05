@@ -13,6 +13,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { LanguageCode, SiteContent } from '@/lib/content';
+import { UI_STRINGS } from '@/lib/ui-strings';
+import ShareWhatsAppLink from '@/components/ShareWhatsAppLink';
 
 interface VotingFaqContactSectionsProps {
   content: SiteContent;
@@ -371,13 +373,16 @@ export default function VotingFaqContactSections({
             <p className="max-w-[60ch] text-[15px] leading-[1.65] text-[#EEF2F8]">
               {content.contact.channelsNote}
             </p>
-            <a
-              href="#concern"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[4px] bg-[#FF6B00] px-7 py-3 text-[15px] font-extrabold text-white hover:bg-[#E05A00] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <span>{content.contact.directConcernCta}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <ShareWhatsAppLink language={language} className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[4px] border border-white/40 px-6 py-3 text-[15px] font-extrabold text-white hover:bg-white/10 transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
+              <a
+                href="#concern"
+                className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[4px] bg-[#FF6B00] px-7 py-3 text-[15px] font-extrabold text-white hover:bg-[#E05A00] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <span>{content.contact.directConcernCta}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>

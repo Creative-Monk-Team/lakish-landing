@@ -20,6 +20,7 @@ import GalleryMediaSection from './GalleryMediaSection';
 import ConcernSection from './ConcernSection';
 import VotingFaqContactSections from './VotingFaqContactSections';
 import Footer from './Footer';
+import SiteEnhancements from './SiteEnhancements';
 
 interface LandingPageClientProps {
   assets: SiteAssetManifest;
@@ -132,6 +133,7 @@ export default function LandingPageClient({ assets }: LandingPageClientProps) {
         {/* Public Updates & Ward No. 32 Constituency Overview */}
         <PublicUpdatesThreeColSection
           content={content}
+          language={language}
           updateImages={assets.updateImages}
           onSelectLocalityForConcern={handleSelectLocalityForConcern}
         />
@@ -168,6 +170,8 @@ export default function LandingPageClient({ assets }: LandingPageClientProps) {
         partyLogo={assets.partyLogo}
         bjpLogo={assets.bjpLogo}
       />
+
+      <SiteEnhancements language={language} concernCtaLabel={content.hero.primaryCta} />
     </div>
   );
 }
