@@ -9,11 +9,13 @@ export interface CivicPriorityItem {
 
 export interface LocalityDossier {
   id: 'sector-44' | 'sector-51';
+  sectorLabel: string;
+  sectorNumber: string;
   name: string;
-  subhead: string;
-  overview: string;
+  mapUrl: string;
+  mapLabel: string;
   rows: Array<{ label: string; value: string }>;
-  ctaLabel: string;
+  tellUsLabel: string;
 }
 
 export interface PublicUpdateItem {
@@ -102,6 +104,12 @@ export interface SiteContent {
     heading: string;
     subheading: string;
     localities: LocalityDossier[];
+    boundaryMapTitle: string;
+    boundaryMapBody: string;
+    officialResourcesTitle: string;
+    officialResourceName: string;
+    officialResourceDescription: string;
+    officialResourceUrl: string;
   };
   concern: {
     kicker: string;
@@ -392,63 +400,73 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     },
     wardInfo: {
       kicker: 'Know Your Ward',
-      heading: 'Two Sectors, Shared Civic Needs',
+      heading: 'Ward No. 32: Sector 44 & Sector 51',
       subheading:
-        'Ward No. 32 of the Municipal Corporation Chandigarh encompasses Sector 44 and Sector 51, each with distinct residential layouts and civic requirements.',
+        'A guide to the two sectors that make up the ward. We publish only verified municipal information and avoid estimates; sections still being compiled say so.',
       localities: [
         {
           id: 'sector-44',
+          sectorLabel: 'Sector',
+          sectorNumber: '44',
           name: 'Sector 44, Chandigarh',
-          subhead: 'Established Residential Pockets, Markets & Institutional Facilities',
-          overview:
-            'Sector 44 is an established southern Chandigarh sector combining independent residential houses, cooperative flats, active neighbourhood markets, schools, and community parks.',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+44,+Chandigarh',
+          mapLabel: 'View on Google Maps',
           rows: [
             {
-              label: 'Residential Character',
-              value: 'Mix of plotted independent houses, Chandigarh Housing Board (CHB) units, and multi-storey society blocks.',
+              label: 'Municipal information',
+              value: 'Verified details will be published here soon.',
             },
             {
-              label: 'Key Public Spaces',
-              value: 'Sector 44 main and inner markets, neighbourhood green belts, community centre, and educational institutions.',
+              label: 'Public facilities',
+              value: 'Verified details will be published here soon.',
             },
             {
-              label: 'Priority Municipal Needs',
-              value: 'Internal lane recarpeting, market parking organisation, park maintenance, and timely stormwater drain desilting.',
+              label: 'Community spaces',
+              value: 'Verified details will be published here soon.',
             },
             {
-              label: 'Municipal Jurisdiction',
-              value: 'Ward No. 32 · Municipal Corporation Chandigarh (MCC).',
+              label: 'Relevant civic information',
+              value: 'Verified details will be published here soon.',
             },
           ],
-          ctaLabel: 'Share a Sector 44 Concern',
+          tellUsLabel: 'Know something we should add? Tell us.',
         },
         {
           id: 'sector-51',
+          sectorLabel: 'Sector',
+          sectorNumber: '51',
           name: 'Sector 51, Chandigarh',
-          subhead: 'Cooperative Housing Societies, Growing Families & Shared Amenities',
-          overview:
-            'Sector 51 is primarily known for its planned Chandigarh Housing Board complexes and cooperative group housing societies, requiring dependable shared infrastructure and maintenance.',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+51,+Chandigarh',
+          mapLabel: 'View on Google Maps',
           rows: [
             {
-              label: 'Residential Character',
-              value: 'Dense clusters of cooperative group housing societies and CHB residential flats serving working families and senior citizens.',
+              label: 'Municipal information',
+              value: 'Verified details will be published here soon.',
             },
             {
-              label: 'Key Public Spaces',
-              value: 'Society-adjacent parks, local shopping booths, internal approach roads, and shared community spaces.',
+              label: 'Residential communities',
+              value: 'Verified details will be published here soon.',
             },
             {
-              label: 'Priority Municipal Needs',
-              value: 'Water pressure consistency for upper floors, structured visitor parking, LED streetlighting, and reliable waste collection.',
+              label: 'Public facilities',
+              value: 'Verified details will be published here soon.',
             },
             {
-              label: 'Municipal Jurisdiction',
-              value: 'Ward No. 32 · Municipal Corporation Chandigarh (MCC).',
+              label: 'Relevant civic information',
+              value: 'Verified details will be published here soon.',
             },
           ],
-          ctaLabel: 'Share a Sector 51 Concern',
+          tellUsLabel: 'Know something we should add? Tell us.',
         },
       ],
+      boundaryMapTitle: 'Ward boundary map',
+      boundaryMapBody:
+        'An interactive boundary map will be added once the official ward delimitation data is verified. Until then, use the sector links above for locations.',
+      officialResourcesTitle: 'Official civic resources',
+      officialResourceName: 'Municipal Corporation Chandigarh',
+      officialResourceDescription:
+        'Official portal for municipal services and notices.',
+      officialResourceUrl: 'https://mcchandigarh.gov.in/',
     },
     concern: {
       kicker: 'Resident Voice',
@@ -917,63 +935,73 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     },
     wardInfo: {
       kicker: 'ਆਪਣੇ ਵਾਰਡ ਨੂੰ ਜਾਣੋ',
-      heading: 'ਦੋ ਸੈਕਟਰ, ਸਾਂਝੀਆਂ ਨਾਗਰਿਕ ਲੋੜਾਂ',
+      heading: 'ਵਾਰਡ ਨੰ. 32: ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51',
       subheading:
-        'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਦੇ ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਸ਼ਾਮਲ ਹਨ।',
+        'ਵਾਰਡ ਬਣਾਉਣ ਵਾਲੇ ਦੋਵੇਂ ਸੈਕਟਰਾਂ ਲਈ ਜਾਣਕਾਰੀ। ਅਸੀਂ ਸਿਰਫ਼ ਪ੍ਰਮਾਣਿਤ ਨਗਰ ਨਿਗਮ ਜਾਣਕਾਰੀ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਦੇ ਹਾਂ ਅਤੇ ਅੰਦਾਜ਼ਿਆਂ ਤੋਂ ਬਚਦੇ ਹਾਂ; ਜਿਹੜੇ ਭਾਗ ਅਜੇ ਤਿਆਰ ਹੋ ਰਹੇ ਹਨ, ਉੱਥੇ ਇਸ ਬਾਰੇ ਦੱਸਿਆ ਗਿਆ ਹੈ।',
       localities: [
         {
           id: 'sector-44',
+          sectorLabel: 'ਸੈਕਟਰ',
+          sectorNumber: '44',
           name: 'ਸੈਕਟਰ 44, ਚੰਡੀਗੜ੍ਹ',
-          subhead: 'ਰਿਹਾਇਸ਼ੀ ਇਲਾਕੇ, ਬਜ਼ਾਰ ਅਤੇ ਭਾਈਚਾਰਕ ਸਹੂਲਤਾਂ',
-          overview:
-            'ਸੈਕਟਰ 44 ਦੱਖਣੀ ਚੰਡੀਗੜ੍ਹ ਦਾ ਪ੍ਰਮੁੱਖ ਸੈਕਟਰ ਹੈ ਜਿੱਥੇ ਸੁਤੰਤਰ ਘਰ, ਸੁਸਾਇਟੀ ਫਲੈਟ, ਬਜ਼ਾਰ, ਸਕੂਲ ਅਤੇ ਪਾਰਕ ਹਨ।',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+44,+Chandigarh',
+          mapLabel: 'ਗੂਗਲ ਮੈਪਸ ’ਤੇ ਵੇਖੋ',
           rows: [
             {
-              label: 'ਰਿਹਾਇਸ਼ੀ ਖੇਤਰ',
-              value: 'ਪਲਾਟਡ ਘਰ, CHB ਮਕਾਨ ਅਤੇ ਕੋਆਪਰੇਟਿਵ ਸੁਸਾਇਟੀ ਬਲਾਕ।',
+              label: 'ਨਗਰ ਨਿਗਮ ਜਾਣਕਾਰੀ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
             {
-              label: 'ਮੁੱਖ ਜਨਤਕ ਥਾਵਾਂ',
-              value: 'ਸੈਕਟਰ 44 ਬਜ਼ਾਰ, ਹਰੇ ਪਾਰਕ, ਕਮਿਊਨਿਟੀ ਸੈਂਟਰ ਅਤੇ ਵਿੱਦਿਅਕ ਅਦਾਰੇ।',
+              label: 'ਜਨਤਕ ਸਹੂਲਤਾਂ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
             {
-              label: 'ਮੁੱਖ ਮਿਊਂਸਪਲ ਲੋੜਾਂ',
-              value: 'ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਦੀ ਮੁਰੰਮਤ, ਬਜ਼ਾਰ ਪਾਰਕਿੰਗ, ਪਾਰਕਾਂ ਦੀ ਸਾਂਭ-ਸੰਭਾਲ ਅਤੇ ਡਰੇਨ ਸਫ਼ਾਈ।',
+              label: 'ਭਾਈਚਾਰਕ ਥਾਵਾਂ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
             {
-              label: 'ਨਗਰ ਨਿਗਮ ਖੇਤਰ',
-              value: 'ਵਾਰਡ ਨੰ. 32 · ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ (MCC)।',
+              label: 'ਸੰਬੰਧਿਤ ਨਾਗਰਿਕ ਜਾਣਕਾਰੀ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
           ],
-          ctaLabel: 'ਸੈਕਟਰ 44 ਦੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ',
+          tellUsLabel: 'ਕੋਈ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਕਰਵਾਉਣੀ ਹੈ? ਸਾਨੂੰ ਦੱਸੋ।',
         },
         {
           id: 'sector-51',
+          sectorLabel: 'ਸੈਕਟਰ',
+          sectorNumber: '51',
           name: 'ਸੈਕਟਰ 51, ਚੰਡੀਗੜ੍ਹ',
-          subhead: 'ਕੋਆਪਰੇਟਿਵ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਅਤੇ ਸਾਂਝੀਆਂ ਸਹੂਲਤਾਂ',
-          overview:
-            'ਸੈਕਟਰ 51 ਮੁੱਖ ਤੌਰ ’ਤੇ CHB ਕੰਪਲੈਕਸਾਂ ਅਤੇ ਕੋਆਪਰੇਟਿਵ ਗਰੁੱਪ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਲਈ ਜਾਣਿਆ ਜਾਂਦਾ ਹੈ।',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+51,+Chandigarh',
+          mapLabel: 'ਗੂਗਲ ਮੈਪਸ ’ਤੇ ਵੇਖੋ',
           rows: [
             {
-              label: 'ਰਿਹਾਇਸ਼ੀ ਖੇਤਰ',
-              value: 'ਕੋਆਪਰੇਟਿਵ ਗਰੁੱਪ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਅਤੇ CHB ਰਿਹਾਇਸ਼ੀ ਫਲੈਟ।',
+              label: 'ਨਗਰ ਨਿਗਮ ਜਾਣਕਾਰੀ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
             {
-              label: 'ਮੁੱਖ ਜਨਤਕ ਥਾਵਾਂ',
-              value: 'ਸੁਸਾਇਟੀ ਪਾਰਕ, ਸਥਾਨਕ ਸ਼ਾਪਿੰਗ ਬੂਥ, ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਅਤੇ ਸਾਂਝੀਆਂ ਥਾਵਾਂ।',
+              label: 'ਰਿਹਾਇਸ਼ੀ ਭਾਈਚਾਰੇ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
             {
-              label: 'ਮੁੱਖ ਮਿਊਂਸਪਲ ਲੋੜਾਂ',
-              value: 'ਉੱਪਰਲੀਆਂ ਮੰਜ਼ਿਲਾਂ ਲਈ ਪਾਣੀ ਦਾ ਪ੍ਰੈਸ਼ਰ, ਪਾਰਕਿੰਗ ਪ੍ਰਬੰਧ, LED ਲਾਈਟਾਂ ਅਤੇ ਕੂੜਾ ਪ੍ਰਬੰਧ।',
+              label: 'ਜਨਤਕ ਸਹੂਲਤਾਂ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
             {
-              label: 'ਨਗਰ ਨਿਗਮ ਖੇਤਰ',
-              value: 'ਵਾਰਡ ਨੰ. 32 · ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ (MCC)।',
+              label: 'ਸੰਬੰਧਿਤ ਨਾਗਰਿਕ ਜਾਣਕਾਰੀ',
+              value: 'ਪ੍ਰਮਾਣਿਤ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।',
             },
           ],
-          ctaLabel: 'ਸੈਕਟਰ 51 ਦੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ',
+          tellUsLabel: 'ਕੋਈ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਕਰਵਾਉਣੀ ਹੈ? ਸਾਨੂੰ ਦੱਸੋ।',
         },
       ],
+      boundaryMapTitle: 'ਵਾਰਡ ਹੱਦਬੰਦੀ ਨਕਸ਼ਾ',
+      boundaryMapBody:
+        'ਅਧਿਕਾਰਤ ਵਾਰਡ ਹੱਦਬੰਦੀ ਡਾਟਾ ਪ੍ਰਮਾਣਿਤ ਹੋਣ ’ਤੇ ਇੱਥੇ ਇੰਟਰਐਕਟਿਵ ਨਕਸ਼ਾ ਸ਼ਾਮਲ ਕੀਤਾ ਜਾਵੇਗਾ। ਉਦੋਂ ਤੱਕ, ਥਾਵਾਂ ਲਈ ਉੱਪਰ ਦਿੱਤੇ ਸੈਕਟਰ ਲਿੰਕ ਵਰਤੋ।',
+      officialResourcesTitle: 'ਅਧਿਕਾਰਤ ਨਾਗਰਿਕ ਸਰੋਤ',
+      officialResourceName: 'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ',
+      officialResourceDescription:
+        'ਨਗਰ ਨਿਗਮ ਸੇਵਾਵਾਂ ਅਤੇ ਸੂਚਨਾਵਾਂ ਲਈ ਅਧਿਕਾਰਤ ਪੋਰਟਲ।',
+      officialResourceUrl: 'https://mcchandigarh.gov.in/',
     },
     concern: {
       kicker: 'ਨਿਵਾਸੀ ਆਵਾਜ਼',
@@ -1419,39 +1447,73 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     },
     wardInfo: {
       kicker: 'अपने वार्ड को जानें',
-      heading: 'दो सेक्टर, साझा नागरिक आवश्यकताएँ',
+      heading: 'वार्ड नं. 32: सेक्टर 44 और सेक्टर 51',
       subheading:
-        'नगर निगम चंडीगढ़ के वार्ड नं. 32 में सेक्टर 44 और सेक्टर 51 शामिल हैं, जिनकी आवासीय और नागरिक आवश्यकताएँ विशिष्ट हैं।',
+        'वार्ड बनाने वाले दोनों सेक्टरों की मार्गदर्शिका। हम केवल सत्यापित नगर निगम जानकारी प्रकाशित करते हैं और अनुमानों से बचते हैं; जो अनुभाग अभी संकलित हो रहे हैं, वहाँ इसकी स्पष्ट सूचना है।',
       localities: [
         {
           id: 'sector-44',
+          sectorLabel: 'सेक्टर',
+          sectorNumber: '44',
           name: 'सेक्टर 44, चंडीगढ़',
-          subhead: 'सुस्थापित आवासीय क्षेत्र, बाज़ार और सामुदायिक सुविधाएँ',
-          overview:
-            'सेक्टर 44 दक्षिणी चंडीगढ़ का प्रमुख सेक्टर है जहाँ स्वतंत्र आवास, कोऑपरेटिव फ्लैट, सक्रिय बाज़ार, स्कूल और पार्क स्थित हैं।',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+44,+Chandigarh',
+          mapLabel: 'गूगल मैप्स पर देखें',
           rows: [
-            { label: 'आवासीय स्वरूप', value: 'स्वतंत्र मकान, CHB इकाइयाँ और बहुमंजिला सोसाइटी ब्लॉक।' },
-            { label: 'प्रमुख सार्वजनिक स्थल', value: 'सेक्टर 44 मुख्य व आंतरिक बाज़ार, हरित पट्टियाँ, सामुदायिक केंद्र व विद्यालय।' },
-            { label: 'प्रमुख नागरिक आवश्यकताएँ', value: 'आंतरिक सड़क मरम्मत, बाज़ार पार्किंग व्यवस्था, पार्क रखरखाव और ड्रेन सफाई।' },
-            { label: 'नगर निगम क्षेत्र', value: 'वार्ड नं. 32 · नगर निगम चंडीगढ़ (MCC)।' },
+            {
+              label: 'नगर निगम जानकारी',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
+            {
+              label: 'सार्वजनिक सुविधाएँ',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
+            {
+              label: 'सामुदायिक स्थान',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
+            {
+              label: 'संबंधित नागरिक जानकारी',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
           ],
-          ctaLabel: 'सेक्टर 44 की समस्या साझा करें',
+          tellUsLabel: 'कुछ ऐसा जानते हैं जो हमें जोड़ना चाहिए? हमें बताएं।',
         },
         {
           id: 'sector-51',
+          sectorLabel: 'सेक्टर',
+          sectorNumber: '51',
           name: 'सेक्टर 51, चंडीगढ़',
-          subhead: 'कोऑपरेटिव हाउसिंग सोसाइटियाँ और साझा सुविधाएँ',
-          overview:
-            'सेक्टर 51 मुख्य रूप से सुनियोजित CHB परिसरों और कोऑपरेटिव ग्रुप हाउसिंग सोसाइटियों के लिए जाना जाता है।',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Sector+51,+Chandigarh',
+          mapLabel: 'गूगल मैप्स पर देखें',
           rows: [
-            { label: 'आवासीय स्वरूप', value: 'कोऑपरेटिव ग्रुप हाउसिंग सोसाइटियों और CHB आवासीय फ्लैटों के समूह।' },
-            { label: 'प्रमुख सार्वजनिक स्थल', value: 'सोसाइटी पार्क, स्थानीय शॉपिंग बूथ, आंतरिक सड़कें व साझा सामुदायिक स्थान।' },
-            { label: 'प्रमुख नागरिक आवश्यकताएँ', value: 'ऊपरी मंजिलों में पेयजल प्रेशर, विज़िटर पार्किंग, LED स्ट्रीट लाइट और कचरा संग्रहण।' },
-            { label: 'नगर निगम क्षेत्र', value: 'वार्ड नं. 32 · नगर निगम चंडीगढ़ (MCC)।' },
+            {
+              label: 'नगर निगम जानकारी',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
+            {
+              label: 'आवासीय समुदाय',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
+            {
+              label: 'सार्वजनिक सुविधाएँ',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
+            {
+              label: 'संबंधित नागरिक जानकारी',
+              value: 'सत्यापित विवरण जल्द ही यहाँ प्रकाशित किए जाएंगे।',
+            },
           ],
-          ctaLabel: 'सेक्टर 51 की समस्या साझा करें',
+          tellUsLabel: 'कुछ ऐसा जानते हैं जो हमें जोड़ना चाहिए? हमें बताएं।',
         },
       ],
+      boundaryMapTitle: 'वार्ड सीमा मानचित्र',
+      boundaryMapBody:
+        'आधिकारिक वार्ड परिसीमन डेटा सत्यापित होने के बाद एक इंटरैक्टिव सीमा मानचित्र जोड़ा जाएगा। तब तक, स्थानों के लिए ऊपर दिए गए सेक्टर लिंक का उपयोग करें।',
+      officialResourcesTitle: 'आधिकारिक नागरिक संसाधन',
+      officialResourceName: 'नगर निगम चंडीगढ़',
+      officialResourceDescription:
+        'नगर निगम सेवाओं और सूचनाओं के लिए आधिकारिक पोर्टल।',
+      officialResourceUrl: 'https://mcchandigarh.gov.in/',
     },
     concern: {
       kicker: 'निवासी संवाद',

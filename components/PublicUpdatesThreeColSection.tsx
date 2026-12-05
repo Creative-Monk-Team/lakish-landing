@@ -2,7 +2,16 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Map,
+  MapPin,
+  X,
+} from 'lucide-react';
 import type { PublicUpdateItem, SiteContent } from '@/lib/content';
 
 interface PublicUpdatesThreeColSectionProps {
@@ -161,7 +170,7 @@ export default function PublicUpdatesThreeColSection({
         </div>
       </section>
 
-      {/* 2. Dedicated Ward No. 32 Constituency Overview Band */}
+      {/* 2. Know Your Ward — Ward No. 32: Sector 44 & Sector 51 */}
       <section
         id="ward-info"
         className="relative w-full bg-[#10245C] text-white py-14 sm:py-16 lg:py-24"
@@ -171,54 +180,119 @@ export default function PublicUpdatesThreeColSection({
           aria-hidden="true"
         />
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
-            <div className="lg:col-span-5">
-              <p className="text-[14px] font-extrabold tracking-wide text-[#FFB600] sm:text-[15px]">
+          {/* Header */}
+          <div className="flex flex-col justify-between gap-5 border-b border-white/20 pb-8 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-[14px] font-extrabold tracking-wide text-[#FF8A00] sm:text-[15px]">
                 {content.wardInfo.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-white leading-[1.14] text-balance">
-                {content.constituencyShort}
+                {content.wardInfo.heading}
               </h2>
-              <p className="mt-5 max-w-[52ch] text-[16px] leading-[1.72] text-[#EEF2F8] sm:text-[17px] lg:text-[18px]">
-                {content.wardInfo.subheading}
-              </p>
+            </div>
+            <p className="max-w-[58ch] text-[16px] leading-[1.7] text-[#E2E8F0] sm:text-[17px]">
+              {content.wardInfo.subheading}
+            </p>
+          </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => onSelectLocalityForConcern?.('sector-44')}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#FF6B00] px-6 py-3 text-[15px] font-extrabold text-white hover:bg-[#E05A00] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Sector 44</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onSelectLocalityForConcern?.('sector-51')}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#138808] px-6 py-3 text-[15px] font-extrabold text-white hover:bg-[#0F6E06] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>Sector 51</span>
-                </button>
+          {/* Sector 44 & Sector 51 Verified Information Guides */}
+          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            {content.wardInfo.localities.map((locality) => (
+              <div
+                key={locality.id}
+                className="relative flex flex-col overflow-hidden rounded-[6px] border border-[#FDBA74]/50 bg-white text-[#0F172A] shadow-sm"
+              >
+                <div
+                  className="h-[3px] w-full bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+                  aria-hidden="true"
+                />
+
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8F0] px-6 py-5 sm:px-8">
+                  <div>
+                    <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#C2410C]">
+                      {locality.sectorLabel}
+                    </p>
+                    <h3 className="mt-0.5 text-[36px] font-extrabold leading-none tracking-tight tabular-nums text-[#10245C] sm:text-[42px]">
+                      {locality.sectorNumber}
+                    </h3>
+                  </div>
+
+                  <a
+                    href={locality.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[42px] items-center gap-2 rounded-[4px] border border-[#10245C]/25 bg-[#FFF9F3] px-4 py-2 text-[13.5px] font-extrabold text-[#10245C] hover:border-[#FF6B00] hover:bg-[#FF6B00] hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                  >
+                    <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{locality.mapLabel}</span>
+                    <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <dl className="flex-1 divide-y divide-[#E2E8F0] px-6 sm:px-8">
+                  {locality.rows.map((row) => (
+                    <div key={row.label} className="py-4">
+                      <dt className="text-[15px] font-extrabold text-[#10245C] sm:text-[16px]">
+                        {row.label}
+                      </dt>
+                      <dd className="mt-1 text-[15px] leading-[1.6] text-[#475569]">
+                        {row.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+
+                <div className="border-t border-[#E2E8F0] bg-[#FFF9F3] px-6 py-4 sm:px-8">
+                  <button
+                    type="button"
+                    onClick={() => onSelectLocalityForConcern?.(locality.id)}
+                    className="inline-flex items-center gap-2 text-[14.5px] font-extrabold text-[#C2410C] hover:text-[#138808] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                  >
+                    <span>{locality.tellUsLabel}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Ward Boundary Map & Official Civic Resources */}
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+            <div className="flex items-start gap-4 rounded-[6px] border border-white/15 bg-[#081735] p-6 sm:p-7">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-[#FF6B00]/15 text-[#FF8A00]">
+                <Map className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="text-[18px] font-extrabold text-white sm:text-[19px]">
+                  {content.wardInfo.boundaryMapTitle}
+                </h3>
+                <p className="mt-2 text-[15px] leading-[1.68] text-[#CBD5E1] sm:text-[16px]">
+                  {content.wardInfo.boundaryMapBody}
+                </p>
               </div>
             </div>
 
-            <div className="lg:col-span-7">
-              <dl className="divide-y divide-white/20 border-t border-b border-white/25">
-                {content.about.facts.slice(2, 5).map((fact) => (
-                  <div
-                    key={fact.label}
-                    className="grid grid-cols-1 gap-1.5 py-5 sm:grid-cols-[210px_1fr] sm:gap-6"
-                  >
-                    <dt className="text-[14px] font-extrabold text-[#FFB600] sm:text-[15px]">
-                      {fact.label}
-                    </dt>
-                    <dd className="text-[16px] leading-[1.65] text-white sm:text-[17px]">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+            <div className="flex items-start gap-4 rounded-[6px] border border-white/15 bg-[#081735] p-6 sm:p-7">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] bg-[#138808]/20 text-[#4ADE80]">
+                <Building2 className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-[13px] font-extrabold tracking-wide text-[#4ADE80]">
+                  {content.wardInfo.officialResourcesTitle}
+                </p>
+                <a
+                  href={content.wardInfo.officialResourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-2 text-[18px] font-extrabold text-white hover:text-[#FFB600] transition-colors sm:text-[19px]"
+                >
+                  <span>{content.wardInfo.officialResourceName}</span>
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+                <p className="mt-1.5 text-[15px] leading-[1.68] text-[#CBD5E1] sm:text-[16px]">
+                  {content.wardInfo.officialResourceDescription}
+                </p>
+              </div>
             </div>
           </div>
         </div>
