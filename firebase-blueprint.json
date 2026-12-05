@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "Concern": {
+      "title": "Concern",
+      "description": "A resident civic concern or grievance submitted for Ward No. 32 (Sectors 44 & 51), Chandigarh.",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 32,
+          "pattern": "^W32-[0-9]{4}-[A-F0-9]{6}$",
+          "description": "Server-generated unique tracking reference ID matching the document ID."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Full name of the resident submitting the concern."
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 120,
+          "description": "Resident phone number or email address for follow-up."
+        },
+        "locality": {
+          "type": "string",
+          "enum": ["sector-44", "sector-51", "ward-32-general"],
+          "description": "Ward locality associated with the concern."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "roads",
+            "water",
+            "drainage",
+            "sanitation",
+            "parks-lights",
+            "parking",
+            "other"
+          ],
+          "description": "Civic issue category."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 1000,
+          "description": "Detailed description of the ward concern."
+        },
+        "consent": {
+          "type": "boolean",
+          "description": "Explicit resident consent confirming accuracy and follow-up permission."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "hi", "pa"],
+          "description": "Interface language active at submission time."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in_review", "resolved"],
+          "description": "Review workflow status managed exclusively by ward administrators."
+        },
+        "adminNotes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "Optional internal review note recorded by a verified ward administrator."
+        },
+        "submittedAt": {
+          "type": "string",
+          "format": "date-time",
+          "minLength": 10,
+          "maxLength": 40,
+          "description": "ISO-8601 timestamp issued alongside the reference ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced Firestore creation timestamp (request.time)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced Firestore update timestamp (request.time)."
+        }
+      },
+      "required": [
+        "referenceId",
+        "name",
+        "contact",
+        "locality",
+        "category",
+        "message",
+        "consent",
+        "language",
+        "status",
+        "submittedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized Ward No. 32 administrator identity document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the administrator."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Verified administrator email address."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Administrator role marker."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-enforced creation timestamp."
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/concerns/{concernId}": {
+      "schema": {
+        "$ref": "#/entities/Concern"
+      },
+      "description": "Ward No. 32 resident concern submissions. Public clients may only create validated records starting at status 'new'; PII reads, lists, and status updates are strictly restricted to verified admins."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/Admin"
+      },
+      "description": "Authorized ward administrator allowlist documents keyed by Firebase Auth UID."
+    }
+  }
+}

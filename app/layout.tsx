@@ -5,6 +5,7 @@ import {
   Noto_Sans_Devanagari,
 } from 'next/font/google';
 import './globals.css';
+import FirebaseProvider from '@/components/FirebaseProvider';
 
 const mukta = Mukta({
   subsets: ['latin'],
@@ -104,7 +105,7 @@ export default function RootLayout({
         suppressHydrationWarning
         className="bg-[#FAF8F3] text-[#0F172A] antialiased selection:bg-[#FF8A00]/25 selection:text-[#081735]"
       >
-        {children}
+        <FirebaseProvider>{children}</FirebaseProvider>
       </body>
     </html>
   );

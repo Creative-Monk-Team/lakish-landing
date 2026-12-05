@@ -2,6 +2,16 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Lock, Send, AlertCircle, Clock } from 'lucide-react';
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import {
+  CONCERN_CONSTRAINTS,
+  OperationType,
+  db,
+  handleFirestoreError,
+  type ConcernCategory,
+  type ConcernLanguage,
+  type ConcernLocality,
+} from '@/lib/firebase';
 import type { LanguageCode, SiteContent } from '@/lib/content';
 
 interface ConcernSectionProps {
@@ -35,6 +45,12 @@ export default function ConcernSection({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [savedReferenceId, setSavedReferenceId] = useState<string | null>(null);
+  const [fatalError, setFatalError] = useState<Error | null>(null);
+
+  if (fatalError) {
+    throw fatalError;
+  }
 
   const locality = selectedLocality || 'sector-44';
   const formText = content.concern.form;
@@ -97,17 +113,36 @@ export default function ConcernSection({
     setSubmitting(true);
 
     try {
+      const cleanName = name.replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim().slice(0, CONCERN_CONSTRAINTS.nameMax);
+      const cleanContact = contact.replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim().slice(0, CONCERN_CONSTRAINTS.contactMax);
+      const cleanMessage = message.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, CONCERN_CONSTRAINTS.messageMax);
+      const cleanLocality: ConcernLocality = CONCERN_CONSTRAINTS.validLocalities.includes(
+        locality as ConcernLocality
+      )
+        ? (locality as ConcernLocality)
+        : 'sector-44';
+      const cleanCategory: ConcernCategory = CONCERN_CONSTRAINTS.validCategories.includes(
+        category as ConcernCategory
+      )
+        ? (category as ConcernCategory)
+        : 'other';
+      const cleanLanguage: ConcernLanguage = CONCERN_CONSTRAINTS.validLanguages.includes(
+        language as ConcernLanguage
+      )
+        ? (language as ConcernLanguage)
+        : 'en';
+
       const res = await fetch('/api/concerns', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: name.trim(),
-          contact: contact.trim(),
-          locality,
-          category,
-          message: message.trim(),
+          name: cleanName,
+          contact: cleanContact,
+          locality: cleanLocality,
+          category: cleanCategory,
+          message: cleanMessage,
           consent,
-          language,
+          language: cleanLanguage,
           website,
         }),
       });
@@ -115,11 +150,13 @@ export default function ConcernSection({
       const data = (await res.json()) as {
         ok?: boolean;
         referenceId?: string;
+        submittedAt?: string;
+        deduplicated?: boolean;
         error?: string;
         fieldErrors?: Record<string, string>;
       };
 
-      if (!res.ok || !data.ok) {
+      if (!res.ok || !data.ok || !data.referenceId) {
         const mapped: FieldErrors = {};
         if (data.fieldErrors) {
           if (data.fieldErrors.name) mapped.name = formText.errors.nameRequired;
@@ -147,13 +184,48 @@ export default function ConcernSection({
         return;
       }
 
+      const refId = data.referenceId.trim().slice(0, CONCERN_CONSTRAINTS.referenceIdMax);
+      const submittedAt = (data.submittedAt || new Date().toISOString())
+        .trim()
+        .slice(0, CONCERN_CONSTRAINTS.submittedAtMax);
+
+      if (
+        !data.deduplicated &&
+        CONCERN_CONSTRAINTS.referenceIdPattern.test(refId)
+      ) {
+        const docPath = `concerns/${refId}`;
+        try {
+          await setDoc(doc(db, 'concerns', refId), {
+            referenceId: refId,
+            name: cleanName,
+            contact: cleanContact,
+            locality: cleanLocality,
+            category: cleanCategory,
+            message: cleanMessage,
+            consent: true,
+            language: cleanLanguage,
+            status: 'new',
+            submittedAt,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        } catch (fsError) {
+          handleFirestoreError(fsError, OperationType.CREATE, docPath);
+        }
+      }
+
+      setSavedReferenceId(refId);
       setSubmitted(true);
       setName('');
       setContact('');
       setMessage('');
       setConsent(false);
       setWebsite('');
-    } catch {
+    } catch (err) {
+      if (err instanceof Error && err.message.startsWith('{') && err.message.includes('operationType')) {
+        setFatalError(err);
+        return;
+      }
       setErrors({ general: formText.errors.genericError });
     } finally {
       setSubmitting(false);
@@ -262,10 +334,22 @@ export default function ConcernSection({
                       {formText.successBody}
                     </p>
 
+                    {savedReferenceId && (
+                      <div className="mt-5 inline-flex items-center gap-2 rounded-[4px] border border-[#FDBA74] bg-white px-4 py-2 text-[14px] font-extrabold text-[#10245C]">
+                        <span>Reference ID:</span>
+                        <span className="font-mono tracking-wider text-[#C2410C]">
+                          {savedReferenceId}
+                        </span>
+                      </div>
+                    )}
+
                     <div className="mt-8">
                       <button
                         type="button"
-                        onClick={() => setSubmitted(false)}
+                        onClick={() => {
+                          setSubmitted(false);
+                          setSavedReferenceId(null);
+                        }}
                         className="inline-flex min-h-[52px] items-center justify-center rounded-[4px] bg-[#10245C] px-8 py-3.5 text-[15px] font-extrabold text-white hover:bg-[#19479B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
                       >
                         {formText.resetLabel}
@@ -310,6 +394,7 @@ export default function ConcernSection({
                           name="name"
                           type="text"
                           autoComplete="name"
+                          maxLength={CONCERN_CONSTRAINTS.nameMax}
                           required
                           value={name}
                           onChange={(e) => {
@@ -349,6 +434,7 @@ export default function ConcernSection({
                           name="contact"
                           type="text"
                           autoComplete="tel"
+                          maxLength={CONCERN_CONSTRAINTS.contactMax}
                           required
                           value={contact}
                           onChange={(e) => {
@@ -436,14 +522,14 @@ export default function ConcernSection({
                           {formText.messageLabel} <span className="text-[#B91C1C]">*</span>
                         </label>
                         <span className="text-[13px] font-semibold tabular-nums text-[#475569]">
-                          {message.length}/1000
+                          {message.length}/{CONCERN_CONSTRAINTS.messageMax}
                         </span>
                       </div>
                       <textarea
                         id="concern-message"
                         name="message"
                         rows={5}
-                        maxLength={1000}
+                        maxLength={CONCERN_CONSTRAINTS.messageMax}
                         required
                         value={message}
                         onChange={(e) => {

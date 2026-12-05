@@ -184,20 +184,8 @@ export default function HeroSection({
               </p>
             </div>
 
-            {/* Candidate Identity Lockup (with crisp portrait frame on Mobile/Tablet) */}
-            <div className="mt-3.5 flex items-center gap-4 sm:mt-4 sm:gap-5">
-              <div className="lg:hidden relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-[6px] border border-white/25 bg-white p-1 shadow-lg sm:h-[92px] sm:w-[92px]">
-                <Image
-                  src="/images/candidate-lakish.webp"
-                  alt={content.hero.portraitCaption}
-                  fill
-                  sizes="92px"
-                  className="object-contain"
-                  referrerPolicy="no-referrer"
-                  priority
-                />
-              </div>
-
+            {/* Candidate Identity Lockup */}
+            <div className="mt-3.5 sm:mt-4">
               <div className="min-w-0">
                 <h1 className="text-[clamp(2.65rem,7.5vw,4.75rem)] font-extrabold tracking-[-0.025em] text-white leading-[1.0]">
                   {content.hero.headline}
