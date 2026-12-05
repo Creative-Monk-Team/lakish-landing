@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import {
+  AlertCircle,
   ArrowLeft,
   CheckCircle2,
   Clock,
@@ -15,24 +16,8 @@ import {
 } from 'lucide-react';
 import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
 import {
-  collection,
-  doc,
-  getDoc,
-  getDocs,
-  limit,
-  orderBy,
-  query,
-  serverTimestamp,
-  updateDoc,
-  type Timestamp,
-} from 'firebase/firestore';
-import {
-  ADMIN_EMAIL,
   CONCERN_CONSTRAINTS,
-  OperationType,
-  auth,
-  db,
-  handleFirestoreError,
+  getFirebaseClientAuth,
   type ConcernStatus,
 } from '@/lib/firebase';
 import { useFirebaseAuth } from './FirebaseProvider';
@@ -49,7 +34,6 @@ interface ConcernRecord {
   status: ConcernStatus;
   adminNotes?: string;
   submittedAt: string;
-  createdAt?: Timestamp | null;
 }
 
 const LOCALITY_LABELS: Record<string, string> = {
@@ -81,129 +65,99 @@ const STATUS_LABELS: Record<ConcernStatus, string> = {
 };
 
 export default function AdminConcernsClient() {
-  const { authReady, user } = useFirebaseAuth();
+  const { authReady, user, firebaseConfigured } = useFirebaseAuth();
   const userUid = user?.uid ?? null;
-  const userEmailVerified = Boolean(user?.emailVerified);
-  const isEmailAdmin = Boolean(
-    userEmailVerified && user?.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase()
-  );
 
-  const [adminDocUid, setAdminDocUid] = useState<string | null>(null);
-  const [checkedAdminUid, setCheckedAdminUid] = useState<string | null>(null);
+  const [checkedUid, setCheckedUid] = useState<string | null>(null);
+  const [authorizedUid, setAuthorizedUid] = useState<string | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [loadingConcerns, setLoadingConcerns] = useState(false);
   const [concerns, setConcerns] = useState<ConcernRecord[]>([]);
   const [statusFilter, setStatusFilter] = useState<'all' | ConcernStatus>('all');
   const [localityFilter, setLocalityFilter] = useState<string>('all');
   const [notesDrafts, setNotesDrafts] = useState<Record<string, string>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
-  const [fatalError, setFatalError] = useState<Error | null>(null);
 
-  if (fatalError) {
-    throw fatalError;
-  }
-
-  const isAuthorizedAdmin = Boolean(
-    userUid && (isEmailAdmin || adminDocUid === userUid)
-  );
-  const authCheckingAdmin = Boolean(
-    authReady && userUid && !isEmailAdmin && checkedAdminUid !== userUid
-  );
+  const isAuthorizedAdmin = Boolean(userUid && authorizedUid === userUid);
+  const authCheckingAdmin = Boolean(authReady && userUid && checkedUid !== userUid);
 
   const fetchConcerns = useCallback(async () => {
+    const auth = getFirebaseClientAuth();
+    const currentUser = auth?.currentUser;
+    if (!currentUser) return;
+
     setLoadingConcerns(true);
-    const path = 'concerns';
+    setActionError(null);
+
     try {
-      const q = query(
-        collection(db, path),
-        orderBy('createdAt', 'desc'),
-        limit(50)
-      );
-      const snapshot = await getDocs(q);
-      const rows: ConcernRecord[] = snapshot.docs.map((docSnap) => {
-        const data = docSnap.data();
-        return {
-          id: docSnap.id,
-          referenceId: String(data.referenceId || docSnap.id),
-          name: String(data.name || ''),
-          contact: String(data.contact || ''),
-          locality: String(data.locality || ''),
-          category: String(data.category || ''),
-          message: String(data.message || ''),
-          language: String(data.language || 'en'),
-          status: (CONCERN_CONSTRAINTS.validStatuses.includes(data.status)
-            ? data.status
-            : 'new') as ConcernStatus,
-          adminNotes: typeof data.adminNotes === 'string' ? data.adminNotes : '',
-          submittedAt: String(data.submittedAt || ''),
-          createdAt: data.createdAt ?? null,
-        };
+      const idToken = await currentUser.getIdToken();
+      const res = await fetch('/api/admin/concerns', {
+        method: 'GET',
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+        },
+        cache: 'no-store',
       });
-      setConcerns(rows);
-      setNotesDrafts(
-        Object.fromEntries(rows.map((item) => [item.id, item.adminNotes || '']))
-      );
-    } catch (error) {
-      try {
-        handleFirestoreError(error, OperationType.LIST, path);
-      } catch (wrapped) {
-        if (wrapped instanceof Error) {
-          setFatalError(wrapped);
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        concerns?: ConcernRecord[];
+        error?: string;
+      };
+
+      if (res.status === 401 || res.status === 403) {
+        setAuthorizedUid(null);
+        setCheckedUid(currentUser.uid);
+        setConcerns([]);
+        if (res.status === 401 && data.error) {
+          setAuthError(data.error);
         }
+        return;
       }
+
+      if (!res.ok || !data.ok || !Array.isArray(data.concerns)) {
+        setActionError(data.error || 'Unable to load concern submissions.');
+        setCheckedUid(currentUser.uid);
+        return;
+      }
+
+      setAuthorizedUid(currentUser.uid);
+      setCheckedUid(currentUser.uid);
+      setConcerns(data.concerns);
+      setNotesDrafts(
+        Object.fromEntries(
+          data.concerns.map((item) => [item.id, item.adminNotes || ''])
+        )
+      );
+    } catch {
+      setActionError('Network error while contacting the concern desk server.');
+      setCheckedUid(currentUser.uid);
     } finally {
       setLoadingConcerns(false);
     }
   }, []);
 
   useEffect(() => {
-    if (!authReady || !userUid) return;
-
-    let cancelled = false;
-    async function verifyAndLoad() {
-      if (!userUid) return;
-      try {
-        let allowed = isEmailAdmin;
-
-        if (!allowed && userEmailVerified) {
-          const adminPath = `admins/${userUid}`;
-          try {
-            const adminSnap = await getDoc(doc(db, 'admins', userUid));
-            allowed = adminSnap.exists();
-            if (!cancelled && allowed) {
-              setAdminDocUid(userUid);
-            }
-          } catch (error) {
-            handleFirestoreError(error, OperationType.GET, adminPath);
-          }
-        }
-
-        if (cancelled) return;
-        setCheckedAdminUid(userUid);
-        if (allowed) {
-          await fetchConcerns();
-        }
-      } catch (err) {
-        if (cancelled) return;
-        setCheckedAdminUid(userUid);
-        if (err instanceof Error) {
-          setFatalError(err);
-        }
-      }
-    }
+    if (!authReady || !userUid || !firebaseConfigured) return;
 
     const timerId = window.setTimeout(() => {
-      void verifyAndLoad();
+      void fetchConcerns();
     }, 0);
 
     return () => {
-      cancelled = true;
       window.clearTimeout(timerId);
     };
-  }, [authReady, userUid, userEmailVerified, isEmailAdmin, fetchConcerns]);
+  }, [authReady, userUid, firebaseConfigured, fetchConcerns]);
 
   async function handleGoogleSignIn() {
     setAuthError(null);
+    const auth = getFirebaseClientAuth();
+    if (!auth) {
+      setAuthError('Firebase client configuration environment variables are not set.');
+      return;
+    }
+
     try {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
@@ -219,18 +173,26 @@ export default function AdminConcernsClient() {
 
   async function handleSignOut() {
     setAuthError(null);
+    setActionError(null);
     setConcerns([]);
-    setAdminDocUid(null);
-    setCheckedAdminUid(null);
-    await signOut(auth);
+    setAuthorizedUid(null);
+    setCheckedUid(null);
+    const auth = getFirebaseClientAuth();
+    if (auth) {
+      await signOut(auth);
+    }
   }
 
   async function handleUpdateConcern(
     record: ConcernRecord,
     nextStatus: ConcernStatus
   ) {
+    const auth = getFirebaseClientAuth();
+    const currentUser = auth?.currentUser;
+    if (!currentUser) return;
+
     setSavingId(record.id);
-    const docPath = `concerns/${record.id}`;
+    setActionError(null);
     const rawNote = notesDrafts[record.id] ?? '';
     const cleanNote = rawNote
       .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
@@ -238,26 +200,45 @@ export default function AdminConcernsClient() {
       .slice(0, CONCERN_CONSTRAINTS.adminNotesMax);
 
     try {
-      await updateDoc(doc(db, 'concerns', record.id), {
-        status: nextStatus,
-        adminNotes: cleanNote,
-        updatedAt: serverTimestamp(),
+      const idToken = await currentUser.getIdToken();
+      const res = await fetch('/api/admin/concerns', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${idToken}`,
+        },
+        body: JSON.stringify({
+          id: record.referenceId,
+          status: nextStatus,
+          adminNotes: cleanNote,
+        }),
       });
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        status?: ConcernStatus;
+        adminNotes?: string;
+        error?: string;
+      };
+
+      if (!res.ok || !data.ok) {
+        setActionError(data.error || 'Unable to update concern status.');
+        return;
+      }
+
       setConcerns((prev) =>
         prev.map((item) =>
           item.id === record.id
-            ? { ...item, status: nextStatus, adminNotes: cleanNote }
+            ? {
+                ...item,
+                status: data.status || nextStatus,
+                adminNotes: data.adminNotes ?? cleanNote,
+              }
             : item
         )
       );
-    } catch (error) {
-      try {
-        handleFirestoreError(error, OperationType.UPDATE, docPath);
-      } catch (wrapped) {
-        if (wrapped instanceof Error) {
-          setFatalError(wrapped);
-        }
-      }
+    } catch {
+      setActionError('Network error while saving concern status update.');
     } finally {
       setSavingId(null);
     }
@@ -313,7 +294,22 @@ export default function AdminConcernsClient() {
       </header>
 
       <main className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8">
-        {!authReady || authCheckingAdmin ? (
+        {!firebaseConfigured ? (
+          <div className="mx-auto max-w-lg rounded-[4px] border border-[#FDBA74]/70 bg-white p-8 text-center">
+            <ShieldAlert
+              className="mx-auto h-10 w-10 text-[#C2410C]"
+              aria-hidden="true"
+            />
+            <h2 className="mt-4 text-[20px] font-extrabold text-[#10245C]">
+              Firebase Client Configuration Required
+            </h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-[#475569]">
+              Set the NEXT_PUBLIC_FIREBASE_* environment variables for project{' '}
+              <span className="font-mono font-bold">lakish-c1a02</span> to enable
+              administrator sign-in.
+            </p>
+          </div>
+        ) : !authReady || authCheckingAdmin ? (
           <div className="rounded-[4px] border border-[#DCE2EA] bg-white p-10 text-center text-[15px] font-semibold text-[#475569]">
             Verifying session...
           </div>
@@ -327,7 +323,7 @@ export default function AdminConcernsClient() {
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[#475569]">
               Resident concern submissions contain private contact details and can
-              only be viewed by verified ward administrators.
+              only be viewed by server-authorized ward administrators.
             </p>
             {authError && (
               <p
@@ -357,9 +353,13 @@ export default function AdminConcernsClient() {
             </h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[#334155]">
               Signed in as <span className="font-bold">{user.email}</span>, which
-              does not have ward administrator access. Sign in with the authorized
-              administrator account to manage submissions.
+              is not authorized for administrative access on the server.
             </p>
+            {actionError && (
+              <p className="mt-3 text-[13px] font-bold text-[#991B1B]">
+                {actionError}
+              </p>
+            )}
             <button
               type="button"
               onClick={handleSignOut}
@@ -371,6 +371,16 @@ export default function AdminConcernsClient() {
           </div>
         ) : (
           <div className="space-y-6">
+            {actionError && (
+              <div
+                role="alert"
+                className="flex items-start gap-3 rounded-[4px] border border-[#B91C1C]/40 bg-[#FEF2F2] px-5 py-4 text-[14px] font-semibold text-[#991B1B]"
+              >
+                <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                <span>{actionError}</span>
+              </div>
+            )}
+
             {/* Filter & Summary Bar */}
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-[4px] border border-[#DCE2EA] bg-white p-5">
               <div className="flex flex-wrap items-center gap-3">

@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import crypto from 'node:crypto';
+import { FieldValue } from 'firebase-admin/firestore';
+import { CONCERN_CONSTRAINTS } from '@/lib/firebase';
+import { getAdminFirestore, isFirebaseAdminConfigured } from '@/lib/firebase-admin';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -15,43 +18,23 @@ interface ConcernPayload {
   website?: unknown; // Invisible anti-spam honeypot field
 }
 
-interface StoredConcern {
+interface StoredDedupeEntry {
   referenceId: string;
-  name: string;
-  contact: string;
-  locality: string;
-  category: string;
-  message: string;
-  language: string;
   submittedAt: string;
   dedupeHash: string;
   createdAtMs: number;
 }
 
-const VALID_LOCALITIES = new Set([
-  'sector-44',
-  'sector-51',
-  'ward-32-general',
-]);
-
-const VALID_CATEGORIES = new Set([
-  'roads',
-  'water',
-  'drainage',
-  'sanitation',
-  'parks-lights',
-  'parking',
-  'other',
-]);
-
-const VALID_LANGUAGES = new Set(['en', 'hi', 'pa']);
+const VALID_LOCALITIES = new Set<string>(CONCERN_CONSTRAINTS.validLocalities);
+const VALID_CATEGORIES = new Set<string>(CONCERN_CONSTRAINTS.validCategories);
+const VALID_LANGUAGES = new Set<string>(CONCERN_CONSTRAINTS.validLanguages);
 
 const MAX_BODY_BYTES = 16 * 1024; // 16 KB ceiling
 const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const DEDUPE_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 
-const recentSubmissions: StoredConcern[] = [];
+const recentSubmissions: StoredDedupeEntry[] = [];
 const rateLimitBuckets = new Map<string, number[]>();
 
 const NO_STORE_HEADERS = {
@@ -73,6 +56,12 @@ function sanitizeMultiline(value: unknown, maxLength: number): string {
 }
 
 function isValidContact(contact: string): boolean {
+  if (
+    contact.length < CONCERN_CONSTRAINTS.contactMin ||
+    contact.length > CONCERN_CONSTRAINTS.contactMax
+  ) {
+    return false;
+  }
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const digitsOnly = contact.replace(/[\s\-()+]/g, '');
   const indianMobileRegex = /^(?:91|0)?[6-9]\d{9}$/;
@@ -90,7 +79,7 @@ function getClientIp(req: NextRequest): string {
 
 function isOriginAllowed(req: NextRequest): boolean {
   const origin = req.headers.get('origin');
-  if (!origin) return true; // Non-browser/same-origin requests without Origin header
+  if (!origin) return true;
 
   try {
     const originHost = new URL(origin).host.toLowerCase();
@@ -107,7 +96,11 @@ function isOriginAllowed(req: NextRequest): boolean {
       return true;
     }
 
-    const allowedHosts = new Set(['lakish.net', 'www.lakish.net']);
+    const allowedHosts = new Set([
+      'lakish-landing.vercel.app',
+      'lakish.net',
+      'www.lakish.net',
+    ]);
     const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
     if (configuredSiteUrl) {
       try {
@@ -154,7 +147,6 @@ function checkRateLimit(clientKey: string, now: number): {
   allowed: boolean;
   retryAfterSeconds: number;
 } {
-  // Prune old buckets periodically to cap memory usage
   if (rateLimitBuckets.size > 500) {
     for (const [key, timestamps] of rateLimitBuckets.entries()) {
       const active = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
@@ -200,7 +192,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   if (!isOriginAllowed(req)) {
     return NextResponse.json(
-      { ok: false, error: 'Forbidden request origin.' },
+      { ok: false, persisted: false, error: 'Forbidden request origin.' },
       { status: 403, headers: NO_STORE_HEADERS }
     );
   }
@@ -208,7 +200,7 @@ export async function POST(req: NextRequest) {
   const contentType = req.headers.get('content-type') || '';
   if (!contentType.toLowerCase().includes('application/json')) {
     return NextResponse.json(
-      { ok: false, error: 'Content-Type must be application/json.' },
+      { ok: false, persisted: false, error: 'Content-Type must be application/json.' },
       { status: 415, headers: NO_STORE_HEADERS }
     );
   }
@@ -218,7 +210,7 @@ export async function POST(req: NextRequest) {
     const declaredLength = Number(contentLengthHeader);
     if (Number.isFinite(declaredLength) && declaredLength > MAX_BODY_BYTES) {
       return NextResponse.json(
-        { ok: false, error: 'Request payload is too large.' },
+        { ok: false, persisted: false, error: 'Request payload is too large.' },
         { status: 413, headers: NO_STORE_HEADERS }
       );
     }
@@ -229,14 +221,14 @@ export async function POST(req: NextRequest) {
     rawText = await req.text();
   } catch {
     return NextResponse.json(
-      { ok: false, error: 'Invalid request payload.' },
+      { ok: false, persisted: false, error: 'Invalid request payload.' },
       { status: 400, headers: NO_STORE_HEADERS }
     );
   }
 
   if (Buffer.byteLength(rawText, 'utf8') > MAX_BODY_BYTES) {
     return NextResponse.json(
-      { ok: false, error: 'Request payload is too large.' },
+      { ok: false, persisted: false, error: 'Request payload is too large.' },
       { status: 413, headers: NO_STORE_HEADERS }
     );
   }
@@ -249,7 +241,7 @@ export async function POST(req: NextRequest) {
     }
   } catch {
     return NextResponse.json(
-      { ok: false, error: 'Invalid request payload.' },
+      { ok: false, persisted: false, error: 'Invalid request payload.' },
       { status: 400, headers: NO_STORE_HEADERS }
     );
   }
@@ -258,7 +250,7 @@ export async function POST(req: NextRequest) {
   const honeypot = sanitizeString(body.website, 100);
   if (honeypot.length > 0) {
     return NextResponse.json(
-      { ok: false, error: 'Submission rejected.' },
+      { ok: false, persisted: false, error: 'Submission rejected.' },
       { status: 400, headers: NO_STORE_HEADERS }
     );
   }
@@ -270,6 +262,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         ok: false,
+        persisted: false,
         error: 'Too many submissions. Please wait before submitting again.',
       },
       {
@@ -282,18 +275,19 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const name = sanitizeString(body.name, 100);
-  const contact = sanitizeString(body.contact, 120);
+  // Strict data minimization: parse and allowlist only civic grievance fields
+  const name = sanitizeString(body.name, CONCERN_CONSTRAINTS.nameMax);
+  const contact = sanitizeString(body.contact, CONCERN_CONSTRAINTS.contactMax);
   const locality = sanitizeString(body.locality, 40);
   const category = sanitizeString(body.category, 40);
-  const message = sanitizeMultiline(body.message, 1000);
+  const message = sanitizeMultiline(body.message, CONCERN_CONSTRAINTS.messageMax);
   const consent = body.consent === true;
   const rawLang = sanitizeString(body.language, 10).toLowerCase();
   const language = VALID_LANGUAGES.has(rawLang) ? rawLang : 'en';
 
   const fieldErrors: Record<string, string> = {};
 
-  if (name.length < 2) {
+  if (name.length < CONCERN_CONSTRAINTS.nameMin) {
     fieldErrors.name = 'nameRequired';
   }
   if (!contact) {
@@ -309,7 +303,7 @@ export async function POST(req: NextRequest) {
   }
   if (!message) {
     fieldErrors.message = 'messageRequired';
-  } else if (message.length < 15) {
+  } else if (message.length < CONCERN_CONSTRAINTS.messageMin) {
     fieldErrors.message = 'messageShort';
   }
   if (!consent) {
@@ -318,8 +312,19 @@ export async function POST(req: NextRequest) {
 
   if (Object.keys(fieldErrors).length > 0) {
     return NextResponse.json(
-      { ok: false, fieldErrors },
+      { ok: false, persisted: false, fieldErrors },
       { status: 400, headers: NO_STORE_HEADERS }
+    );
+  }
+
+  if (!isFirebaseAdminConfigured()) {
+    return NextResponse.json(
+      {
+        ok: false,
+        persisted: false,
+        error: 'Database service is not configured yet. Please try again later.',
+      },
+      { status: 503, headers: NO_STORE_HEADERS }
     );
   }
 
@@ -340,6 +345,7 @@ export async function POST(req: NextRequest) {
         ok: true,
         referenceId: duplicate.referenceId,
         submittedAt: duplicate.submittedAt,
+        persisted: true,
         deduplicated: true,
       },
       { status: 200, headers: NO_STORE_HEADERS }
@@ -350,23 +356,42 @@ export async function POST(req: NextRequest) {
   const referenceId = `W32-${new Date().getFullYear()}-${randomSuffix}`;
   const submittedAt = new Date().toISOString();
 
-  const record: StoredConcern = {
-    referenceId,
-    name,
-    contact,
-    locality,
-    category,
-    message,
-    language,
-    submittedAt,
-    dedupeHash,
-    createdAtMs: now,
-  };
+  // Persist to Firestore (default) database strictly via server-side Admin SDK
+  try {
+    await getAdminFirestore()
+      .collection('concerns')
+      .doc(referenceId)
+      .create({
+        referenceId,
+        name,
+        contact,
+        locality,
+        category,
+        message,
+        consent: true,
+        language,
+        status: 'new',
+        submittedAt,
+        createdAt: FieldValue.serverTimestamp(),
+        updatedAt: FieldValue.serverTimestamp(),
+      });
+  } catch (err) {
+    console.error(
+      'Firestore concern persistence failed:',
+      err instanceof Error ? err.message : 'Unknown error'
+    );
+    return NextResponse.json(
+      {
+        ok: false,
+        persisted: false,
+        error: 'Unable to save your submission to the database right now. Please try again shortly.',
+      },
+      { status: 500, headers: NO_STORE_HEADERS }
+    );
+  }
 
-  // Optional durable intake forwarding for Vercel stateless serverless functions
+  // Optional webhook forwarding (best-effort after confirmed DB persistence)
   const webhookUrl = parseSafeWebhookUrl(process.env.CONCERN_WEBHOOK_URL);
-  let persisted = false;
-
   if (webhookUrl) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
@@ -378,8 +403,7 @@ export async function POST(req: NextRequest) {
       if (webhookSecret) {
         headers.Authorization = `Bearer ${webhookSecret}`;
       }
-
-      const webhookResponse = await fetch(webhookUrl, {
+      await fetch(webhookUrl, {
         method: 'POST',
         headers,
         body: JSON.stringify({
@@ -395,33 +419,19 @@ export async function POST(req: NextRequest) {
         }),
         signal: controller.signal,
       });
-
-      if (!webhookResponse.ok) {
-        return NextResponse.json(
-          {
-            ok: false,
-            error:
-              'Unable to deliver your submission right now. Please try again shortly.',
-          },
-          { status: 502, headers: NO_STORE_HEADERS }
-        );
-      }
-      persisted = true;
     } catch {
-      return NextResponse.json(
-        {
-          ok: false,
-          error:
-            'Unable to reach the submission intake service right now. Please try again shortly.',
-        },
-        { status: 502, headers: NO_STORE_HEADERS }
-      );
+      // Do not fail confirmed database save if optional webhook fails
     } finally {
       clearTimeout(timeout);
     }
   }
 
-  recentSubmissions.unshift(record);
+  recentSubmissions.unshift({
+    referenceId,
+    submittedAt,
+    dedupeHash,
+    createdAtMs: now,
+  });
   if (recentSubmissions.length > 200) {
     recentSubmissions.length = 200;
   }
@@ -431,7 +441,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       referenceId,
       submittedAt,
-      persisted,
+      persisted: true,
     },
     { status: 201, headers: NO_STORE_HEADERS }
   );

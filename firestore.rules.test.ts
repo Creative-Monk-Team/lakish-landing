@@ -3,259 +3,74 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-export interface DirtyDozenCase {
-  id: string;
-  operation: 'get' | 'list' | 'create' | 'update' | 'delete';
-  targetPath: string;
-  auth: {
-    uid?: string;
-    email?: string;
-    email_verified?: boolean;
-  } | null;
-  payload?: Record<string, unknown>;
-  expectedResult: 'PERMISSION_DENIED';
-  reason: string;
-}
-
-export const DIRTY_DOZEN_PAYLOADS: DirtyDozenCase[] = [
-  {
-    id: 'DD-01-PII-Unauth-List',
-    operation: 'list',
-    targetPath: '/concerns',
-    auth: null,
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Unauthenticated users must never list resident concern PII.',
-  },
-  {
-    id: 'DD-02-PII-NonAdmin-Get',
-    operation: 'get',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: { uid: 'resident-123', email: 'resident@example.com', email_verified: true },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Non-admin signed-in users must never read another resident concern.',
-  },
-  {
-    id: 'DD-03-Email-Spoof-Unverified',
-    operation: 'list',
-    targetPath: '/concerns',
-    auth: {
-      uid: 'spoof-uid',
-      email: 'tanik.creativemonk@gmail.com',
-      email_verified: false,
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Unverified email claims must be rejected even if email matches admin.',
-  },
-  {
-    id: 'DD-04-Shadow-Field-Injection',
-    operation: 'create',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: null,
-    payload: {
-      referenceId: 'W32-2026-A1B2C3',
-      name: 'Gurpreet Singh',
-      contact: '9876543210',
-      locality: 'sector-44',
-      category: 'roads',
-      message: 'Streetlight near Sector 44B park needs urgent replacement.',
-      consent: true,
-      language: 'en',
-      status: 'new',
-      submittedAt: '2026-12-05T10:00:00.000Z',
-      createdAt: 'REQUEST_TIME',
-      updatedAt: 'REQUEST_TIME',
-      isVerified: true,
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Shadow/ghost fields outside strict create allowlist must fail.',
-  },
-  {
-    id: 'DD-05-State-Shortcutting-On-Create',
-    operation: 'create',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: null,
-    payload: {
-      referenceId: 'W32-2026-A1B2C3',
-      name: 'Gurpreet Singh',
-      contact: '9876543210',
-      locality: 'sector-44',
-      category: 'roads',
-      message: 'Streetlight near Sector 44B park needs urgent replacement.',
-      consent: true,
-      language: 'en',
-      status: 'resolved',
-      submittedAt: '2026-12-05T10:00:00.000Z',
-      createdAt: 'REQUEST_TIME',
-      updatedAt: 'REQUEST_TIME',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Create must strictly enforce initial status == new.',
-  },
-  {
-    id: 'DD-06-ID-Mismatch-Poisoning',
-    operation: 'create',
-    targetPath: '/concerns/POISONED-ID-999',
-    auth: null,
-    payload: {
-      referenceId: 'W32-2026-A1B2C3',
-      name: 'Gurpreet Singh',
-      contact: '9876543210',
-      locality: 'sector-44',
-      category: 'roads',
-      message: 'Streetlight near Sector 44B park needs urgent replacement.',
-      consent: true,
-      language: 'en',
-      status: 'new',
-      submittedAt: '2026-12-05T10:00:00.000Z',
-      createdAt: 'REQUEST_TIME',
-      updatedAt: 'REQUEST_TIME',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Document ID must match pattern and referenceId field.',
-  },
-  {
-    id: 'DD-07-Timestamp-Forgery',
-    operation: 'create',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: null,
-    payload: {
-      referenceId: 'W32-2026-A1B2C3',
-      name: 'Gurpreet Singh',
-      contact: '9876543210',
-      locality: 'sector-44',
-      category: 'roads',
-      message: 'Streetlight near Sector 44B park needs urgent replacement.',
-      consent: true,
-      language: 'en',
-      status: 'new',
-      submittedAt: '2026-12-05T10:00:00.000Z',
-      createdAt: '2020-01-01T00:00:00.000Z',
-      updatedAt: '2020-01-01T00:00:00.000Z',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'createdAt and updatedAt must equal server request.time.',
-  },
-  {
-    id: 'DD-08-Payload-Bloat',
-    operation: 'create',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: null,
-    payload: {
-      referenceId: 'W32-2026-A1B2C3',
-      name: 'Gurpreet Singh',
-      contact: '9876543210',
-      locality: 'sector-44',
-      category: 'roads',
-      message: 'X'.repeat(5000),
-      consent: true,
-      language: 'en',
-      status: 'new',
-      submittedAt: '2026-12-05T10:00:00.000Z',
-      createdAt: 'REQUEST_TIME',
-      updatedAt: 'REQUEST_TIME',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Message exceeding 1000 chars must be rejected to prevent DoW bloat.',
-  },
-  {
-    id: 'DD-09-Consent-Bypass',
-    operation: 'create',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: null,
-    payload: {
-      referenceId: 'W32-2026-A1B2C3',
-      name: 'Gurpreet Singh',
-      contact: '9876543210',
-      locality: 'sector-44',
-      category: 'roads',
-      message: 'Streetlight near Sector 44B park needs urgent replacement.',
-      consent: false,
-      language: 'en',
-      status: 'new',
-      submittedAt: '2026-12-05T10:00:00.000Z',
-      createdAt: 'REQUEST_TIME',
-      updatedAt: 'REQUEST_TIME',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Resident consent must be explicitly true.',
-  },
-  {
-    id: 'DD-10-Invalid-Enum-Locality',
-    operation: 'create',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: null,
-    payload: {
-      referenceId: 'W32-2026-A1B2C3',
-      name: 'Gurpreet Singh',
-      contact: '9876543210',
-      locality: 'sector-99',
-      category: 'roads',
-      message: 'Streetlight near Sector 44B park needs urgent replacement.',
-      consent: true,
-      language: 'en',
-      status: 'new',
-      submittedAt: '2026-12-05T10:00:00.000Z',
-      createdAt: 'REQUEST_TIME',
-      updatedAt: 'REQUEST_TIME',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Locality must be restricted to allowed ward enum values.',
-  },
-  {
-    id: 'DD-11-Immutable-Field-Tamper',
-    operation: 'update',
-    targetPath: '/concerns/W32-2026-A1B2C3',
-    auth: {
-      uid: 'admin-uid',
-      email: 'tanik.creativemonk@gmail.com',
-      email_verified: true,
-    },
-    payload: {
-      message: 'Altered message content',
-      status: 'in_review',
-      updatedAt: 'REQUEST_TIME',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Resident message and createdAt are immutable after creation.',
-  },
-  {
-    id: 'DD-12-Admin-Self-Escalation',
-    operation: 'create',
-    targetPath: '/admins/attacker-uid',
-    auth: { uid: 'attacker-uid', email: 'attacker@example.com', email_verified: true },
-    payload: {
-      uid: 'attacker-uid',
-      email: 'attacker@example.com',
-      role: 'admin',
-      createdAt: 'REQUEST_TIME',
-    },
-    expectedResult: 'PERMISSION_DENIED',
-    reason: 'Clients must never self-assign admin privileges in /admins.',
-  },
-];
-
-describe('Firestore Security Spec & Rules Invariants', () => {
-  it('defines all 12 Dirty Dozen adversarial payloads', () => {
-    assert.equal(DIRTY_DOZEN_PAYLOADS.length, 12);
-    for (const testCase of DIRTY_DOZEN_PAYLOADS) {
-      assert.equal(testCase.expectedResult, 'PERMISSION_DENIED');
-    }
-  });
-
-  it('enforces all Eight Pillars in firestore.rules', () => {
+describe('Firestore Deny-by-Default Security & Schema Alignment', () => {
+  it('enforces strict deny-by-default client rules with zero public writes or hardcoded admin emails', () => {
     const rulesPath = path.resolve(process.cwd(), 'firestore.rules');
     assert.ok(fs.existsSync(rulesPath), 'firestore.rules must exist');
     const rules = fs.readFileSync(rulesPath, 'utf8');
 
     assert.match(rules, /rules_version\s*=\s*'2';/);
-    assert.match(rules, /match \/{document=\*\*}\s*\{\s*allow read, write: if false;\s*\}/);
-    assert.match(rules, /function isValidId\(/);
-    assert.match(rules, /function isAdmin\(/);
-    assert.match(rules, /request\.auth\.token\.email_verified == true/);
-    assert.match(rules, /function isValidConcern\(/);
-    assert.match(rules, /affectedKeys\(\)\.hasOnly\(/);
-    assert.match(rules, /request\.time/);
-    assert.match(rules, /match \/concerns\/\{concernId\}/);
-    assert.match(rules, /match \/admins\/\{adminId\}/);
+    assert.match(rules, /match \/{document=\*\*}\s*\{[\s\S]*allow read, write: if false;/);
+    assert.match(rules, /match \/concerns\/\{concernId\}\s*\{\s*allow read, write: if false;\s*\}/);
+    assert.match(rules, /match \/admins\/\{adminId\}\s*\{\s*allow read, write: if false;\s*\}/);
+    assert.doesNotMatch(rules, /allow\s+(create|update|delete|get|list|read|write)\s*:\s*if\s+(?!false\b)/);
+    assert.doesNotMatch(rules, /@gmail\.com/i);
+  });
+
+  it('removes legacy AI Studio config and hardcoded project IDs from source files', () => {
+    const legacyConfigPath = path.resolve(process.cwd(), 'firebase-applet-config.json');
+    assert.equal(fs.existsSync(legacyConfigPath), false, 'firebase-applet-config.json must be removed');
+
+    const clientFirebase = fs.readFileSync(path.resolve(process.cwd(), 'lib/firebase.ts'), 'utf8');
+    assert.doesNotMatch(clientFirebase, /khaki-balancer-86tp2/);
+    assert.doesNotMatch(clientFirebase, /tanik\.creativemonk@gmail\.com/);
+    assert.doesNotMatch(clientFirebase, /getDocFromServer/);
+    assert.match(clientFirebase, /NEXT_PUBLIC_FIREBASE_API_KEY/);
+  });
+
+  it('keeps server-only credentials off NEXT_PUBLIC_ and validates schema alignment in blueprint', () => {
+    const blueprint = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'firebase-blueprint.json'), 'utf8')
+    );
+    const concernProps = blueprint.entities.Concern.properties;
+    assert.equal(concernProps.contact.minLength, 6);
+    assert.equal(concernProps.contact.maxLength, 120);
+    assert.equal(concernProps.name.minLength, 2);
+    assert.equal(concernProps.name.maxLength, 100);
+    assert.equal(concernProps.message.minLength, 15);
+    assert.equal(concernProps.message.maxLength, 1000);
+    assert.equal(concernProps.votingPreference, undefined);
+    assert.equal(concernProps.politicalAffiliation, undefined);
+
+    const envExample = fs.readFileSync(path.resolve(process.cwd(), '.env.example'), 'utf8');
+    assert.match(envExample, /^FIREBASE_PROJECT_ID=lakish-c1a02$/m);
+    assert.match(envExample, /^FIREBASE_CLIENT_EMAIL=$/m);
+    assert.match(envExample, /^FIREBASE_PRIVATE_KEY=$/m);
+    assert.match(envExample, /^ADMIN_ALLOWLIST_EMAILS=$/m);
+    assert.match(envExample, /^NEXT_PUBLIC_FIREBASE_PROJECT_ID=lakish-c1a02$/m);
+    assert.doesNotMatch(envExample, /NEXT_PUBLIC_.*PRIVATE_KEY/);
+    assert.doesNotMatch(envExample, /NEXT_PUBLIC_.*CLIENT_EMAIL/);
+  });
+
+  it('documents synthetic test concern payload shape matching schema constraints', () => {
+    const syntheticConcern = {
+      referenceId: 'W32-2026-A1B2C3',
+      name: 'Test Resident',
+      contact: '9876543210',
+      locality: 'sector-44',
+      category: 'roads',
+      message: 'Synthetic test record: streetlight repair needed near park gate.',
+      consent: true,
+      language: 'en',
+      status: 'new',
+      submittedAt: '2026-12-05T10:00:00.000Z',
+    };
+
+    assert.match(syntheticConcern.referenceId, /^W32-[0-9]{4}-[A-F0-9]{6}$/);
+    assert.ok(syntheticConcern.name.length >= 2 && syntheticConcern.name.length <= 100);
+    assert.ok(syntheticConcern.contact.length >= 6 && syntheticConcern.contact.length <= 120);
+    assert.ok(syntheticConcern.message.length >= 15 && syntheticConcern.message.length <= 1000);
+    assert.equal(syntheticConcern.consent, true);
+    assert.equal(syntheticConcern.status, 'new');
   });
 });

@@ -18,24 +18,14 @@ export default class ErrorBoundary extends React.Component<
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    let readableMessage = error.message || 'An unexpected error occurred.';
-    try {
-      const parsed = JSON.parse(readableMessage) as {
-        error?: string;
-        operationType?: string;
-        path?: string;
-      };
-      if (parsed && typeof parsed.error === 'string') {
-        readableMessage = `${parsed.error} (${parsed.operationType || 'operation'} on ${parsed.path || 'database'})`;
-      }
-    } catch {
-      // Non-JSON error message; display as-is
-    }
-    return { hasError: true, message: readableMessage };
+    return {
+      hasError: true,
+      message: error.message || 'An unexpected error occurred.',
+    };
   }
 
   override componentDidCatch(error: Error, info: React.ErrorInfo): void {
-    console.error('Application ErrorBoundary caught:', error, info.componentStack);
+    console.error('Application ErrorBoundary caught:', error.message, info.componentStack);
   }
 
   override render() {
@@ -49,7 +39,7 @@ export default class ErrorBoundary extends React.Component<
             <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-[#B91C1C]" aria-hidden="true" />
             <div>
               <h2 className="text-[20px] font-extrabold text-[#10245C]">
-                Something went wrong while connecting to the database
+                Something went wrong
               </h2>
               <p className="mt-2 text-[15px] leading-relaxed text-[#334155] break-words">
                 {this.state.message}

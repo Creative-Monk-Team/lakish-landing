@@ -1,164 +1,21 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Pillar 1: Global Default-Deny Safety Net
+    // Deny-by-default security policy:
+    // All Firestore reads, writes, updates, and deletes are performed exclusively
+    // on the server via the Firebase Admin SDK (/api/concerns and /api/admin/concerns)
+    // after origin/rate-limit checks, schema validation, and server-side admin verification.
+    // Direct client SDK access to any document or collection is unconditionally denied.
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // Global Hardened Helpers
-    function isValidId(id) {
-      return id is string
-        && id.size() >= 1
-        && id.size() <= 128
-        && id.matches('^[a-zA-Z0-9_\\-]+$');
-    }
-
-    function isValidConcernId(id) {
-      return isValidId(id)
-        && id.size() >= 10
-        && id.size() <= 32
-        && id.matches('^W32-[0-9]{4}-[A-F0-9]{6}$');
-    }
-
-    function incoming() {
-      return request.resource.data;
-    }
-
-    function existing() {
-      return resource.data;
-    }
-
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
-    }
-
-    function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'tanik.creativemonk@gmail.com'
-        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
-    }
-
-    // Pillar 2: Validation Blueprint Helper (used on both create and update)
-    function isValidConcern(data) {
-      return data.keys().hasAll([
-          'referenceId',
-          'name',
-          'contact',
-          'locality',
-          'category',
-          'message',
-          'consent',
-          'language',
-          'status',
-          'submittedAt',
-          'createdAt',
-          'updatedAt'
-        ])
-        && data.keys().hasOnly([
-          'referenceId',
-          'name',
-          'contact',
-          'locality',
-          'category',
-          'message',
-          'consent',
-          'language',
-          'status',
-          'adminNotes',
-          'submittedAt',
-          'createdAt',
-          'updatedAt'
-        ])
-        && data.referenceId is string
-        && data.referenceId.size() >= 10
-        && data.referenceId.size() <= 32
-        && data.referenceId.matches('^W32-[0-9]{4}-[A-F0-9]{6}$')
-        && data.name is string
-        && data.name.size() >= 2
-        && data.name.size() <= 100
-        && data.contact is string
-        && data.contact.size() >= 7
-        && data.contact.size() <= 120
-        && data.locality is string
-        && data.locality in ['sector-44', 'sector-51', 'ward-32-general']
-        && data.category is string
-        && data.category in [
-          'roads',
-          'water',
-          'drainage',
-          'sanitation',
-          'parks-lights',
-          'parking',
-          'other'
-        ]
-        && data.message is string
-        && data.message.size() >= 15
-        && data.message.size() <= 1000
-        && data.consent is bool
-        && data.consent == true
-        && data.language is string
-        && data.language in ['en', 'hi', 'pa']
-        && data.status is string
-        && data.status in ['new', 'in_review', 'resolved']
-        && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 500))
-        && data.submittedAt is string
-        && data.submittedAt.size() >= 10
-        && data.submittedAt.size() <= 40
-        && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
-    }
-
-    function isConcernImmutableUnchanged() {
-      return incoming().referenceId == existing().referenceId
-        && incoming().name == existing().name
-        && incoming().contact == existing().contact
-        && incoming().locality == existing().locality
-        && incoming().category == existing().category
-        && incoming().message == existing().message
-        && incoming().consent == existing().consent
-        && incoming().language == existing().language
-        && incoming().submittedAt == existing().submittedAt
-        && incoming().createdAt == existing().createdAt;
-    }
-
     match /concerns/{concernId} {
-      // PII Protection: only verified ward admins can read or list resident concerns
-      allow get: if isValidConcernId(concernId) && isAdmin();
-      allow list: if isAdmin();
-
-      // Public intake create: strictly bounded, starts at status 'new', no adminNotes, server timestamps
-      allow create: if isValidConcernId(concernId)
-        && isValidConcern(incoming())
-        && incoming().referenceId == concernId
-        && incoming().status == 'new'
-        && !('adminNotes' in incoming())
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
-
-      // Admin action-based updates with validation helper first, immutable audit fields, and server updatedAt
-      allow update: if isValidConcern(incoming())
-        && isValidConcernId(concernId)
-        && isAdmin()
-        && isConcernImmutableUnchanged()
-        && incoming().updatedAt == request.time
-        && (existing().status != 'resolved' || isAdmin())
-        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
-
-      allow delete: if isValidConcernId(concernId) && isAdmin();
+      allow read, write: if false;
     }
 
     match /admins/{adminId} {
-      allow get: if isValidId(adminId) && isVerifiedUser() && request.auth.uid == adminId;
-      allow list: if false;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow read, write: if false;
     }
   }
 }

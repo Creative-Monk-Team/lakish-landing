@@ -2,12 +2,8 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Lock, Send, AlertCircle, Clock } from 'lucide-react';
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
 import {
   CONCERN_CONSTRAINTS,
-  OperationType,
-  db,
-  handleFirestoreError,
   type ConcernCategory,
   type ConcernLanguage,
   type ConcernLocality,
@@ -46,11 +42,6 @@ export default function ConcernSection({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [savedReferenceId, setSavedReferenceId] = useState<string | null>(null);
-  const [fatalError, setFatalError] = useState<Error | null>(null);
-
-  if (fatalError) {
-    throw fatalError;
-  }
 
   const locality = selectedLocality || 'sector-44';
   const formText = content.concern.form;
@@ -61,12 +52,20 @@ export default function ConcernSection({
     const trimmedContact = contact.trim();
     const trimmedMessage = message.trim();
 
-    if (trimmedName.length < 2) {
+    if (
+      trimmedName.length < CONCERN_CONSTRAINTS.nameMin ||
+      trimmedName.length > CONCERN_CONSTRAINTS.nameMax
+    ) {
       nextErrors.name = formText.errors.nameRequired;
     }
 
     if (!trimmedContact) {
       nextErrors.contact = formText.errors.contactRequired;
+    } else if (
+      trimmedContact.length < CONCERN_CONSTRAINTS.contactMin ||
+      trimmedContact.length > CONCERN_CONSTRAINTS.contactMax
+    ) {
+      nextErrors.contact = formText.errors.contactInvalid;
     } else {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
       const digitsOnly = trimmedContact.replace(/[\s\-()+]/g, '');
@@ -78,7 +77,7 @@ export default function ConcernSection({
 
     if (!trimmedMessage) {
       nextErrors.message = formText.errors.messageRequired;
-    } else if (trimmedMessage.length < 15) {
+    } else if (trimmedMessage.length < CONCERN_CONSTRAINTS.messageMin) {
       nextErrors.message = formText.errors.messageShort;
     }
 
@@ -149,6 +148,7 @@ export default function ConcernSection({
 
       const data = (await res.json()) as {
         ok?: boolean;
+        persisted?: boolean;
         referenceId?: string;
         submittedAt?: string;
         deduplicated?: boolean;
@@ -156,7 +156,7 @@ export default function ConcernSection({
         fieldErrors?: Record<string, string>;
       };
 
-      if (!res.ok || !data.ok || !data.referenceId) {
+      if (!res.ok || !data.ok || data.persisted !== true || !data.referenceId) {
         const mapped: FieldErrors = {};
         if (data.fieldErrors) {
           if (data.fieldErrors.name) mapped.name = formText.errors.nameRequired;
@@ -176,7 +176,8 @@ export default function ConcernSection({
         }
         if (Object.keys(mapped).length === 0) {
           mapped.general =
-            res.status === 429 && data.error
+            (res.status === 429 || res.status === 503 || res.status === 500) &&
+            data.error
               ? data.error
               : formText.errors.genericError;
         }
@@ -185,35 +186,6 @@ export default function ConcernSection({
       }
 
       const refId = data.referenceId.trim().slice(0, CONCERN_CONSTRAINTS.referenceIdMax);
-      const submittedAt = (data.submittedAt || new Date().toISOString())
-        .trim()
-        .slice(0, CONCERN_CONSTRAINTS.submittedAtMax);
-
-      if (
-        !data.deduplicated &&
-        CONCERN_CONSTRAINTS.referenceIdPattern.test(refId)
-      ) {
-        const docPath = `concerns/${refId}`;
-        try {
-          await setDoc(doc(db, 'concerns', refId), {
-            referenceId: refId,
-            name: cleanName,
-            contact: cleanContact,
-            locality: cleanLocality,
-            category: cleanCategory,
-            message: cleanMessage,
-            consent: true,
-            language: cleanLanguage,
-            status: 'new',
-            submittedAt,
-            createdAt: serverTimestamp(),
-            updatedAt: serverTimestamp(),
-          });
-        } catch (fsError) {
-          handleFirestoreError(fsError, OperationType.CREATE, docPath);
-        }
-      }
-
       setSavedReferenceId(refId);
       setSubmitted(true);
       setName('');
@@ -221,11 +193,7 @@ export default function ConcernSection({
       setMessage('');
       setConsent(false);
       setWebsite('');
-    } catch (err) {
-      if (err instanceof Error && err.message.startsWith('{') && err.message.includes('operationType')) {
-        setFatalError(err);
-        return;
-      }
+    } catch {
       setErrors({ general: formText.errors.genericError });
     } finally {
       setSubmitting(false);
@@ -394,6 +362,7 @@ export default function ConcernSection({
                           name="name"
                           type="text"
                           autoComplete="name"
+                          minLength={CONCERN_CONSTRAINTS.nameMin}
                           maxLength={CONCERN_CONSTRAINTS.nameMax}
                           required
                           value={name}
@@ -434,6 +403,7 @@ export default function ConcernSection({
                           name="contact"
                           type="text"
                           autoComplete="tel"
+                          minLength={CONCERN_CONSTRAINTS.contactMin}
                           maxLength={CONCERN_CONSTRAINTS.contactMax}
                           required
                           value={contact}
@@ -478,6 +448,7 @@ export default function ConcernSection({
                         <select
                           id="concern-locality"
                           name="locality"
+                          required
                           value={locality}
                           onChange={(e) => onLocalityChange(e.target.value)}
                           className="mt-2 block w-full min-h-[52px] rounded-[4px] border border-[#94A3B8] bg-white px-4 py-3 text-[16px] text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#10245C] focus:border-[#10245C]"
@@ -500,6 +471,7 @@ export default function ConcernSection({
                         <select
                           id="concern-category"
                           name="category"
+                          required
                           value={category}
                           onChange={(e) => setCategory(e.target.value)}
                           className="mt-2 block w-full min-h-[52px] rounded-[4px] border border-[#94A3B8] bg-white px-4 py-3 text-[16px] text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#10245C] focus:border-[#10245C]"
@@ -529,6 +501,7 @@ export default function ConcernSection({
                         id="concern-message"
                         name="message"
                         rows={5}
+                        minLength={CONCERN_CONSTRAINTS.messageMin}
                         maxLength={CONCERN_CONSTRAINTS.messageMax}
                         required
                         value={message}
@@ -565,6 +538,7 @@ export default function ConcernSection({
                       <label className="flex items-start gap-3.5 cursor-pointer">
                         <input
                           type="checkbox"
+                          required
                           checked={consent}
                           onChange={(e) => {
                             setConsent(e.target.checked);
