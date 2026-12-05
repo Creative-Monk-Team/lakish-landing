@@ -144,6 +144,8 @@ export interface SiteContent {
         messageRequired: string;
         messageShort: string;
         consentRequired: string;
+        captchaRequired: string;
+        captchaFailed: string;
         genericError: string;
       };
     };
@@ -522,6 +524,8 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           messageRequired: 'Please describe your civic concern.',
           messageShort: 'Please provide at least 15 characters so the location and issue are clear.',
           consentRequired: 'Please confirm the privacy consent checkbox before submitting.',
+          captchaRequired: 'Please tick “I’m not a robot” before submitting.',
+          captchaFailed: 'Verification expired or failed. Please tick “I’m not a robot” again and resubmit.',
           genericError: 'Unable to submit right now. Please check your entries and try again.',
         },
       },
@@ -1055,6 +1059,8 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           messageRequired: 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਸਮੱਸਿਆ ਦਾ ਵੇਰਵਾ ਲਿਖੋ।',
           messageShort: 'ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 15 ਅੱਖਰ ਲਿਖੋ।',
           consentRequired: 'ਦਰਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਹਿਮਤੀ ਬਾਕਸ ’ਤੇ ਟਿੱਕ ਕਰੋ।',
+          captchaRequired: 'ਦਰਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ “ਮੈਂ ਰੋਬੋਟ ਨਹੀਂ ਹਾਂ” ’ਤੇ ਟਿੱਕ ਕਰੋ।',
+          captchaFailed: 'ਪੁਸ਼ਟੀ ਦੀ ਮਿਆਦ ਖਤਮ ਜਾਂ ਅਸਫਲ ਹੋ ਗਈ। ਕਿਰਪਾ ਕਰਕੇ “ਮੈਂ ਰੋਬੋਟ ਨਹੀਂ ਹਾਂ” ’ਤੇ ਦੁਬਾਰਾ ਟਿੱਕ ਕਰਕੇ ਮੁੜ ਦਰਜ ਕਰੋ।',
           genericError: 'ਇਸ ਸਮੇਂ ਦਰਜ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
         },
       },
@@ -1567,6 +1573,8 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           messageRequired: 'कृपया अपनी नागरिक समस्या का विवरण लिखें।',
           messageShort: 'कृपया कम से कम 15 अक्षर लिखें ताकि स्थान और समस्या स्पष्ट हो।',
           consentRequired: 'सबमिट करने से पहले कृपया गोपनीयता सहमति पर टिक करें।',
+          captchaRequired: 'सबमिट करने से पहले कृपया “मैं रोबोट नहीं हूँ” पर टिक करें।',
+          captchaFailed: 'सत्यापन समाप्त या विफल हो गया। कृपया “मैं रोबोट नहीं हूँ” पर फिर से टिक करके दोबारा सबमिट करें।',
           genericError: 'अभी सबमिट नहीं हो सका। कृपया विवरण जांचकर पुनः प्रयास करें।',
         },
       },

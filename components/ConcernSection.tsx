@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { CheckCircle2, Lock, Send, AlertCircle, Clock } from 'lucide-react';
 import {
   CONCERN_CONSTRAINTS,
@@ -9,6 +9,8 @@ import {
   type ConcernLocality,
 } from '@/lib/firebase';
 import type { LanguageCode, SiteContent } from '@/lib/content';
+import { LEADS_SUBMIT_URL } from '@/lib/leads-api';
+import CaptchaWidget, { type CaptchaHandle } from '@/components/CaptchaWidget';
 
 interface ConcernSectionProps {
   content: SiteContent;
@@ -22,6 +24,7 @@ interface FieldErrors {
   contact?: string;
   message?: string;
   consent?: string;
+  captcha?: string;
   general?: string;
 }
 
@@ -42,6 +45,7 @@ export default function ConcernSection({
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [savedReferenceId, setSavedReferenceId] = useState<string | null>(null);
+  const captchaRef = useRef<CaptchaHandle>(null);
 
   const locality = selectedLocality || 'sector-44';
   const formText = content.concern.form;
@@ -112,6 +116,13 @@ export default function ConcernSection({
     setSubmitting(true);
 
     try {
+      // Anti-spam check: use the solved "I'm not a robot" captcha (solving it now if needed).
+      const captchaPayload = await captchaRef.current?.getPayload();
+      if (!captchaPayload) {
+        setErrors({ captcha: formText.errors.captchaRequired });
+        return;
+      }
+
       const cleanName = name.replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim().slice(0, CONCERN_CONSTRAINTS.nameMax);
       const cleanContact = contact.replace(/[\u0000-\u001F\u007F]/g, '').replace(/\s+/g, ' ').trim().slice(0, CONCERN_CONSTRAINTS.contactMax);
       const cleanMessage = message.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, CONCERN_CONSTRAINTS.messageMax);
@@ -131,7 +142,7 @@ export default function ConcernSection({
         ? (language as ConcernLanguage)
         : 'en';
 
-      const res = await fetch('/api/concerns', {
+      const res = await fetch(LEADS_SUBMIT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -143,6 +154,7 @@ export default function ConcernSection({
           consent,
           language: cleanLanguage,
           website,
+          altcha: captchaPayload,
         }),
       });
 
@@ -152,6 +164,7 @@ export default function ConcernSection({
         referenceId?: string;
         submittedAt?: string;
         deduplicated?: boolean;
+        captcha?: string;
         error?: string;
         fieldErrors?: Record<string, string>;
       };
@@ -174,6 +187,10 @@ export default function ConcernSection({
             mapped.consent = formText.errors.consentRequired;
           }
         }
+        if (data.captcha) {
+          mapped.captcha = formText.errors.captchaFailed;
+          captchaRef.current?.reset();
+        }
         if (Object.keys(mapped).length === 0) {
           mapped.general =
             (res.status === 429 || res.status === 503 || res.status === 500) &&
@@ -193,6 +210,7 @@ export default function ConcernSection({
       setMessage('');
       setConsent(false);
       setWebsite('');
+      captchaRef.current?.reset();
     } catch {
       setErrors({ general: formText.errors.genericError });
     } finally {
@@ -564,6 +582,25 @@ export default function ConcernSection({
                         >
                           <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
                           <span>{errors.consent}</span>
+                        </p>
+                      )}
+                    </div>
+
+                    <div>
+                      <CaptchaWidget
+                        ref={captchaRef}
+                        language={language}
+                        invalid={Boolean(errors.captcha)}
+                        describedBy={errors.captcha ? 'concern-captcha-error' : undefined}
+                      />
+                      {errors.captcha && (
+                        <p
+                          id="concern-captcha-error"
+                          role="alert"
+                          className="mt-2 flex items-center gap-1.5 text-[13px] font-bold text-[#B91C1C]"
+                        >
+                          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>{errors.captcha}</span>
                         </p>
                       )}
                     </div>
