@@ -39,13 +39,13 @@ export function KnowYourCandidateSection({
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:gap-14 xl:gap-20">
           {/* Left 55%: Complete Biography + Readable Information Rows */}
           <div>
-            <p className="text-[14px] font-extrabold tracking-wide text-[#19479B] sm:text-[15px]">
+            <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
               {content.about.kicker}
             </p>
             <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
               {content.candidateName} — {content.constituencyShort}
             </h2>
-            <p className="mt-2.5 text-[16px] font-bold text-[#B45309] sm:text-[17px]">
+            <p className="mt-2.5 text-[16px] font-bold text-[#138808] sm:text-[17px]">
               {content.partyName} · {content.about.heading}
             </p>
 
@@ -60,13 +60,13 @@ export function KnowYourCandidateSection({
             </div>
 
             {/* Clean Structured Personal Information Rows (No Cramped Cards) */}
-            <dl className="mt-10 divide-y divide-[#DCE2EA] border-t-2 border-b border-[#10245C]">
+            <dl className="mt-10 divide-y divide-[#DCE2EA] border-t-2 border-b border-[#FF6B00]">
               {content.about.facts.map((fact) => (
                 <div
                   key={fact.label}
                   className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[200px_1fr] sm:gap-6"
                 >
-                  <dt className="text-[14px] font-extrabold text-[#19479B] sm:text-[15px]">
+                  <dt className="text-[14px] font-extrabold text-[#C2410C] sm:text-[15px]">
                     {fact.label}
                   </dt>
                   <dd className="text-[16px] font-semibold leading-[1.6] text-[#0F172A] sm:text-[17px]">
@@ -79,7 +79,7 @@ export function KnowYourCandidateSection({
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#profile-ledger"
-                className="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#10245C] px-7 py-3 text-[15px] font-extrabold text-white hover:bg-[#19479B] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-[4px] bg-[#FF6B00] px-7 py-3 text-[15px] font-extrabold text-white hover:bg-[#E05A00] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
               >
                 {content.profileLedger.heading}
               </a>
@@ -95,7 +95,11 @@ export function KnowYourCandidateSection({
           {/* Right 45%: Balanced 1:1 Candidate Portrait Card (img.jpeg) + Election Symbol */}
           <div className="lg:sticky lg:top-28">
             <div className="mx-auto w-full max-w-[460px] space-y-5">
-              <figure className="overflow-hidden rounded-[4px] border border-[#DCE2EA] border-t-4 border-t-[#FF8A00] bg-white p-3.5 sm:p-5">
+              <figure className="relative overflow-hidden rounded-[4px] border border-[#FDBA74]/60 bg-white p-3.5 sm:p-5">
+                <div
+                  className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+                  aria-hidden="true"
+                />
                 <div className="relative aspect-square w-full overflow-hidden rounded-[4px] bg-white">
                   <Image
                     src={displayPhoto}
@@ -113,15 +117,15 @@ export function KnowYourCandidateSection({
               </figure>
 
               {/* Official Election Symbol — Balance (Tarazu) */}
-              <div className="flex items-center gap-5 rounded-[4px] border border-[#DCE2EA] bg-[#FAF8F3] px-5 py-4 sm:px-6 sm:py-5">
+              <div className="flex items-center gap-5 rounded-[4px] border border-[#FDBA74]/70 bg-[#FFF8F1] px-5 py-4 sm:px-6 sm:py-5">
                 <div
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#DCE2EA] bg-white text-[#10245C]"
+                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#FF6B00]/50 bg-white text-[#C2410C]"
                   aria-hidden="true"
                 >
                   <Scale className="h-7 w-7" strokeWidth={1.9} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#19479B] sm:text-[13px]">
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#138808] sm:text-[13px]">
                     {symbolCopy.kicker}
                   </p>
                   <p className="mt-0.5 text-[22px] font-extrabold tracking-tight text-[#10245C] sm:text-[26px] leading-tight">
@@ -157,7 +161,7 @@ export function ProfileHorizontalBand({ content }: ProfileHorizontalBandProps) {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
         <div className="mb-12 flex flex-col justify-between gap-4 border-b border-[#DCE2EA] pb-7 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[14px] font-extrabold tracking-wide text-[#19479B] sm:text-[15px]">
+            <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
               {content.profileLedger.kicker}
             </p>
             <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -177,9 +181,9 @@ export function ProfileHorizontalBand({ content }: ProfileHorizontalBandProps) {
                 key={column.key}
                 className="py-9 first:pt-0 last:pb-0 lg:px-10 lg:py-2 lg:first:pl-0 lg:last:pr-0 xl:px-12"
               >
-                <div className="flex items-center gap-3 pb-5 border-b border-[#E5E7EB]">
+                <div className="flex items-center gap-3 pb-5 border-b-2 border-[#FF6B00]/30">
                   <Icon
-                    className="h-5 w-5 shrink-0 text-[#FF8A00]"
+                    className="h-5 w-5 shrink-0 text-[#FF6B00]"
                     strokeWidth={2}
                     aria-hidden="true"
                   />
@@ -191,7 +195,7 @@ export function ProfileHorizontalBand({ content }: ProfileHorizontalBandProps) {
                 <dl className="mt-6 space-y-6">
                   {column.items.map((item) => (
                     <div key={item.label}>
-                      <dt className="text-[14px] font-extrabold text-[#19479B] sm:text-[15px]">
+                      <dt className="text-[14px] font-extrabold text-[#C2410C] sm:text-[15px]">
                         {item.label}
                       </dt>
                       <dd className="mt-1.5 text-[16px] leading-[1.7] text-[#334155] sm:text-[17px]">

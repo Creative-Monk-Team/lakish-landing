@@ -164,13 +164,13 @@ export default function ConcernSection({
     /* Share Your Concern — Spacious 2-Column Editorial Layout with 52px Inputs & 24px Field Spacing */
     <section
       id="concern"
-      className="bg-[#FAF8F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
+      className="bg-[#FFF9F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
           {/* Left 5 Cols: Editorial Introduction, Steps & Privacy Information */}
           <div className="lg:col-span-5">
-            <p className="text-[14px] font-extrabold tracking-wide text-[#19479B] sm:text-[15px]">
+            <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
               {content.concern.kicker}
             </p>
             <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -180,7 +180,7 @@ export default function ConcernSection({
               {content.concern.description}
             </p>
 
-            <div className="mt-9 border-t border-[#DCE2EA] pt-8">
+            <div className="mt-9 border-t border-[#FDBA74]/60 pt-8">
               <h3 className="text-[clamp(1.375rem,1.8vw,1.625rem)] font-extrabold text-[#10245C]">
                 {content.concern.instructionsTitle}
               </h3>
@@ -190,7 +190,7 @@ export default function ConcernSection({
                     key={index}
                     className="flex items-baseline gap-3.5 text-[16px] leading-[1.7] text-[#334155]"
                   >
-                    <span className="shrink-0 text-[18px] font-extrabold tabular-nums text-[#FF8A00]">
+                    <span className="shrink-0 text-[18px] font-extrabold tabular-nums text-[#FF6B00]">
                       {String(index + 1).padStart(2, '0')}.
                     </span>
                     <span>{step}</span>
@@ -199,10 +199,10 @@ export default function ConcernSection({
               </ol>
             </div>
 
-            <div className="mt-9 space-y-5 border-t border-[#DCE2EA] pt-8 text-[15px] leading-[1.7] text-[#334155]">
+            <div className="mt-9 space-y-5 border-t border-[#FDBA74]/60 pt-8 text-[15px] leading-[1.7] text-[#334155]">
               <div className="flex items-start gap-3.5">
                 <Clock
-                  className="mt-1 h-5 w-5 shrink-0 text-[#19479B]"
+                  className="mt-1 h-5 w-5 shrink-0 text-[#C2410C]"
                   aria-hidden="true"
                 />
                 <div>
@@ -215,7 +215,7 @@ export default function ConcernSection({
 
               <div className="flex items-start gap-3.5">
                 <Lock
-                  className="mt-1 h-5 w-5 shrink-0 text-[#B45309]"
+                  className="mt-1 h-5 w-5 shrink-0 text-[#138808]"
                   aria-hidden="true"
                 />
                 <p>{content.concern.privacyNote}</p>
@@ -225,14 +225,18 @@ export default function ConcernSection({
 
           {/* Right 7 Cols: Official Concern Submission Form */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-[4px] border border-[#CBD5E1] bg-white">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#10245C] px-6 py-5 text-white border-b-[3px] border-[#FF8A00] sm:px-9">
+            <div className="overflow-hidden rounded-[4px] border border-[#FDBA74]/70 bg-white">
+              <div className="relative flex flex-wrap items-center justify-between gap-3 bg-[#10245C] px-6 py-5 text-white sm:px-9">
                 <h3 className="text-[clamp(1.375rem,1.8vw,1.625rem)] font-extrabold text-white">
                   {formText.title}
                 </h3>
                 <span className="text-[14px] font-extrabold tracking-wide text-[#FFB600] whitespace-nowrap">
                   Ward No. 32
                 </span>
+                <div
+                  className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+                  aria-hidden="true"
+                />
               </div>
 
               <div className="p-6 sm:p-9 lg:p-10">
@@ -508,7 +512,7 @@ export default function ConcernSection({
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#FF8A00] px-9 py-3.5 text-[16px] font-extrabold text-[#081735] hover:bg-[#FFB600] disabled:opacity-65 transition-colors sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+                        className="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-[4px] bg-[#FF6B00] px-9 py-3.5 text-[16px] font-extrabold text-white hover:bg-[#E05A00] disabled:opacity-65 transition-colors sm:w-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
                       >
                         <Send className="h-4 w-4" aria-hidden="true" />
                         <span>

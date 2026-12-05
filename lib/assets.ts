@@ -19,6 +19,7 @@ export interface VideoAsset {
 
 export interface SiteAssetManifest {
   partyLogo: string | null;
+  bjpLogo: string | null;
   heroPortrait: string | null;
   heroMobilePortrait: string | null;
   biographyPortrait: string | null;
@@ -203,6 +204,11 @@ export function getSiteAssetManifest(): SiteAssetManifest {
       'images/sad-logo',
       'images/shiromani-akali-dal-logo',
       'sad-logo',
+    ]),
+    bjpLogo: findFirstExistingAsset([
+      'images/bjp-logo',
+      'images/bjp-logo-1',
+      'bjp-logo',
     ]),
     heroPortrait: findFirstExistingAsset([
       'images/hero-desktop',

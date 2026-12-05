@@ -108,6 +108,7 @@ export default function LandingPageClient({ assets }: LandingPageClientProps) {
         language={language}
         onLanguageChange={handleLanguageChange}
         partyLogo={assets.partyLogo}
+        bjpLogo={assets.bjpLogo}
       />
 
       <main id="main-content" className="flex-1">
@@ -132,19 +133,14 @@ export default function LandingPageClient({ assets }: LandingPageClientProps) {
         <PublicUpdatesThreeColSection
           content={content}
           updateImages={assets.updateImages}
+          onSelectLocalityForConcern={handleSelectLocalityForConcern}
         />
 
         {/* Education, Profession & Public Profile */}
         <ProfileHorizontalBand content={content} />
 
-        {/* What Ward No. 32 Needs First + Sector 44 & Sector 51 */}
-        <WardSections
-          content={content}
-          heroAvenuePhoto={assets.wardPhotos.heroAvenue}
-          sector44Photo={assets.wardPhotos.sector44}
-          sector51Photo={assets.wardPhotos.sector51}
-          onSelectLocalityForConcern={handleSelectLocalityForConcern}
-        />
+        {/* What Ward No. 32 Needs First */}
+        <WardSections content={content} />
 
         {/* Photo Gallery & Media */}
         <GalleryMediaSection
@@ -167,7 +163,11 @@ export default function LandingPageClient({ assets }: LandingPageClientProps) {
       </main>
 
       {/* Deep Navy Footer */}
-      <Footer content={content} partyLogo={assets.partyLogo} />
+      <Footer
+        content={content}
+        partyLogo={assets.partyLogo}
+        bjpLogo={assets.bjpLogo}
+      />
     </div>
   );
 }

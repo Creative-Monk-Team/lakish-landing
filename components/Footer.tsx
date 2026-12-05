@@ -16,9 +16,10 @@ import PartyLogo from './PartyLogo';
 interface FooterProps {
   content: SiteContent;
   partyLogo: string | null;
+  bjpLogo: string | null;
 }
 
-export default function Footer({ content, partyLogo }: FooterProps) {
+export default function Footer({ content, partyLogo, bjpLogo }: FooterProps) {
   const [legalModal, setLegalModal] = useState<'privacy' | 'disclaimer' | null>(
     null
   );
@@ -36,15 +37,20 @@ export default function Footer({ content, partyLogo }: FooterProps) {
 
   return (
     <>
-      {/* Spacious 4-Column Deep Navy Footer with Readable Typography & Generous Link Spacing */}
-      <footer className="bg-[#081735] text-[#E2E8F0] border-t-[3px] border-[#FF8A00]">
+      {/* Spacious 4-Column Deep Navy Footer with BJP Saffron & Green Alliance Accent */}
+      <footer className="bg-[#081735] text-[#E2E8F0]">
+        <div
+          className="h-[4px] w-full bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+          aria-hidden="true"
+        />
         <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 md:px-10 lg:px-16 lg:py-24 xl:px-20">
           <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12 xl:gap-14">
-            {/* Col 1: Original Party Logo & Candidate Overview */}
+            {/* Col 1: Combined SAD + BJP Alliance Logos & Candidate Overview */}
             <div className="lg:col-span-4">
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center gap-4">
                 <PartyLogo
                   logoSrc={partyLogo}
+                  bjpLogoSrc={bjpLogo}
                   partyName={content.partyName}
                   size="md"
                   variant="dark"
@@ -96,18 +102,10 @@ export default function Footer({ content, partyLogo }: FooterProps) {
                 </li>
                 <li>
                   <a
-                    href="#sector-44-block"
+                    href="#ward-info"
                     className="hover:text-[#FFB600] transition-colors"
                   >
-                    {content.wardInfo.localities[0]?.name}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#sector-51-block"
-                    className="hover:text-[#FFB600] transition-colors"
-                  >
-                    {content.wardInfo.localities[1]?.name}
+                    {content.nav.wardInfo}
                   </a>
                 </li>
                 <li>

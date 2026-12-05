@@ -10,6 +10,7 @@ interface HeaderProps {
   language: LanguageCode;
   onLanguageChange: (lang: LanguageCode) => void;
   partyLogo: string | null;
+  bjpLogo: string | null;
 }
 
 const LANGUAGES: Array<{ code: LanguageCode; label: string }> = [
@@ -23,6 +24,7 @@ export default function Header({
   language,
   onLanguageChange,
   partyLogo,
+  bjpLogo,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -84,11 +86,12 @@ export default function Header({
     <>
       {/* Level 1: Desktop Utility Bar — Hidden on Mobile */}
       <div className="hidden lg:block bg-[#081735] text-[#E2E8F0] border-b border-white/10">
+        <div className="h-[3px] w-full bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]" aria-hidden="true" />
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-2 text-[13px] sm:px-8 md:px-10 lg:px-16 xl:px-20">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <span className="inline-flex items-center gap-2 font-semibold text-white">
               <MapPin
-                className="h-3.5 w-3.5 text-[#FFB600] shrink-0"
+                className="h-3.5 w-3.5 text-[#FF8A00] shrink-0"
                 aria-hidden="true"
               />
               <span>{content.utilityBar.location}</span>
@@ -99,7 +102,7 @@ export default function Header({
               className="hidden md:inline-flex items-center gap-2 text-[#CBD5E1] hover:text-[#FFB600] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFB600]"
             >
               <Mail
-                className="h-3.5 w-3.5 text-[#FFB600] shrink-0"
+                className="h-3.5 w-3.5 text-[#16A34A] shrink-0"
                 aria-hidden="true"
               />
               <span>{content.utilityBar.email}</span>
@@ -127,7 +130,7 @@ export default function Header({
                   aria-pressed={isActive}
                   className={`min-h-[34px] rounded-[4px] px-3 py-1 text-[13px] font-bold transition-colors whitespace-nowrap shrink-0 sm:px-4 sm:text-[14px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C] ${fontClass} ${
                     isActive
-                      ? 'bg-[#FF8A00] text-[#081735]'
+                      ? 'bg-[#FF6B00] text-white'
                       : 'text-[#0F1E46] hover:bg-white/80'
                   }`}
                 >
@@ -139,37 +142,50 @@ export default function Header({
         </div>
       </div>
 
-      {/* Level 2: Spacious Sticky White Navigation Header with Kesari Border */}
-      <header className="sticky top-0 z-40 bg-white border-b-2 border-[#FF8A00]">
+      {/* Level 2: Spacious Sticky White Navigation Header with BJP Saffron & Green Alliance Bar */}
+      <header className="sticky top-0 z-40 bg-white shadow-[0_2px_10px_rgba(8,23,53,0.06)]">
         <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8 md:px-10 lg:h-[88px] lg:px-16 xl:px-20">
-          {/* Candidate & Party Lockup */}
+          {/* Candidate & Combined SAD + BJP Alliance Logo Lockup */}
           <a
             href="#home"
-            className="flex items-center gap-3 min-w-0 sm:gap-4 lg:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+            className="flex items-center gap-3 min-w-0 sm:gap-3.5 lg:shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
           >
             <PartyLogo
               logoSrc={partyLogo}
+              bjpLogoSrc={bjpLogo}
               partyName={content.partyName}
               size="sm"
               variant="light"
             />
             <div className="min-w-0 leading-tight">
-              <div className="text-[22px] font-extrabold tracking-tight text-[#10245C] lg:text-[26px]">
+              <div className="text-[20px] font-extrabold tracking-tight text-[#10245C] sm:text-[22px] lg:text-[25px]">
                 {content.candidateName}
               </div>
-              <div className="mt-0.5 text-[13px] font-bold text-[#19479B]">
-                {language === 'pa'
-                  ? 'ਵਾਰਡ ਨੰ. 32'
-                  : language === 'hi'
-                    ? 'वार्ड नं. 32'
-                    : 'Ward No. 32'}
+              <div className="mt-0.5 flex items-center gap-1.5 text-[12px] font-bold sm:text-[13px]">
+                <span className="text-[#C2410C]">
+                  {language === 'pa'
+                    ? 'ਵਾਰਡ ਨੰ. 32'
+                    : language === 'hi'
+                      ? 'वार्ड नं. 32'
+                      : 'Ward No. 32'}
+                </span>
+                <span className="text-[#94A3B8]" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-[#138808]">
+                  {language === 'pa'
+                    ? 'ਅਕਾਲੀ ਦਲ – ਭਾਜਪਾ'
+                    : language === 'hi'
+                      ? 'अकाली दल – भाजपा'
+                      : 'SAD – BJP'}
+                </span>
               </div>
             </div>
           </a>
 
           {/* Well-Spaced Primary Navigation */}
           <nav
-            className="hidden lg:flex items-center gap-5 xl:gap-8"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
             aria-label="Primary navigation"
           >
             {navItems.map((item) => {
@@ -181,14 +197,14 @@ export default function Header({
                   aria-current={isActive ? 'location' : undefined}
                   className={`relative py-2.5 text-[14px] xl:text-[15px] font-bold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C] ${
                     isActive
-                      ? 'text-[#10245C]'
-                      : 'text-[#334155] hover:text-[#10245C]'
+                      ? 'text-[#C2410C]'
+                      : 'text-[#334155] hover:text-[#C2410C]'
                   }`}
                 >
                   {item.label}
                   {isActive && (
                     <span
-                      className="absolute inset-x-0 -bottom-[2px] h-[3px] bg-[#FF8A00]"
+                      className="absolute inset-x-0 -bottom-[2px] h-[3px] bg-gradient-to-r from-[#FF6B00] to-[#138808]"
                       aria-hidden="true"
                     />
                   )}
@@ -201,7 +217,7 @@ export default function Header({
           <div className="flex items-center gap-3 shrink-0">
             <a
               href="#concern"
-              className="hidden xl:inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-[#FF8A00] px-5 py-2.5 text-[14px] font-extrabold text-[#081735] hover:bg-[#FFB600] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
+              className="hidden xl:inline-flex min-h-[44px] items-center justify-center rounded-[4px] bg-[#FF6B00] px-5 py-2.5 text-[14px] font-extrabold text-white shadow-xs hover:bg-[#E05A00] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C]"
             >
               {content.hero.primaryCta}
             </a>
@@ -281,7 +297,7 @@ export default function Header({
                         aria-pressed={isActive}
                         className={`flex-1 min-h-[38px] rounded-[4px] px-3 py-1.5 text-[14px] font-bold transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10245C] ${fontClass} ${
                           isActive
-                            ? 'bg-[#FF8A00] text-[#081735]'
+                            ? 'bg-[#FF6B00] text-white'
                             : 'text-[#0F1E46] hover:bg-white/80'
                         }`}
                       >
@@ -294,7 +310,7 @@ export default function Header({
                 <a
                   href="#concern"
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[50px] w-full items-center justify-center rounded-[4px] bg-[#FF8A00] px-6 py-3 text-[15px] font-extrabold text-[#081735]"
+                  className="flex min-h-[50px] w-full items-center justify-center rounded-[4px] bg-[#FF6B00] px-6 py-3 text-[15px] font-extrabold text-white"
                 >
                   {content.hero.primaryCta}
                 </a>
@@ -302,6 +318,12 @@ export default function Header({
             </div>
           </nav>
         )}
+
+        {/* Signature BJP Saffron & Green Alliance Bottom Border */}
+        <div
+          className="h-[3px] w-full bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+          aria-hidden="true"
+        />
       </header>
     </>
   );

@@ -8,11 +8,13 @@ import type { PublicUpdateItem, SiteContent } from '@/lib/content';
 interface PublicUpdatesThreeColSectionProps {
   content: SiteContent;
   updateImages: Record<string, string>;
+  onSelectLocalityForConcern?: (localityId: 'sector-44' | 'sector-51') => void;
 }
 
 export default function PublicUpdatesThreeColSection({
   content,
   updateImages,
+  onSelectLocalityForConcern,
 }: PublicUpdatesThreeColSectionProps) {
   const [selectedUpdate, setSelectedUpdate] = useState<PublicUpdateItem | null>(
     null
@@ -47,12 +49,12 @@ export default function PublicUpdatesThreeColSection({
       {/* 1. Public Updates & Civic Bulletins — Horizontal Scrollable Cards */}
       <section
         id="updates"
-        className="w-full bg-[#F3F3F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
+        className="w-full bg-[#FFF9F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
-          <div className="flex flex-col justify-between gap-5 border-b border-[#CBD5E1] pb-7 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-5 border-b border-[#FDBA74]/60 pb-7 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[14px] font-extrabold tracking-wide text-[#19479B] sm:text-[15px]">
+              <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
                 {content.updates.editionLabel} · {content.updates.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -159,8 +161,15 @@ export default function PublicUpdatesThreeColSection({
         </div>
       </section>
 
-      {/* 2. Dedicated Ward No. 32 Constituency Overview Band (Separated from Updates Sidebar) */}
-      <section className="w-full bg-[#10245C] text-white py-14 sm:py-16 lg:py-24 border-t-4 border-[#FF8A00]">
+      {/* 2. Dedicated Ward No. 32 Constituency Overview Band */}
+      <section
+        id="ward-info"
+        className="relative w-full bg-[#10245C] text-white py-14 sm:py-16 lg:py-24"
+      >
+        <div
+          className="absolute inset-x-0 top-0 h-[4px] bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+          aria-hidden="true"
+        />
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
             <div className="lg:col-span-5">
@@ -175,26 +184,28 @@ export default function PublicUpdatesThreeColSection({
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#sector-44-block"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#FF8A00] px-6 py-3 text-[15px] font-extrabold text-[#081735] hover:bg-[#FFB600] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                <button
+                  type="button"
+                  onClick={() => onSelectLocalityForConcern?.('sector-44')}
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#FF6B00] px-6 py-3 text-[15px] font-extrabold text-white hover:bg-[#E05A00] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Sector 44</span>
-                </a>
-                <a
-                  href="#sector-51-block"
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#FFB600] px-6 py-3 text-[15px] font-extrabold text-[#081735] hover:bg-[#FF8A00] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectLocalityForConcern?.('sector-51')}
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-[4px] bg-[#138808] px-6 py-3 text-[15px] font-extrabold text-white hover:bg-[#0F6E06] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>Sector 51</span>
-                </a>
+                </button>
               </div>
             </div>
 
             <div className="lg:col-span-7">
               <dl className="divide-y divide-white/20 border-t border-b border-white/25">
-                {content.about.facts.slice(1, 5).map((fact) => (
+                {content.about.facts.slice(2, 5).map((fact) => (
                   <div
                     key={fact.label}
                     className="grid grid-cols-1 gap-1.5 py-5 sm:grid-cols-[210px_1fr] sm:gap-6"

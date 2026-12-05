@@ -42,9 +42,9 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal',
+  title: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal & BJP',
   description:
-    'Official public information website for Lakish (Shiromani Akali Dal), Ward No. 32 (Sectors 44 & 51), Chandigarh. Read civic priorities, share concerns, and access official voter links.',
+    'Official public information website for Lakish (Joint Candidate — Shiromani Akali Dal & BJP), Ward No. 32 (Sectors 44 & 51), Chandigarh. Read civic priorities, share concerns, and access official voter links.',
   alternates: {
     canonical: '/',
   },
@@ -64,9 +64,9 @@ export const metadata: Metadata = {
         follow: false,
       },
   openGraph: {
-    title: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal',
+    title: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal & BJP',
     description:
-      'Public civic information website for Lakish (Shiromani Akali Dal), Ward No. 32 (Sectors 44 & 51), Municipal Corporation Chandigarh.',
+      'Public civic information website for Lakish (Joint Candidate — Shiromani Akali Dal & BJP), Ward No. 32 (Sectors 44 & 51), Municipal Corporation Chandigarh.',
     url: `${SITE_URL}/`,
     siteName: 'Lakish — Ward No. 32, Chandigarh',
     type: 'website',
@@ -77,15 +77,15 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/images/og-lakish.jpg`,
         width: 1200,
         height: 630,
-        alt: 'Lakish — Shiromani Akali Dal Candidate for Ward No. 32, Chandigarh',
+        alt: 'Lakish — Joint Candidate (Shiromani Akali Dal & BJP) for Ward No. 32, Chandigarh',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal',
+    title: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal & BJP',
     description:
-      'Public civic information website for Lakish (Shiromani Akali Dal), Ward No. 32 (Sectors 44 & 51), Chandigarh.',
+      'Public civic information website for Lakish (Shiromani Akali Dal & BJP), Ward No. 32 (Sectors 44 & 51), Chandigarh.',
     images: [`${SITE_URL}/images/og-lakish.jpg`],
   },
 };

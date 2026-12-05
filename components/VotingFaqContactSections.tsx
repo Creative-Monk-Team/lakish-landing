@@ -67,12 +67,12 @@ export default function VotingFaqContactSections({
       {/* Voting Information — Clearly Separated Official Election Portals vs Explanatory Voter Guidance */}
       <section
         id="voting"
-        className="bg-[#F3F3F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
+        className="bg-[#FFF9F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#CBD5E1] pb-7 lg:flex-row lg:items-end">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#FDBA74]/60 pb-7 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[14px] font-extrabold tracking-wide text-[#19479B] sm:text-[15px]">
+              <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
                 {content.voting.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -86,9 +86,9 @@ export default function VotingFaqContactSections({
 
           {/* Statutory Notice + Official Election Symbol Card */}
           <div className="mt-9 grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="flex items-start gap-4 rounded-[4px] border border-[#CBD5E1] bg-white px-6 py-6 sm:px-8 sm:py-7 lg:col-span-8">
+            <div className="flex items-start gap-4 rounded-[4px] border border-[#FDBA74]/70 bg-white px-6 py-6 sm:px-8 sm:py-7 lg:col-span-8">
               <Info
-                className="mt-1 h-5 w-5 shrink-0 text-[#19479B]"
+                className="mt-1 h-5 w-5 shrink-0 text-[#C2410C]"
                 aria-hidden="true"
               />
               <div className="max-w-[74ch]">
@@ -101,15 +101,15 @@ export default function VotingFaqContactSections({
               </div>
             </div>
 
-            <div className="flex items-center gap-5 rounded-[4px] border border-[#CBD5E1] bg-white px-6 py-6 sm:px-7 lg:col-span-4">
+            <div className="flex items-center gap-5 rounded-[4px] border border-[#FDBA74]/70 bg-white px-6 py-6 sm:px-7 lg:col-span-4">
               <div
-                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#10245C]"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#FF6B00]/50 bg-[#FFF8F1] text-[#C2410C]"
                 aria-hidden="true"
               >
                 <Scale className="h-7 w-7" strokeWidth={1.9} />
               </div>
               <div className="min-w-0">
-                <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#19479B] sm:text-[13px]">
+                <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#138808] sm:text-[13px]">
                   {symbolCopy.kicker}
                 </p>
                 <p className="mt-0.5 text-[22px] font-extrabold tracking-tight text-[#10245C] sm:text-[24px] leading-tight">
@@ -122,15 +122,19 @@ export default function VotingFaqContactSections({
           {/* Spacious 2-Column Split: Official Authority Portals vs Candidate-Provided Checklist */}
           <div className="mt-10 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
             {/* Left 7 Cols: Official Government & Election Authority Portals */}
-            <div className="lg:col-span-7 overflow-hidden rounded-[4px] border border-[#CBD5E1] bg-white">
-              <div className="flex items-center gap-3 bg-[#10245C] px-6 py-5 text-white border-b-[3px] border-[#FF8A00] sm:px-8">
+            <div className="lg:col-span-7 overflow-hidden rounded-[4px] border border-[#FDBA74]/70 bg-white">
+              <div className="relative flex items-center gap-3 bg-[#10245C] px-6 py-5 text-white sm:px-8">
                 <ShieldCheck
-                  className="h-5 w-5 text-[#FFB600] shrink-0"
+                  className="h-5 w-5 text-[#4ADE80] shrink-0"
                   aria-hidden="true"
                 />
                 <h3 className="text-[clamp(1.375rem,1.8vw,1.625rem)] font-extrabold">
                   {content.voting.officialResourcesTitle}
                 </h3>
+                <div
+                  className="absolute inset-x-0 bottom-0 h-[3px] bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+                  aria-hidden="true"
+                />
               </div>
 
               <div className="divide-y divide-[#DCE2EA]">
@@ -163,9 +167,9 @@ export default function VotingFaqContactSections({
               </div>
 
               {/* Official 1950 National Voters' Helpline Strip */}
-              <div className="flex flex-col justify-between gap-5 border-t-[3px] border-[#FF8A00] bg-[#081735] px-6 py-6 text-white sm:flex-row sm:items-center sm:px-8 sm:py-7">
+              <div className="flex flex-col justify-between gap-5 border-t-[3px] border-[#FF6B00] bg-[#081735] px-6 py-6 text-white sm:flex-row sm:items-center sm:px-8 sm:py-7">
                 <div className="max-w-[46ch]">
-                  <p className="text-[15px] font-extrabold text-[#FFB600]">
+                  <p className="text-[15px] font-extrabold text-[#FF8A00]">
                     {content.voting.helplineTitle}
                   </p>
                   <p className="mt-1.5 text-[15px] leading-[1.65] text-[#E2E8F0]">
@@ -174,7 +178,7 @@ export default function VotingFaqContactSections({
                 </div>
                 <a
                   href={`tel:${content.voting.helplineNumber}`}
-                  className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[4px] bg-[#FF8A00] px-7 py-3 text-[22px] font-extrabold tabular-nums text-[#081735] hover:bg-[#FFB600] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[4px] bg-[#FF6B00] px-7 py-3 text-[22px] font-extrabold tabular-nums text-white hover:bg-[#E05A00] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <Phone className="h-5 w-5" aria-hidden="true" />
                   <span>{content.voting.helplineNumber}</span>
@@ -183,9 +187,9 @@ export default function VotingFaqContactSections({
             </div>
 
             {/* Right 5 Cols: Explanatory Voter Readiness Guidance */}
-            <div className="lg:col-span-5 overflow-hidden rounded-[4px] border border-[#CBD5E1] bg-white">
-              <div className="border-b border-[#DCE2EA] bg-[#FAF8F3] px-6 py-6 sm:px-8">
-                <p className="text-[13px] font-extrabold tracking-wide text-[#B45309] sm:text-[14px]">
+            <div className="lg:col-span-5 overflow-hidden rounded-[4px] border border-[#FDBA74]/70 bg-white">
+              <div className="border-b border-[#FDBA74]/50 bg-[#FFF8F1] px-6 py-6 sm:px-8">
+                <p className="text-[13px] font-extrabold tracking-wide text-[#138808] sm:text-[14px]">
                   {content.voting.guidanceBadge}
                 </p>
                 <h3 className="mt-1.5 text-[clamp(1.375rem,1.8vw,1.625rem)] font-extrabold text-[#10245C]">
@@ -200,7 +204,7 @@ export default function VotingFaqContactSections({
                 {content.voting.checklist.map((item, idx) => (
                   <li key={item.title} className="py-6">
                     <div className="flex items-baseline gap-4">
-                      <span className="shrink-0 text-[18px] font-extrabold tabular-nums text-[#FF8A00]">
+                      <span className="shrink-0 text-[18px] font-extrabold tabular-nums text-[#FF6B00]">
                         {String(idx + 1).padStart(2, '0')}.
                       </span>
                       <div>
@@ -228,7 +232,7 @@ export default function VotingFaqContactSections({
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
             <div className="lg:col-span-4">
-              <p className="text-[14px] font-extrabold tracking-wide text-[#19479B] sm:text-[15px]">
+              <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
                 {content.faq.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -240,7 +244,7 @@ export default function VotingFaqContactSections({
             </div>
 
             <div className="lg:col-span-8">
-              <div className="divide-y divide-[#DCE2EA] border-t-2 border-b border-[#10245C]">
+              <div className="divide-y divide-[#DCE2EA] border-t-2 border-b border-[#FF6B00]">
                 {content.faq.items.map((item, index) => {
                   const isOpen = openFaqId === item.id;
                   const panelId = `${item.id}-panel`;
@@ -293,12 +297,12 @@ export default function VotingFaqContactSections({
         </div>
       </section>
 
-      {/* Contact Band directly above Deep Navy Footer — Clean Address & Numbers Without Square Boxes */}
-      <section id="contact" className="bg-[#19479B] text-white">
+      {/* Contact Band directly above Deep Navy Footer — Rich BJP Saffron & Deep Navy Alliance Accent */}
+      <section id="contact" className="bg-[#10245C] text-white border-t-4 border-[#FF6B00]">
         <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 md:px-10 lg:px-16 lg:py-20 xl:px-20">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <p className="text-[14px] font-extrabold tracking-wide text-[#FFB600]">
+              <p className="text-[14px] font-extrabold tracking-wide text-[#FF8A00]">
                 {content.contact.kicker}
               </p>
               <h2 className="mt-1.5 text-[clamp(1.625rem,2.4vw,2.125rem)] font-extrabold text-white leading-tight">
@@ -312,7 +316,7 @@ export default function VotingFaqContactSections({
             <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 lg:col-span-8">
               <div className="flex items-start gap-3">
                 <MapPin
-                  className="mt-1 h-5 w-5 shrink-0 text-[#FFB600]"
+                  className="mt-1 h-5 w-5 shrink-0 text-[#FF8A00]"
                   aria-hidden="true"
                 />
                 <div className="text-[15px] leading-[1.68]">
@@ -327,7 +331,7 @@ export default function VotingFaqContactSections({
 
               <div className="flex items-start gap-3">
                 <Mail
-                  className="mt-1 h-5 w-5 shrink-0 text-[#FFB600]"
+                  className="mt-1 h-5 w-5 shrink-0 text-[#4ADE80]"
                   aria-hidden="true"
                 />
                 <div className="text-[15px] leading-[1.68]">
@@ -345,7 +349,7 @@ export default function VotingFaqContactSections({
 
               <div className="flex items-start gap-3">
                 <Phone
-                  className="mt-1 h-5 w-5 shrink-0 text-[#FFB600]"
+                  className="mt-1 h-5 w-5 shrink-0 text-[#FF8A00]"
                   aria-hidden="true"
                 />
                 <div className="text-[15px] leading-[1.68]">
@@ -369,7 +373,7 @@ export default function VotingFaqContactSections({
             </p>
             <a
               href="#concern"
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[4px] bg-[#FF8A00] px-7 py-3 text-[15px] font-extrabold text-[#081735] hover:bg-[#FFB600] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-[4px] bg-[#FF6B00] px-7 py-3 text-[15px] font-extrabold text-white hover:bg-[#E05A00] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span>{content.contact.directConcernCta}</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

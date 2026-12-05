@@ -220,7 +220,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
   en: {
     langLabel: 'English',
     candidateName: 'Lakish',
-    partyName: 'Shiromani Akali Dal',
+    partyName: 'Shiromani Akali Dal & BJP',
     designation: 'Candidate Information Portal · Ward No. 32, Chandigarh',
     constituencyShort: 'Ward No. 32 · Sectors 44 & 51, Chandigarh',
     utilityBar: {
@@ -243,27 +243,27 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     hero: {
       constituencyKicker: 'Ward No. 32 · Municipal Corporation Chandigarh · Sectors 44 & 51',
       headline: 'Lakish',
-      roleLine: 'Shiromani Akali Dal · Ward No. 32, Chandigarh',
+      roleLine: 'Joint Candidate (Shiromani Akali Dal & BJP) · Ward No. 32, Chandigarh',
       intro:
         'Official candidate and public information portal for residents of Sector 44 and Sector 51. Review constituency civic priorities, access verified election resources, and share neighbourhood concerns directly with the ward desk.',
       primaryCta: 'Share Your Concern',
       secondaryCta: 'Voting Information',
       tertiaryLink: 'Know Your Candidate',
       portraitFrameLabel: 'Official Candidate Photograph',
-      portraitCaption: 'Lakish — Shiromani Akali Dal, Ward No. 32, Chandigarh',
+      portraitCaption: 'Lakish — Joint Candidate (Shiromani Akali Dal & BJP), Ward No. 32, Chandigarh',
       portraitPendingNote:
         'Verified original portrait photograph will appear in this frame.',
       metaFacts: [
         { label: 'Constituency', value: 'Ward No. 32, Chandigarh' },
         { label: 'Localities Covered', value: 'Sector 44 & Sector 51' },
-        { label: 'Political Affiliation', value: 'Shiromani Akali Dal' },
+        { label: 'Political Alliance', value: 'Shiromani Akali Dal & BJP' },
       ],
     },
     about: {
       kicker: 'Know Your Candidate',
       heading: 'Grounded public representation for Ward No. 32',
       paragraphs: [
-        'This public information page introduces Lakish, associated with Shiromani Akali Dal, focused on civic representation and everyday municipal accountability across Ward No. 32 (Sectors 44 and 51) in Chandigarh.',
+        'This public information page introduces Lakish, joint candidate of the Shiromani Akali Dal and Bharatiya Janata Party (BJP), focused on civic representation and everyday municipal accountability across Ward No. 32 (Sectors 44 and 51) in Chandigarh.',
         'Municipal governance directly shapes daily life—from road maintenance, water supply pressure, and stormwater drainage to clean neighbourhood parks, orderly parking, and timely waste collection. The emphasis of this outreach is direct listening with resident welfare associations, shopkeepers, senior citizens, and families across both sectors.',
         'All factual details on this page are structured for transparency, clearly separating candidate-provided public information from official resources issued by the State Election Commission, Chandigarh and the Election Commission of India.',
       ],
@@ -272,7 +272,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       factHeading: 'Candidate Summary',
       facts: [
         { label: 'Candidate Name', value: 'Lakish' },
-        { label: 'Political Party', value: 'Shiromani Akali Dal' },
+        { label: 'Political Alliance', value: 'Shiromani Akali Dal & BJP' },
         { label: 'Municipal Ward', value: 'Ward No. 32, Municipal Corporation Chandigarh' },
         { label: 'Primary Localities', value: 'Sector 44 and Sector 51, Chandigarh' },
         { label: 'Public Focus', value: 'Civic infrastructure, sanitation, parks, and resident grievance follow-up' },
@@ -325,8 +325,8 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           title: 'Political & Public Profile',
           items: [
             {
-              label: 'Party Affiliation',
-              value: 'Shiromani Akali Dal (SAD), Chandigarh unit.',
+              label: 'Alliance & Party',
+              value: 'Joint Candidate — Shiromani Akali Dal (SAD) & Bharatiya Janata Party (BJP), Chandigarh.',
             },
             {
               label: 'Constituency Scope',
@@ -706,7 +706,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
         'Connect for civic discussions, resident welfare association meetings, or neighbourhood issue follow-ups in Sector 44 and Sector 51.',
       officeTitle: 'Ward Office & Public Desk Details',
       officeRows: [
-        { label: 'Candidate', value: 'Lakish (Shiromani Akali Dal)' },
+        { label: 'Candidate', value: 'Lakish (Shiromani Akali Dal & BJP)' },
         { label: 'Constituency', value: 'Ward No. 32 — Sector 44 & Sector 51, Chandigarh' },
         { label: 'Public Desk Hours', value: 'Monday to Saturday, 10:00 AM – 6:00 PM' },
         { label: 'Email Correspondence', value: 'contact@lakishward32.in' },
@@ -720,7 +720,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     },
     footer: {
       aboutSummary:
-        'Official candidate and public civic information portal for Lakish (Shiromani Akali Dal), Ward No. 32 (Sectors 44 & 51), Chandigarh.',
+        'Official candidate and public civic information portal for Lakish (Joint Candidate — Shiromani Akali Dal & BJP), Ward No. 32 (Sectors 44 & 51), Chandigarh.',
       quickLinksTitle: 'Quick Navigation',
       wardResourcesTitle: 'Ward & Election Links',
       contactTitle: 'Ward No. 32 Desk',
@@ -735,7 +735,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       ],
       disclaimerModalTitle: 'Public Information Disclaimer',
       disclaimerModalParagraphs: [
-        'This website is a candidate public information portal for Ward No. 32, Chandigarh, associated with Shiromani Akali Dal.',
+        'This website is a candidate public information portal for Ward No. 32, Chandigarh, representing the joint Shiromani Akali Dal & BJP alliance.',
         'It is NOT an official government website of the Municipal Corporation Chandigarh (MCC), the State Election Commission, Chandigarh, or the Election Commission of India.',
         'Links to statutory election and municipal websites are provided strictly for resident convenience. Residents must verify official polling dates, electoral roll status, and municipal notifications directly on official government portals.',
       ],
@@ -746,7 +746,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
   pa: {
     langLabel: 'ਪੰਜਾਬੀ',
     candidateName: 'ਲਕਿਸ਼',
-    partyName: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ',
+    partyName: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ',
     designation: 'ਉਮੀਦਵਾਰ ਜਾਣਕਾਰੀ ਪੋਰਟਲ · ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ',
     constituencyShort: 'ਵਾਰਡ ਨੰ. 32 · ਸੈਕਟਰ 44 ਅਤੇ 51, ਚੰਡੀਗੜ੍ਹ',
     utilityBar: {
@@ -769,26 +769,26 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     hero: {
       constituencyKicker: 'ਵਾਰਡ ਨੰ. 32 · ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ · ਸੈਕਟਰ 44 ਅਤੇ 51',
       headline: 'ਲਕਿਸ਼',
-      roleLine: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ · ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ',
+      roleLine: 'ਸਾਂਝੇ ਉਮੀਦਵਾਰ (ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ) · ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ',
       intro:
         'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਅਧਿਕਾਰਤ ਉਮੀਦਵਾਰ ਅਤੇ ਜਨਤਕ ਜਾਣਕਾਰੀ ਪੋਰਟਲ। ਵਾਰਡ ਦੀਆਂ ਨਾਗਰਿਕ ਤਰਜੀਹਾਂ ਵੇਖੋ, ਪ੍ਰਮਾਣਿਤ ਚੋਣ ਸਰੋਤਾਂ ਤੱਕ ਪਹੁੰਚ ਕਰੋ, ਅਤੇ ਆਪਣੇ ਮੁਹੱਲੇ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਸਿੱਧੇ ਵਾਰਡ ਡੈਸਕ ਨਾਲ ਸਾਂਝੀਆਂ ਕਰੋ।',
       primaryCta: 'ਆਪਣੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ',
       secondaryCta: 'ਵੋਟਿੰਗ ਜਾਣਕਾਰੀ',
       tertiaryLink: 'ਉਮੀਦਵਾਰ ਬਾਰੇ ਜਾਣੋ',
       portraitFrameLabel: 'ਅਧਿਕਾਰਤ ਉਮੀਦਵਾਰ ਫੋਟੋ',
-      portraitCaption: 'ਲਕਿਸ਼ — ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ, ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ',
+      portraitCaption: 'ਲਕਿਸ਼ — ਸਾਂਝੇ ਉਮੀਦਵਾਰ (ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ), ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ',
       portraitPendingNote: 'ਪ੍ਰਮਾਣਿਤ ਅਸਲੀ ਉਮੀਦਵਾਰ ਫੋਟੋ ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗੀ।',
       metaFacts: [
         { label: 'ਹਲਕਾ / ਵਾਰਡ', value: 'ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ' },
         { label: 'ਸ਼ਾਮਲ ਇਲਾਕੇ', value: 'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51' },
-        { label: 'ਰਾਜਨੀਤਿਕ ਪਾਰਟੀ', value: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ' },
+        { label: 'ਰਾਜਨੀਤਿਕ ਗੱਠਜੋੜ', value: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ' },
       ],
     },
     about: {
       kicker: 'ਆਪਣੇ ਉਮੀਦਵਾਰ ਨੂੰ ਜਾਣੋ',
       heading: 'ਵਾਰਡ ਨੰ. 32 ਲਈ ਜ਼ਿੰਮੇਵਾਰ ਅਤੇ ਜਨਤਕ ਨੁਮਾਇੰਦਗੀ',
       paragraphs: [
-        'ਇਹ ਜਨਤਕ ਜਾਣਕਾਰੀ ਪੰਨਾ ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਨਾਲ ਜੁੜੇ ਲਕਿਸ਼ ਬਾਰੇ ਜਾਣਕਾਰੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਦਾ ਧਿਆਨ ਚੰਡੀਗੜ੍ਹ ਦੇ ਵਾਰਡ ਨੰ. 32 (ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51) ਵਿੱਚ ਨਾਗਰਿਕ ਸਹੂਲਤਾਂ ਅਤੇ ਰੋਜ਼ਾਨਾ ਮਿਊਂਸਪਲ ਜਵਾਬਦੇਹੀ ਉੱਤੇ ਹੈ।',
+        'ਇਹ ਜਨਤਕ ਜਾਣਕਾਰੀ ਪੰਨਾ ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਰਤੀ ਜਨਤਾ ਪਾਰਟੀ (ਭਾਜਪਾ) ਦੇ ਸਾਂਝੇ ਉਮੀਦਵਾਰ ਲਕਿਸ਼ ਬਾਰੇ ਜਾਣਕਾਰੀ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਦਾ ਧਿਆਨ ਚੰਡੀਗੜ੍ਹ ਦੇ ਵਾਰਡ ਨੰ. 32 (ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51) ਵਿੱਚ ਨਾਗਰਿਕ ਸਹੂਲਤਾਂ ਅਤੇ ਰੋਜ਼ਾਨਾ ਮਿਊਂਸਪਲ ਜਵਾਬਦੇਹੀ ਉੱਤੇ ਹੈ।',
         'ਨਗਰ ਨਿਗਮ ਦਾ ਪ੍ਰਬੰਧ ਰੋਜ਼ਾਨਾ ਜੀਵਨ ਨੂੰ ਸਿੱਧਾ ਪ੍ਰਭਾਵਿਤ ਕਰਦਾ ਹੈ — ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਦੀ ਮੁਰੰਮਤ, ਪੀਣ ਵਾਲੇ ਪਾਣੀ ਦਾ ਪ੍ਰੈਸ਼ਰ, ਬਰਸਾਤੀ ਪਾਣੀ ਦੀ ਨਿਕਾਸੀ, ਸਾਫ਼ ਪਾਰਕ, ਸੁਚਾਰੂ ਪਾਰਕਿੰਗ ਅਤੇ ਸਮੇਂ ਸਿਰ ਕੂੜਾ ਚੁੱਕਣਾ। ਇਸ ਮੁਹਿੰਮ ਦਾ ਮੁੱਖ ਆਧਾਰ ਰੈਜ਼ੀਡੈਂਟ ਵੈਲਫੇਅਰ ਐਸੋਸੀਏਸ਼ਨਾਂ, ਦੁਕਾਨਦਾਰਾਂ, ਬਜ਼ੁਰਗਾਂ ਅਤੇ ਪਰਿਵਾਰਾਂ ਨਾਲ ਸਿੱਧਾ ਸੰਵਾਦ ਹੈ।',
         'ਇਸ ਪੰਨੇ ਉੱਤੇ ਦਿੱਤੀ ਗਈ ਸਾਰੀ ਜਾਣਕਾਰੀ ਪਾਰਦਰਸ਼ਤਾ ਲਈ ਤਿਆਰ ਕੀਤੀ ਗਈ ਹੈ, ਜਿਸ ਵਿੱਚ ਉਮੀਦਵਾਰ ਵੱਲੋਂ ਦਿੱਤੀ ਗਈ ਜਾਣਕਾਰੀ ਅਤੇ ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ ਦੇ ਅਧਿਕਾਰਤ ਸਰੋਤਾਂ ਨੂੰ ਸਪਸ਼ਟ ਤੌਰ ’ਤੇ ਵੱਖ ਰੱਖਿਆ ਗਿਆ ਹੈ।',
       ],
@@ -797,7 +797,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       factHeading: 'ਉਮੀਦਵਾਰ ਸੰਖੇਪ',
       facts: [
         { label: 'ਉਮੀਦਵਾਰ ਦਾ ਨਾਮ', value: 'ਲਕਿਸ਼' },
-        { label: 'ਰਾਜਨੀਤਿਕ ਪਾਰਟੀ', value: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ' },
+        { label: 'ਰਾਜਨੀਤਿਕ ਗੱਠਜੋੜ', value: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ' },
         { label: 'ਨਗਰ ਨਿਗਮ ਵਾਰਡ', value: 'ਵਾਰਡ ਨੰ. 32, ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ' },
         { label: 'ਮੁੱਖ ਇਲਾਕੇ', value: 'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51, ਚੰਡੀਗੜ੍ਹ' },
         { label: 'ਜਨਤਕ ਧਿਆਨ', value: 'ਨਾਗਰਿਕ ਢਾਂਚਾ, ਸਫ਼ਾਈ, ਪਾਰਕ ਅਤੇ ਨਿਵਾਸੀ ਸ਼ਿਕਾਇਤਾਂ ਦੀ ਪੈਰਵੀ' },
@@ -807,7 +807,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       kicker: 'ਪਿਛੋਕੜ ਅਤੇ ਜਨਤਕ ਪ੍ਰੋਫਾਈਲ',
       heading: 'ਸਿੱਖਿਆ, ਪੇਸ਼ਾ ਅਤੇ ਜਨਤਕ ਪ੍ਰੋਫਾਈਲ',
       subheading:
-        'ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਉਮੀਦਵਾਰ ਦੇ ਪਿਛੋਕੜ, ਪਾਰਟੀ ਸਾਂਝ ਅਤੇ ਸਥਾਨਕ ਨਾਗਰਿਕ ਸਰਗਰਮੀ ਦਾ ਸਪਸ਼ਟ ਵੇਰਵਾ।',
+        'ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਉਮੀਦਵਾਰ ਦੇ ਪਿਛੋਕੜ, ਗੱਠਜੋੜ ਸਾਂਝ ਅਤੇ ਸਥਾਨਕ ਨਾਗਰਿਕ ਸਰਗਰਮੀ ਦਾ ਸਪਸ਼ਟ ਵੇਰਵਾ।',
       columns: [
         {
           key: 'education',
@@ -850,8 +850,8 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           title: 'ਰਾਜਨੀਤਿਕ ਅਤੇ ਜਨਤਕ ਪ੍ਰੋਫਾਈਲ',
           items: [
             {
-              label: 'ਪਾਰਟੀ ਸਾਂਝ',
-              value: 'ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ (SAD), ਚੰਡੀਗੜ੍ਹ ਇਕਾਈ।',
+              label: 'ਗੱਠਜੋੜ ਅਤੇ ਪਾਰਟੀ',
+              value: 'ਸਾਂਝੇ ਉਮੀਦਵਾਰ — ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ (SAD) ਅਤੇ ਭਾਰਤੀ ਜਨਤਾ ਪਾਰਟੀ (ਭਾਜਪਾ), ਚੰਡੀਗੜ੍ਹ।',
             },
             {
               label: 'ਵਾਰਡ ਖੇਤਰ',
@@ -897,18 +897,18 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           title: 'ਸਫ਼ਾਈ ਅਤੇ ਘਰ-ਘਰ ਤੋਂ ਕੂੜਾ ਇਕੱਠਾ ਕਰਨਾ',
           summary:
             'ਨਿਯਮਿਤ ਸਮੇਂ ’ਤੇ ਰੋਜ਼ਾਨਾ ਕੂੜਾ ਚੁੱਕਣਾ, ਮਾਰਕੀਟ ਦੀਆਂ ਪਿਛਲੀਆਂ ਗਲੀਆਂ ਦੀ ਸਫ਼ਾਈ ਅਤੇ ਕੂੜਾ ਕੇਂਦਰਾਂ ਦੀ ਸਹੀ ਸੰਭਾਲ।',
-          scope: 'ਰੋਜ਼ਾਨਾ ਸਫ਼ਾਈ ਵਿਵਸਥਾ',
+          scope: 'ਰੋਜ਼ਾਨਾ ਸਫ਼ਾਈ ਪ੍ਰਬੰਧ',
         },
         {
           number: '05',
-          title: 'ਮੁਹੱਲਾ ਪਾਰਕ, ਗ੍ਰੀਨ ਬੈਲਟ ਅਤੇ ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ',
+          title: 'ਮੁਹੱਲਾ ਪਾਰਕ, ਹਰਿਆਲੀ ਅਤੇ ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ',
           summary:
-            'ਸੈਰ ਕਰਨ ਵਾਲੇ ਟਰੈਕ, ਬੈਂਚ, ਬੱਚਿਆਂ ਦੇ ਖੇਡ ਖੇਤਰ ਅਤੇ ਸ਼ਾਮ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਚਾਲੂ LED ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ।',
-          scope: 'ਪਾਰਕ ਅਤੇ ਸ਼ਾਮ ਦੀ ਸੁਰੱਖਿਆ',
+            'ਸੈਰ ਟਰੈਕ, ਬੈਂਚ, ਬੱਚਿਆਂ ਦੇ ਖੇਡ ਖੇਤਰ ਅਤੇ ਸ਼ਾਮ ਸਮੇਂ ਸੁਰੱਖਿਆ ਲਈ ਚਾਲੂ LED ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ।',
+          scope: 'ਜਨਤਕ ਪਾਰਕ ਅਤੇ ਰੋਸ਼ਨੀ',
         },
         {
           number: '06',
-          title: 'ਪਾਰਕਿੰਗ ਵਿਵਸਥਾ ਅਤੇ ਜਵਾਬਦੇਹ MCC ਸੇਵਾਵਾਂ',
+          title: 'ਪਾਰਕਿੰਗ ਪ੍ਰਬੰਧ ਅਤੇ ਸ਼ਿਕਾਇਤ ਨਿਵਾਰਣ',
           summary:
             'ਸੁਸਾਇਟੀਆਂ ਅਤੇ ਬਜ਼ਾਰਾਂ ਨੇੜੇ ਸੁਚਾਰੂ ਪਾਰਕਿੰਗ ਤਾਲਮੇਲ ਅਤੇ ਨਗਰ ਨਿਗਮ ਸ਼ਿਕਾਇਤਾਂ ਦੀ ਪਾਰਦਰਸ਼ੀ ਪੈਰਵੀ।',
           scope: 'ਨਿਵਾਸੀ ਸਹੂਲਤ ਅਤੇ ਜਵਾਬਦੇਹੀ',
@@ -919,59 +919,59 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       kicker: 'ਆਪਣੇ ਵਾਰਡ ਨੂੰ ਜਾਣੋ',
       heading: 'ਦੋ ਸੈਕਟਰ, ਸਾਂਝੀਆਂ ਨਾਗਰਿਕ ਲੋੜਾਂ',
       subheading:
-        'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਦਾ ਵਾਰਡ ਨੰ. 32 ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਨੂੰ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ, ਜਿਨ੍ਹਾਂ ਦੀਆਂ ਆਪਣੀਆਂ ਰਿਹਾਇਸ਼ੀ ਅਤੇ ਨਾਗਰਿਕ ਲੋੜਾਂ ਹਨ।',
+        'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਦੇ ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਸ਼ਾਮਲ ਹਨ।',
       localities: [
         {
           id: 'sector-44',
           name: 'ਸੈਕਟਰ 44, ਚੰਡੀਗੜ੍ਹ',
-          subhead: 'ਰਿਹਾਇਸ਼ੀ ਘਰ, ਸਰਗਰਮ ਬਜ਼ਾਰ ਅਤੇ ਵਿੱਦਿਅਕ ਸੰਸਥਾਵਾਂ',
+          subhead: 'ਰਿਹਾਇਸ਼ੀ ਇਲਾਕੇ, ਬਜ਼ਾਰ ਅਤੇ ਭਾਈਚਾਰਕ ਸਹੂਲਤਾਂ',
           overview:
-            'ਸੈਕਟਰ 44 ਦੱਖਣੀ ਚੰਡੀਗੜ੍ਹ ਦਾ ਪ੍ਰਮੁੱਖ ਸੈਕਟਰ ਹੈ ਜਿੱਥੇ ਸੁਤੰਤਰ ਘਰ, ਸੁਸਾਇਟੀ ਫਲੈਟ, ਸਥਾਨਕ ਬਜ਼ਾਰ, ਸਕੂਲ ਅਤੇ ਪਾਰਕ ਸਥਿਤ ਹਨ।',
+            'ਸੈਕਟਰ 44 ਦੱਖਣੀ ਚੰਡੀਗੜ੍ਹ ਦਾ ਪ੍ਰਮੁੱਖ ਸੈਕਟਰ ਹੈ ਜਿੱਥੇ ਸੁਤੰਤਰ ਘਰ, ਸੁਸਾਇਟੀ ਫਲੈਟ, ਬਜ਼ਾਰ, ਸਕੂਲ ਅਤੇ ਪਾਰਕ ਹਨ।',
           rows: [
             {
-              label: 'ਰਿਹਾਇਸ਼ੀ ਢਾਂਚਾ',
-              value: 'ਸੁਤੰਤਰ ਕੋਠੀਆਂ, ਚੰਡੀਗੜ੍ਹ ਹਾਊਸਿੰਗ ਬੋਰਡ (CHB) ਮਕਾਨ ਅਤੇ ਬਹੁ-ਮੰਜ਼ਿਲਾ ਸੁਸਾਇਟੀ ਬਲਾਕ।',
+              label: 'ਰਿਹਾਇਸ਼ੀ ਖੇਤਰ',
+              value: 'ਪਲਾਟਡ ਘਰ, CHB ਮਕਾਨ ਅਤੇ ਕੋਆਪਰੇਟਿਵ ਸੁਸਾਇਟੀ ਬਲਾਕ।',
             },
             {
               label: 'ਮੁੱਖ ਜਨਤਕ ਥਾਵਾਂ',
-              value: 'ਸੈਕਟਰ 44 ਮੁੱਖ ਅਤੇ ਅੰਦਰੂਨੀ ਮਾਰਕੀਟਾਂ, ਗ੍ਰੀਨ ਬੈਲਟ, ਕਮਿਊਨਿਟੀ ਸੈਂਟਰ ਅਤੇ ਸਕੂਲ।',
+              value: 'ਸੈਕਟਰ 44 ਬਜ਼ਾਰ, ਹਰੇ ਪਾਰਕ, ਕਮਿਊਨਿਟੀ ਸੈਂਟਰ ਅਤੇ ਵਿੱਦਿਅਕ ਅਦਾਰੇ।',
             },
             {
               label: 'ਮੁੱਖ ਮਿਊਂਸਪਲ ਲੋੜਾਂ',
-              value: 'ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਦੀ ਰੀਕਾਰਪੇਟਿੰਗ, ਮਾਰਕੀਟ ਪਾਰਕਿੰਗ ਪ੍ਰਬੰਧ, ਪਾਰਕਾਂ ਦੀ ਸੰਭਾਲ ਅਤੇ ਡਰੇਨ ਸਫ਼ਾਈ।',
+              value: 'ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਦੀ ਮੁਰੰਮਤ, ਬਜ਼ਾਰ ਪਾਰਕਿੰਗ, ਪਾਰਕਾਂ ਦੀ ਸਾਂਭ-ਸੰਭਾਲ ਅਤੇ ਡਰੇਨ ਸਫ਼ਾਈ।',
             },
             {
-              label: 'ਨਗਰ ਨਿਗਮ ਅਧਿਕਾਰ ਖੇਤਰ',
+              label: 'ਨਗਰ ਨਿਗਮ ਖੇਤਰ',
               value: 'ਵਾਰਡ ਨੰ. 32 · ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ (MCC)।',
             },
           ],
-          ctaLabel: 'ਸੈਕਟਰ 44 ਦੀ ਸਮੱਸਿਆ ਦਰਜ ਕਰੋ',
+          ctaLabel: 'ਸੈਕਟਰ 44 ਦੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ',
         },
         {
           id: 'sector-51',
           name: 'ਸੈਕਟਰ 51, ਚੰਡੀਗੜ੍ਹ',
           subhead: 'ਕੋਆਪਰੇਟਿਵ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਅਤੇ ਸਾਂਝੀਆਂ ਸਹੂਲਤਾਂ',
           overview:
-            'ਸੈਕਟਰ 51 ਮੁੱਖ ਤੌਰ ’ਤੇ ਚੰਡੀਗੜ੍ਹ ਹਾਊਸਿੰਗ ਬੋਰਡ ਅਤੇ ਕੋਆਪਰੇਟਿਵ ਗਰੁੱਪ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਲਈ ਜਾਣਿਆ ਜਾਂਦਾ ਹੈ, ਜਿੱਥੇ ਸਾਂਝੇ ਢਾਂਚੇ ਦੀ ਮਜ਼ਬੂਤੀ ਜ਼ਰੂਰੀ ਹੈ।',
+            'ਸੈਕਟਰ 51 ਮੁੱਖ ਤੌਰ ’ਤੇ CHB ਕੰਪਲੈਕਸਾਂ ਅਤੇ ਕੋਆਪਰੇਟਿਵ ਗਰੁੱਪ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਲਈ ਜਾਣਿਆ ਜਾਂਦਾ ਹੈ।',
           rows: [
             {
-              label: 'ਰਿਹਾਇਸ਼ੀ ਢਾਂਚਾ',
-              value: 'ਕੋਆਪਰੇਟਿਵ ਗਰੁੱਪ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਅਤੇ CHB ਫਲੈਟਾਂ ਦੇ ਪਰਿਵਾਰਕ ਕੰਪਲੈਕਸ।',
+              label: 'ਰਿਹਾਇਸ਼ੀ ਖੇਤਰ',
+              value: 'ਕੋਆਪਰੇਟਿਵ ਗਰੁੱਪ ਹਾਊਸਿੰਗ ਸੁਸਾਇਟੀਆਂ ਅਤੇ CHB ਰਿਹਾਇਸ਼ੀ ਫਲੈਟ।',
             },
             {
               label: 'ਮੁੱਖ ਜਨਤਕ ਥਾਵਾਂ',
-              value: 'ਸੁਸਾਇਟੀ ਪਾਰਕ, ਸਥਾਨਕ ਬੂਥ ਮਾਰਕੀਟਾਂ, ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਅਤੇ ਸਾਂਝੀਆਂ ਥਾਵਾਂ।',
+              value: 'ਸੁਸਾਇਟੀ ਪਾਰਕ, ਸਥਾਨਕ ਸ਼ਾਪਿੰਗ ਬੂਥ, ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਅਤੇ ਸਾਂਝੀਆਂ ਥਾਵਾਂ।',
             },
             {
               label: 'ਮੁੱਖ ਮਿਊਂਸਪਲ ਲੋੜਾਂ',
-              value: 'ਉੱਪਰਲੀਆਂ ਮੰਜ਼ਿਲਾਂ ਲਈ ਪਾਣੀ ਦਾ ਪ੍ਰੈਸ਼ਰ, ਸੁਚਾਰੂ ਪਾਰਕਿੰਗ, LED ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ ਅਤੇ ਸਮੇਂ ਸਿਰ ਕੂੜਾ ਚੁੱਕਣਾ।',
+              value: 'ਉੱਪਰਲੀਆਂ ਮੰਜ਼ਿਲਾਂ ਲਈ ਪਾਣੀ ਦਾ ਪ੍ਰੈਸ਼ਰ, ਪਾਰਕਿੰਗ ਪ੍ਰਬੰਧ, LED ਲਾਈਟਾਂ ਅਤੇ ਕੂੜਾ ਪ੍ਰਬੰਧ।',
             },
             {
-              label: 'ਨਗਰ ਨਿਗਮ ਅਧਿਕਾਰ ਖੇਤਰ',
+              label: 'ਨਗਰ ਨਿਗਮ ਖੇਤਰ',
               value: 'ਵਾਰਡ ਨੰ. 32 · ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ (MCC)।',
             },
           ],
-          ctaLabel: 'ਸੈਕਟਰ 51 ਦੀ ਸਮੱਸਿਆ ਦਰਜ ਕਰੋ',
+          ctaLabel: 'ਸੈਕਟਰ 51 ਦੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ',
         },
       ],
     },
@@ -979,64 +979,62 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       kicker: 'ਨਿਵਾਸੀ ਆਵਾਜ਼',
       heading: 'ਵਾਰਡ ਨੰ. 32 ਲਈ ਆਪਣੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ',
       description:
-        'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਨਿਵਾਸੀ ਨਾਗਰਿਕ ਸਮੱਸਿਆਵਾਂ, ਸੁਝਾਅ ਜਾਂ ਸੇਵਾ ਕਮੀਆਂ ਸਿੱਧੇ ਇਸ ਫਾਰਮ ਰਾਹੀਂ ਦਰਜ ਕਰਵਾ ਸਕਦੇ ਹਨ।',
-      instructionsTitle: 'ਤੁਹਾਡੀ ਸ਼ਿਕਾਇਤ ਕਿਵੇਂ ਦਰਜ ਹੁੰਦੀ ਹੈ',
+        'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਨਿਵਾਸੀ ਨਾਗਰਿਕ ਸਮੱਸਿਆਵਾਂ ਜਾਂ ਸੁਝਾਅ ਸਿੱਧੇ ਇਸ ਫਾਰਮ ਰਾਹੀਂ ਭੇਜ ਸਕਦੇ ਹਨ।',
+      instructionsTitle: 'ਤੁਹਾਡੀ ਦਰਜਗੀ ਦੀ ਪ੍ਰਕਿਰਿਆ',
       instructions: [
-        'ਸਹੀ ਟਿਕਾਣਾ (ਸੈਕਟਰ, ਬਲਾਕ, ਸੁਸਾਇਟੀ ਜਾਂ ਨੇੜਲੀ ਪਛਾਣ) ਅਤੇ ਸਮੱਸਿਆ ਸਪਸ਼ਟ ਰੂਪ ਵਿੱਚ ਲਿਖੋ।',
-        'ਹਰ ਸਹੀ ਦਰਜ ਕੀਤੀ ਸਮੱਸਿਆ ਲਈ ਤੁਰੰਤ ਇੱਕ ਰੈਫਰੈਂਸ ਨੰਬਰ ਜਾਰੀ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
-        'ਵਾਰਡ ਨੰ. 32 ਨਿਵਾਸੀ ਡੈਸਕ ਵੱਲੋਂ ਤੁਹਾਡੀ ਸਮੱਸਿਆ ਦੀ ਸਮੀਖਿਆ ਅਤੇ ਪੈਰਵੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।',
+        'ਸਹੀ ਥਾਂ (ਸੈਕਟਰ, ਬਲਾਕ, ਗਲੀ ਜਾਂ ਨੇੜਲਾ ਨਿਸ਼ਾਨ) ਅਤੇ ਸਮੱਸਿਆ ਦਾ ਸਪਸ਼ਟ ਵੇਰਵਾ ਲਿਖੋ।',
+        'ਹਰ ਸਹੀ ਦਰਜਗੀ ਲਈ ਤੁਹਾਨੂੰ ਤੁਰੰਤ ਇੱਕ ਰੈਫਰੈਂਸ ਨੰਬਰ ਮਿਲਦਾ ਹੈ।',
+        'ਦਰਜ ਕੀਤੀਆਂ ਸਮੱਸਿਆਵਾਂ ਦੀ ਵਾਰਡ ਨੰ. 32 ਨਿਵਾਸੀ ਡੈਸਕ ਵੱਲੋਂ ਸਮੀਖਿਆ ਅਤੇ ਪੈਰਵੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।',
       ],
       privacyNote:
-        'ਗੋਪਨੀਯਤਾ ਭਰੋਸਾ: ਸਿਰਫ਼ ਤੁਹਾਡੀ ਨਾਗਰਿਕ ਸਮੱਸਿਆ ’ਤੇ ਸੰਪਰਕ ਕਰਨ ਲਈ ਜ਼ਰੂਰੀ ਵੇਰਵੇ ਹੀ ਲਏ ਜਾਂਦੇ ਹਨ। ਤੁਹਾਡਾ ਫ਼ੋਨ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਕਿਸੇ ਵਪਾਰਕ ਉਦੇਸ਼ ਲਈ ਸਾਂਝਾ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ।',
+        'ਗੋਪਨੀਯਤਾ ਭਰੋਸਾ: ਸਿਰਫ਼ ਤੁਹਾਡੀ ਸਮੱਸਿਆ ਦੇ ਹੱਲ ਅਤੇ ਸੰਪਰਕ ਲਈ ਲੋੜੀਂਦੀ ਜਾਣਕਾਰੀ ਹੀ ਲਈ ਜਾਂਦੀ ਹੈ।',
       form: {
         title: 'ਵਾਰਡ ਨੰ. 32 ਨਾਗਰਿਕ ਸਮੱਸਿਆ ਫਾਰਮ',
         nameLabel: 'ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ',
         namePlaceholder: 'ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਲਿਖੋ',
-        contactLabel: 'ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਪਤਾ',
+        contactLabel: 'ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ',
         contactPlaceholder: 'ਜਿਵੇਂ: 9876543210 ਜਾਂ name@example.com',
         localityLabel: 'ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਇਲਾਕਾ',
         localityOptions: [
           { value: 'sector-44', label: 'ਸੈਕਟਰ 44, ਚੰਡੀਗੜ੍ਹ' },
           { value: 'sector-51', label: 'ਸੈਕਟਰ 51, ਚੰਡੀਗੜ੍ਹ' },
-          { value: 'ward-32-general', label: 'ਦੋਵੇਂ ਸੈਕਟਰ / ਵਾਰਡ ਨੰ. 32 ਆਮ' },
+          { value: 'ward-32-general', label: 'ਸਾਂਝਾ / ਦੋਵੇਂ ਸੈਕਟਰ (ਵਾਰਡ ਨੰ. 32)' },
         ],
-        categoryLabel: 'ਨਾਗਰਿਕ ਸਮੱਸਿਆ ਦੀ ਸ਼੍ਰੇਣੀ',
+        categoryLabel: 'ਸਮੱਸਿਆ ਦੀ ਸ਼੍ਰੇਣੀ',
         categoryOptions: [
           { value: 'roads', label: 'ਅੰਦਰੂਨੀ ਸੜਕਾਂ ਅਤੇ ਫੁੱਟਪਾਥ' },
-          { value: 'water', label: 'ਪੀਣ ਵਾਲਾ ਪਾਣੀ ਅਤੇ ਪ੍ਰੈਸ਼ਰ' },
-          { value: 'drainage', label: 'ਬਰਸਾਤੀ ਪਾਣੀ ਅਤੇ ਡਰੇਨੇਜ' },
-          { value: 'sanitation', label: 'ਸਫ਼ਾਈ ਅਤੇ ਕੂੜਾ ਚੁੱਕਣਾ' },
-          { value: 'parks-lights', label: 'ਪਾਰਕ, ਗ੍ਰੀਨ ਬੈਲਟ ਅਤੇ ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ' },
-          { value: 'parking', label: 'ਪਾਰਕਿੰਗ ਅਤੇ ਸਥਾਨਕ ਟਰੈਫਿਕ' },
+          { value: 'water', label: 'ਪੀਣ ਵਾਲੇ ਪਾਣੀ ਦੀ ਸਪਲਾਈ ਅਤੇ ਪ੍ਰੈਸ਼ਰ' },
+          { value: 'drainage', label: 'ਬਰਸਾਤੀ ਨਿਕਾਸੀ ਅਤੇ ਪਾਣੀ ਭਰਨਾ' },
+          { value: 'sanitation', label: 'ਸਫ਼ਾਈ ਅਤੇ ਕੂੜਾ ਪ੍ਰਬੰਧ' },
+          { value: 'parks-lights', label: 'ਪਾਰਕ, ਹਰਿਆਲੀ ਅਤੇ ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ' },
+          { value: 'parking', label: 'ਪਾਰਕਿੰਗ ਅਤੇ ਆਵਾਜਾਈ' },
           { value: 'other', label: 'ਹੋਰ ਵਾਰਡ ਸਮੱਸਿਆ ਜਾਂ ਸੁਝਾਅ' },
         ],
-        messageLabel: 'ਸਮੱਸਿਆ ਦਾ ਵੇਰਵਾ ਅਤੇ ਨੇੜਲਾ ਟਿਕਾਣਾ',
-        messagePlaceholder: 'ਕਿਰਪਾ ਕਰਕੇ ਸੈਕਟਰ, ਬਲਾਕ/ਸੁਸਾਇਟੀ ਅਤੇ ਸਮੱਸਿਆ ਦਾ ਵੇਰਵਾ ਲਿਖੋ...',
+        messageLabel: 'ਸਮੱਸਿਆ ਦਾ ਵੇਰਵਾ ਅਤੇ ਸਹੀ ਥਾਂ',
+        messagePlaceholder: 'ਕਿਰਪਾ ਕਰਕੇ ਸੈਕਟਰ, ਬਲਾਕ/ਸੁਸਾਇਟੀ/ਗਲੀ ਅਤੇ ਸਮੱਸਿਆ ਲਿਖੋ...',
         consentLabel:
-          'ਮੈਂ ਸਹਿਮਤ ਹਾਂ ਕਿ ਮੇਰੀ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਇਸ ਨਾਗਰਿਕ ਸਮੱਸਿਆ ਬਾਰੇ ਜਵਾਬ ਦੇਣ ਲਈ ਵਾਰਡ ਨੰ. 32 ਡੈਸਕ ਵੱਲੋਂ ਵਰਤੀ ਜਾ ਸਕਦੀ ਹੈ।',
+          'ਮੈਂ ਸਹਿਮਤ ਹਾਂ ਕਿ ਮੇਰੀ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਸਿਰਫ਼ ਇਸ ਨਾਗਰਿਕ ਸਮੱਸਿਆ ਦੇ ਜਵਾਬ ਲਈ ਵਰਤੀ ਜਾਵੇ।',
         submitLabel: 'ਸਮੱਸਿਆ ਦਰਜ ਕਰੋ',
         submittingLabel: 'ਦਰਜ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...',
-        resetLabel: 'ਹੋਰ ਸਮੱਸਿਆ ਦਰਜ ਕਰੋ',
-        successTitle: 'ਤੁਹਾਡੀ ਸਮੱਸਿਆ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਹੋ ਗਈ ਹੈ',
-        successBody:
-          'ਆਪਣੇ ਇਲਾਕੇ ਦੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰਨ ਲਈ ਧੰਨਵਾਦ। ਤੁਹਾਡੀ ਸਮੱਸਿਆ ਸਮੀਖਿਆ ਅਤੇ ਅਗਲੀ ਕਾਰਵਾਈ ਲਈ ਦਰਜ ਕਰ ਲਈ ਗਈ ਹੈ।',
+        resetLabel: 'ਇੱਕ ਹੋਰ ਸਮੱਸਿਆ ਦਰਜ ਕਰੋ',
+        successTitle: 'ਸਮੱਸਿਆ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਹੋ ਗਈ',
+        successBody: 'ਆਪਣੇ ਮੁਹੱਲੇ ਦੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰਨ ਲਈ ਧੰਨਵਾਦ। ਤੁਹਾਡੀ ਦਰਜਗੀ ਪ੍ਰਾਪਤ ਹੋ ਗਈ ਹੈ।',
         referenceLabel: 'ਰੈਫਰੈਂਸ ਨੰਬਰ',
         errors: {
           nameRequired: 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ (ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰ)।',
-          contactRequired: 'ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।',
-          contactInvalid: 'ਸਹੀ 10-ਅੰਕਾਂ ਦਾ ਭਾਰਤੀ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਪਤਾ ਲਿਖੋ।',
+          contactRequired: 'ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਦਰਜ ਕਰੋ।',
+          contactInvalid: '10 ਅੰਕਾਂ ਦਾ ਸਹੀ ਮੋਬਾਈਲ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਦਰਜ ਕਰੋ।',
           messageRequired: 'ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੀ ਸਮੱਸਿਆ ਦਾ ਵੇਰਵਾ ਲਿਖੋ।',
-          messageShort: 'ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 15 ਅੱਖਰ ਲਿਖੋ ਤਾਂ ਜੋ ਟਿਕਾਣਾ ਅਤੇ ਸਮੱਸਿਆ ਸਪਸ਼ਟ ਹੋ ਸਕੇ।',
-          consentRequired: 'ਜਮ੍ਹਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕਿਰਪਾ ਕਰਕੇ ਗੋਪਨੀਯਤਾ ਸਹਿਮਤੀ ਬਾਕਸ ਚੁਣੋ।',
-          genericError: 'ਇਸ ਵੇਲੇ ਜਮ੍ਹਾਂ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਵੇਰਵੇ ਜਾਂਚ ਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
+          messageShort: 'ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 15 ਅੱਖਰ ਲਿਖੋ।',
+          consentRequired: 'ਦਰਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਹਿਮਤੀ ਬਾਕਸ ’ਤੇ ਟਿੱਕ ਕਰੋ।',
+          genericError: 'ਇਸ ਸਮੇਂ ਦਰਜ ਨਹੀਂ ਹੋ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
         },
       },
     },
     updates: {
-      kicker: 'ਵਾਰਡ ਤੋਂ ਤਾਜ਼ਾ',
-      heading: 'ਜਨਤਕ ਅੱਪਡੇਟ ਅਤੇ ਨਾਗਰਿਕ ਬੁਲੇਟਿਨ',
-      subheading:
-        'ਵਾਰਡ ਨੰ. 32 ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਪ੍ਰਮਾਣਿਤ ਜਨਤਕ ਨੋਟਿਸ, ਵੋਟਰ ਸਲਾਹਾਂ ਅਤੇ ਵਾਰਡ ਡੈਸਕ ਸੂਚਨਾਵਾਂ।',
+      kicker: 'ਵਾਰਡ ਤੋਂ ਖ਼ਬਰਾਂ',
+      heading: 'ਜਨਤਕ ਅੱਪਡੇਟ ਅਤੇ ਨਾਗਰਿਕ ਸੂਚਨਾਵਾਂ',
+      subheading: 'ਵਾਰਡ ਨੰ. 32 ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਜਨਤਕ ਨੋਟਿਸ, ਵੋਟਰ ਸਲਾਹ ਅਤੇ ਡੈਸਕ ਜਾਣਕਾਰੀ।',
       filters: [
         { key: 'all', label: 'ਸਾਰੇ ਅੱਪਡੇਟ' },
         { key: 'civic', label: 'ਨਾਗਰਿਕ ਨੋਟਿਸ' },
@@ -1044,25 +1042,24 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
         { key: 'outreach', label: 'ਵਾਰਡ ਸੰਪਰਕ' },
       ],
       readFullLabel: 'ਪੂਰਾ ਨੋਟਿਸ ਪੜ੍ਹੋ',
-      closeLabel: 'ਨੋਟਿਸ ਬੰਦ ਕਰੋ',
+      closeLabel: 'ਬੰਦ ਕਰੋ',
       editionLabel: 'ਵਾਰਡ ਨੰ. 32 ਜਨਤਕ ਬੁਲੇਟਿਨ',
-      noPhotoLabel: 'ਲਿਖਤੀ ਨੋਟਿਸ — ਕੋਈ ਫੋਟੋ ਨੱਥੀ ਨਹੀਂ',
+      noPhotoLabel: 'ਦਸਤਾਵੇਜ਼ੀ ਸੂਚਨਾ',
       items: [
         {
           id: 'resident-concern-desk',
           imageKey: 'resident-concern-desk',
           category: 'outreach',
           categoryLabel: 'ਵਾਰਡ ਸੰਪਰਕ',
-          date: 'ਵਾਰਡ ਡੈਸਕ ਨੋਟਿਸ',
-          headline: 'ਸੈਕਟਰ 44 ਅਤੇ 51 ਲਈ ਆਨਲਾਈਨ ਅਤੇ ਸਿੱਧਾ ਨਿਵਾਸੀ ਸਮੱਸਿਆ ਡੈਸਕ ਸ਼ੁਰੂ',
+          date: 'ਵਾਰਡ ਡੈਸਕ ਸੂਚਨਾ',
+          headline: 'ਸੈਕਟਰ 44 ਅਤੇ 51 ਲਈ ਆਨਲਾਈਨ ਅਤੇ ਡੈਸਕ ਸੰਪਰਕ ਸ਼ੁਰੂ',
           summary:
-            'ਵਾਰਡ ਨੰ. 32 ਦੇ ਨਿਵਾਸੀ ਸੜਕਾਂ, ਪਾਣੀ, ਡਰੇਨੇਜ, ਸਫ਼ਾਈ ਅਤੇ ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸਿੱਧੇ ਇਸ ਪੋਰਟਲ ਰਾਹੀਂ ਦਰਜ ਕਰਵਾ ਸਕਦੇ ਹਨ।',
+            'ਵਾਰਡ ਨੰ. 32 ਦੇ ਨਿਵਾਸੀ ਪੰਜਾਬੀ, ਹਿੰਦੀ ਜਾਂ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਸੜਕਾਂ, ਪਾਣੀ, ਸਫ਼ਾਈ ਅਤੇ ਲਾਈਟਾਂ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਸਿੱਧੇ ਦਰਜ ਕਰ ਸਕਦੇ ਹਨ।',
           body: [
-            'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਪਰਿਵਾਰਾਂ, ਬਜ਼ੁਰਗਾਂ ਅਤੇ ਦੁਕਾਨਦਾਰਾਂ ਲਈ ਸੰਪਰਕ ਆਸਾਨ ਬਣਾਉਣ ਵਾਸਤੇ ਵਾਰਡ ਨੰ. 32 ਨਿਵਾਸੀ ਡੈਸਕ ਆਨਲਾਈਨ ਅਤੇ ਨਿਰਧਾਰਤ ਸਮੇਂ ਦੌਰਾਨ ਸ਼ਿਕਾਇਤਾਂ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ।',
-            'ਆਪਣੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ ਫਾਰਮ ਰਾਹੀਂ ਹਰ ਦਰਜ ਸਮੱਸਿਆ ਲਈ ਤੁਰੰਤ ਰੈਫਰੈਂਸ ਨੰਬਰ ਜਾਰੀ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
-            'ਨਿਵਾਸੀਆਂ ਨੂੰ ਬੇਨਤੀ ਹੈ ਕਿ ਸਮੱਸਿਆ ਦਰਜ ਕਰਦਿਆਂ ਸੈਕਟਰ, ਬਲਾਕ/ਸੁਸਾਇਟੀ ਅਤੇ ਨੇੜਲੀ ਪਛਾਣ ਜ਼ਰੂਰ ਲਿਖਣ।',
+            'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਪਰਿਵਾਰਾਂ, ਬਜ਼ੁਰਗਾਂ ਅਤੇ ਦੁਕਾਨਦਾਰਾਂ ਦੀ ਸਹੂਲਤ ਲਈ ਵਾਰਡ ਨੰ. 32 ਨਿਵਾਸੀ ਡੈਸਕ ਆਨਲਾਈਨ ਅਤੇ ਨਿਰਧਾਰਿਤ ਸਮੇਂ ਅਨੁਸਾਰ ਉਪਲਬਧ ਹੈ।',
+            'ਹਰ ਦਰਜਗੀ ਲਈ ਤੁਰੰਤ ਰੈਫਰੈਂਸ ਨੰਬਰ ਜਾਰੀ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।',
           ],
-          sourceNote: 'ਵਾਰਡ ਨੰ. 32 ਉਮੀਦਵਾਰ ਜਾਣਕਾਰੀ ਡੈਸਕ ਵੱਲੋਂ ਜਾਰੀ।',
+          sourceNote: 'ਵਾਰਡ ਨੰ. 32 ਉਮੀਦਵਾਰ ਜਾਣਕਾਰੀ ਡੈਸਕ',
         },
         {
           id: 'electoral-roll-advisory',
@@ -1070,15 +1067,14 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           category: 'voter',
           categoryLabel: 'ਵੋਟਰ ਸਲਾਹ',
           date: 'ਜਨਤਕ ਜਾਣਕਾਰੀ',
-          headline: 'ਅਧਿਕਾਰਤ ਚੋਣ ਪੋਰਟਲਾਂ ’ਤੇ ਆਪਣਾ ਨਾਮ ਅਤੇ ਪੋਲਿੰਗ ਬੂਥ ਵੇਰਵੇ ਜਾਂਚੋ',
+          headline: 'ਅਧਿਕਾਰਤ ਚੋਣ ਪੋਰਟਲਾਂ ’ਤੇ ਆਪਣਾ ਨਾਮ ਅਤੇ ਪੋਲਿੰਗ ਬੂਥ ਜਾਂਚੋ',
           summary:
-            'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਯੋਗ ਵੋਟਰਾਂ ਨੂੰ ਬੇਨਤੀ ਹੈ ਕਿ ਉਹ ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ ਅਤੇ ECI ਪੋਰਟਲ ’ਤੇ ਆਪਣੀ ਵੋਟਰ ਸੂਚੀ ਦੀ ਪੁਸ਼ਟੀ ਕਰਨ।',
+            'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਵੋਟਰਾਂ ਨੂੰ ਸਲਾਹ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ ਕਿ ਉਹ SEC ਚੰਡੀਗੜ੍ਹ ਅਤੇ ECI ਪੋਰਟਲ ’ਤੇ ਆਪਣਾ ਵੋਟਰ ਵੇਰਵਾ ਜਾਂਚਣ।',
           body: [
-            'ਚੋਣ ਵਾਲੇ ਦਿਨ ਕਿਸੇ ਵੀ ਮੁਸ਼ਕਲ ਤੋਂ ਬਚਣ ਲਈ ਪਹਿਲਾਂ ਤੋਂ ਵੋਟਰ ਸੂਚੀ ਵਿੱਚ ਆਪਣਾ ਨਾਮ ਜਾਂਚਣਾ ਜ਼ਰੂਰੀ ਹੈ।',
-            'ਭਾਰਤੀ ਚੋਣ ਕਮਿਸ਼ਨ ਦੇ ਵੋਟਰ ਸੇਵਾ ਪੋਰਟਲ (voters.eci.gov.in) ਜਾਂ ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ (sec.chd.gov.in) ’ਤੇ ਜਾ ਕੇ ਆਪਣਾ ਨਾਮ, EPIC ਵੇਰਵੇ ਅਤੇ ਪੋਲਿੰਗ ਬੂਥ ਵੇਖਿਆ ਜਾ ਸਕਦਾ ਹੈ।',
+            'ਵੋਟਿੰਗ ਤੋਂ ਪਹਿਲਾਂ voters.eci.gov.in ਜਾਂ sec.chd.gov.in ’ਤੇ ਆਪਣਾ ਨਾਮ, EPIC ਵੇਰਵਾ ਅਤੇ ਪੋਲਿੰਗ ਬੂਥ ਜ਼ਰੂਰ ਜਾਂਚੋ।',
             'ਅਧਿਕਾਰਤ ਸਹਾਇਤਾ ਲਈ ਰਾਸ਼ਟਰੀ ਵੋਟਰ ਹੈਲਪਲਾਈਨ 1950 ’ਤੇ ਵੀ ਸੰਪਰਕ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।',
           ],
-          sourceNote: 'ਅਧਿਕਾਰਤ SEC ਚੰਡੀਗੜ੍ਹ ਅਤੇ ECI ਸਰੋਤਾਂ ’ਤੇ ਆਧਾਰਤ ਜਨਤਕ ਸਲਾਹ।',
+          sourceNote: 'ਅਧਿਕਾਰਤ SEC ਚੰਡੀਗੜ੍ਹ ਅਤੇ ECI ਸਰੋਤ',
         },
         {
           id: 'monsoon-drainage-checklist',
@@ -1086,117 +1082,103 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           category: 'civic',
           categoryLabel: 'ਨਾਗਰਿਕ ਨੋਟਿਸ',
           date: 'ਨਾਗਰਿਕ ਸਲਾਹ',
-          headline: 'ਸੈਕਟਰ 44 ਅਤੇ 51 ਵਿੱਚ ਰੋਡ ਗਲੀਆਂ, ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ ਅਤੇ ਪਾਰਕਾਂ ਦੀਆਂ ਲੋੜਾਂ ਦੀ ਸੂਚੀ',
+          headline: 'ਸੈਕਟਰ 44 ਅਤੇ 51 ਵਿੱਚ ਰੋਡ ਗਲੀਆਂ, ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ ਅਤੇ ਪਾਰਕਾਂ ਦੀ ਲੋੜ',
           summary:
-            'ਅੰਦਰੂਨੀ ਗਲੀਆਂ, ਸੁਸਾਇਟੀ ਸੜਕਾਂ ਅਤੇ ਪਾਰਕਾਂ ਵਿੱਚ ਮੁਰੰਮਤ ਵਾਲੀਆਂ ਥਾਵਾਂ ਦੀ ਨਿਵਾਸੀ-ਆਧਾਰਤ ਸੂਚੀ ਤਿਆਰ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ।',
+            'ਅੰਦਰੂਨੀ ਗਲੀਆਂ, ਸੁਸਾਇਟੀ ਸੜਕਾਂ ਅਤੇ ਪਾਰਕਾਂ ਵਿੱਚ ਮੁਰੰਮਤ ਲੋੜੀਂਦੀਆਂ ਥਾਵਾਂ ਦੀ ਸੂਚੀ ਤਿਆਰ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ।',
           body: [
-            'ਅੰਦਰੂਨੀ ਸੜਕਾਂ, ਚਾਲੂ LED ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ ਅਤੇ ਸਾਫ਼ ਬਰਸਾਤੀ ਗਲੀਆਂ ਲਈ ਗਲੀ-ਪੱਧਰ ਦੀ ਸਹੀ ਪਛਾਣ ਜ਼ਰੂਰੀ ਹੈ।',
-            'ਬੰਦ ਰੋਡ ਗਲੀ, ਖ਼ਰਾਬ ਸਟ੍ਰੀਟ ਲਾਈਟ ਜਾਂ ਟੁੱਟੇ ਪਾਰਕ ਬੈਂਚ ਬਾਰੇ ਵੇਰਵੇ ਹੇਠਾਂ ਦਿੱਤੇ ਸਮੱਸਿਆ ਫਾਰਮ ਰਾਹੀਂ ਦਰਜ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।',
-            'ਤੁਰੰਤ ਐਮਰਜੈਂਸੀ (ਜਿਵੇਂ ਵੱਡੀ ਪਾਣੀ ਲਾਈਨ ਟੁੱਟਣਾ ਜਾਂ ਬਿਜਲੀ ਖ਼ਤਰਾ) ਲਈ ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਦੀ ਅਧਿਕਾਰਤ ਹੈਲਪਲਾਈਨ ’ਤੇ ਵੀ ਸੂਚਿਤ ਕਰੋ।',
+            'ਬੰਦ ਰੋਡ ਗਲੀਆਂ, ਖਰਾਬ LED ਸਟ੍ਰੀਟ ਲਾਈਟਾਂ ਜਾਂ ਟੁੱਟੇ ਪਾਰਕ ਬੈਂਚਾਂ ਦੀ ਸਹੀ ਥਾਂ ਹੇਠਾਂ ਦਿੱਤੇ ਫਾਰਮ ਵਿੱਚ ਦਰਜ ਕਰੋ।',
+            'ਐਮਰਜੈਂਸੀ ਮਿਊਂਸਪਲ ਸੇਵਾਵਾਂ ਲਈ ਸਿੱਧੇ ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਨਾਲ ਵੀ ਸੰਪਰਕ ਕਰੋ।',
           ],
-          sourceNote: 'ਵਾਰਡ ਨੰ. 32 ਨਾਗਰਿਕ ਜਾਣਕਾਰੀ ਬੁਲੇਟਿਨ।',
+          sourceNote: 'ਵਾਰਡ ਨੰ. 32 ਨਾਗਰਿਕ ਬੁਲੇਟਿਨ',
         },
       ],
     },
     gallery: {
       kicker: 'ਤਸਵੀਰਾਂ ਵਿੱਚ',
-      heading: 'ਵਾਰਡ ਨੰ. 32 ਦੀਆਂ ਦਸਤਾਵੇਜ਼ੀ ਤਸਵੀਰਾਂ',
-      subheading:
-        'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਵਿੱਚ ਭਾਈਚਾਰਕ ਮੁਲਾਕਾਤਾਂ ਅਤੇ ਜਨਤਕ ਸਰਗਰਮੀਆਂ ਦੀਆਂ ਅਸਲੀ ਤਸਵੀਰਾਂ।',
-      emptyTitle: 'ਅਸਲੀ ਤਸਵੀਰਾਂ ਪ੍ਰਮਾਣਿਕਤਾ ਅਤੇ ਅੱਪਲੋਡ ਲਈ ਬਕਾਇਆ ਹਨ',
-      emptyBody:
-        'ਤੱਥਾਂ ਦੀ ਸੱਚਾਈ ਬਣਾਈ ਰੱਖਣ ਲਈ ਇਸ ਗੈਲਰੀ ਵਿੱਚ ਸਿਰਫ਼ ਵਾਰਡ ਨੰ. 32 ਦੀਆਂ ਪ੍ਰਮਾਣਿਤ ਅਸਲੀ ਤਸਵੀਰਾਂ ਹੀ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ। ਇਸ ਪੋਰਟਲ ’ਤੇ ਕੋਈ ਨਕਲੀ ਜਾਂ AI-ਬਣਾਈਆਂ ਰਾਜਨੀਤਿਕ ਤਸਵੀਰਾਂ ਨਹੀਂ ਵਰਤੀਆਂ ਜਾਂਦੀਆਂ।',
-      closeLightbox: 'ਫੋਟੋ ਵਿਊਅਰ ਬੰਦ ਕਰੋ',
-      previousPhoto: 'ਪਿਛਲੀ ਤਸਵੀਰ',
-      nextPhoto: 'ਅਗਲੀ ਤਸਵੀਰ',
+      heading: 'ਵਾਰਡ ਨੰ. 32 ਦੀਆਂ ਅਸਲ ਤਸਵੀਰਾਂ',
+      subheading: 'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਵਿੱਚ ਮੁਲਾਕਾਤਾਂ ਅਤੇ ਜਨਤਕ ਪ੍ਰੋਗਰਾਮਾਂ ਦੀਆਂ ਤਸਵੀਰਾਂ।',
+      emptyTitle: 'ਅਸਲ ਤਸਵੀਰਾਂ ਜਲਦੀ ਅੱਪਲੋਡ ਕੀਤੀਆਂ ਜਾਣਗੀਆਂ',
+      emptyBody: 'ਇਸ ਗੈਲਰੀ ਵਿੱਚ ਸਿਰਫ਼ ਵਾਰਡ ਨੰ. 32 ਦੀਆਂ ਪ੍ਰਮਾਣਿਤ ਅਸਲ ਤਸਵੀਰਾਂ ਹੀ ਦਿਖਾਈਆਂ ਜਾਂਦੀਆਂ ਹਨ।',
+      closeLightbox: 'ਫੋਟੋ ਬੰਦ ਕਰੋ',
+      previousPhoto: 'ਪਿਛਲੀ ਫੋਟੋ',
+      nextPhoto: 'ਅਗਲੀ ਫੋਟੋ',
     },
     voting: {
       kicker: 'ਵੋਟਿੰਗ ਜਾਣਕਾਰੀ',
       heading: 'ਅਧਿਕਾਰਤ ਚੋਣ ਸਰੋਤ ਅਤੇ ਵੋਟਰ ਮਾਰਗਦਰਸ਼ਨ',
-      subheading:
-        'ਵਾਰਡ ਨੰ. 32 ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਸਰਕਾਰੀ ਚੋਣ ਅਥਾਰਟੀਆਂ ਦੇ ਭਰੋਸੇਯੋਗ ਲਿੰਕ ਅਤੇ ਵੋਟਿੰਗ ਤਿਆਰੀ ਜਾਣਕਾਰੀ।',
-      officialBannerTitle: 'ਮਹੱਤਵਪੂਰਨ ਸਪਸ਼ਟੀਕਰਨ: ਸਰਕਾਰੀ ਅਥਾਰਟੀ ਬਨਾਮ ਉਮੀਦਵਾਰ ਜਾਣਕਾਰੀ',
+      subheading: 'ਵਾਰਡ ਨੰ. 32 ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਸਰਕਾਰੀ ਚੋਣ ਅਥਾਰਟੀਆਂ ਦੇ ਲਿੰਕ ਅਤੇ ਵੋਟਿੰਗ ਤਿਆਰੀ ਜਾਣਕਾਰੀ।',
+      officialBannerTitle: 'ਮਹੱਤਵਪੂਰਨ: ਸਰਕਾਰੀ ਅਥਾਰਟੀ ਬਨਾਮ ਉਮੀਦਵਾਰ ਜਾਣਕਾਰੀ',
       officialBannerNote:
-        'ਚੋਣ ਤਾਰੀਖਾਂ, ਵੋਟਰ ਸੂਚੀਆਂ ਅਤੇ ਪੋਲਿੰਗ ਬੂਥਾਂ ਦੀ ਵੰਡ ਸਿਰਫ਼ ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ ਅਤੇ ਭਾਰਤੀ ਚੋਣ ਕਮਿਸ਼ਨ ਵੱਲੋਂ ਨਿਰਧਾਰਤ ਕੀਤੀ ਜਾਂਦੀ ਹੈ। ਅਧਿਕਾਰਤ ਤਾਰੀਖਾਂ ਅਤੇ ਬੂਥ ਵੇਰਵਿਆਂ ਦੀ ਪੁਸ਼ਟੀ ਹਮੇਸ਼ਾ ਹੇਠਾਂ ਦਿੱਤੇ ਸਰਕਾਰੀ ਪੋਰਟਲਾਂ ’ਤੇ ਕਰੋ।',
+        'ਚੋਣ ਤਾਰੀਖਾਂ, ਵੋਟਰ ਸੂਚੀਆਂ ਅਤੇ ਪੋਲਿੰਗ ਬੂਥ ਸਿਰਫ਼ ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ ਅਤੇ ਭਾਰਤੀ ਚੋਣ ਕਮਿਸ਼ਨ ਵੱਲੋਂ ਤੈਅ ਕੀਤੇ ਜਾਂਦੇ ਹਨ। ਹਮੇਸ਼ਾ ਹੇਠਾਂ ਦਿੱਤੇ ਸਰਕਾਰੀ ਪੋਰਟਲਾਂ ਤੋਂ ਪੁਸ਼ਟੀ ਕਰੋ।',
       officialResourcesTitle: 'ਅਧਿਕਾਰਤ ਸਰਕਾਰੀ ਅਤੇ ਚੋਣ ਪੋਰਟਲ',
       officialResources: [
         {
-          authority: 'ਸੰਵਿਧਾਨਕ ਅਥਾਰਟੀ',
+          authority: 'ਕਾਨੂੰਨੀ ਅਥਾਰਟੀ',
           title: 'ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ',
-          description:
-            'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਦੇ ਵਾਰਡ ਨਕਸ਼ੇ, ਮਿਊਂਸਪਲ ਚੋਣ ਨੋਟੀਫਿਕੇਸ਼ਨ, ਵੋਟਰ ਸੂਚੀਆਂ ਅਤੇ ਪੋਲਿੰਗ ਸੂਚਨਾਵਾਂ ਲਈ ਅਧਿਕਾਰਤ ਪੋਰਟਲ।',
+          description: 'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਵਾਰਡ ਹੱਦਾਂ, ਚੋਣ ਸੂਚਨਾਵਾਂ, ਵੋਟਰ ਸੂਚੀਆਂ ਅਤੇ ਪੋਲਿੰਗ ਨੋਟਿਸਾਂ ਲਈ ਅਧਿਕਾਰਤ ਪੋਰਟਲ।',
           url: 'https://sec.chd.gov.in/',
-          urlLabel: 'sec.chd.gov.in ’ਤੇ ਜਾਓ',
+          urlLabel: 'sec.chd.gov.in ਵੇਖੋ',
         },
         {
           authority: 'ਭਾਰਤੀ ਚੋਣ ਕਮਿਸ਼ਨ',
           title: 'ਵੋਟਰ ਸੇਵਾ ਪੋਰਟਲ (ECI)',
-          description:
-            'ਵੋਟਰ ਸੂਚੀ ਵਿੱਚ ਆਪਣਾ ਨਾਮ ਲੱਭੋ, ਨਵੀਂ ਵੋਟ ਲਈ ਅਰਜ਼ੀ (ਫਾਰਮ 6), ਪਤਾ ਸੋਧ (ਫਾਰਮ 8) ਅਤੇ e-EPIC ਡਾਊਨਲੋਡ ਕਰੋ।',
+          description: 'ਵੋਟਰ ਸੂਚੀ ਵਿੱਚ ਨਾਮ ਖੋਜੋ, ਫਾਰਮ 6/8 ਭਰੋ ਅਤੇ e-EPIC ਡਾਊਨਲੋਡ ਕਰੋ।',
           url: 'https://voters.eci.gov.in/',
-          urlLabel: 'voters.eci.gov.in ’ਤੇ ਜਾਓ',
+          urlLabel: 'voters.eci.gov.in ਵੇਖੋ',
         },
         {
           authority: 'ਨਗਰ ਨਿਗਮ',
           title: 'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ (MCC)',
-          description:
-            'ਚੰਡੀਗੜ੍ਹ ਨਗਰ ਨਿਗਮ ਵਾਰਡ ਪ੍ਰਸ਼ਾਸਨ, ਪਾਣੀ ਸਪਲਾਈ, ਸਫ਼ਾਈ ਅਤੇ ਨਾਗਰਿਕ ਸ਼ਿਕਾਇਤਾਂ ਲਈ ਅਧਿਕਾਰਤ ਪੋਰਟਲ।',
+          description: 'ਚੰਡੀਗੜ੍ਹ ਨਗਰ ਨਿਗਮ ਸੇਵਾਵਾਂ, ਪਾਣੀ, ਸਫ਼ਾਈ ਅਤੇ ਨਾਗਰਿਕ ਸ਼ਿਕਾਇਤਾਂ ਲਈ ਅਧਿਕਾਰਤ ਪੋਰਟਲ।',
           url: 'https://mcchandigarh.gov.in/',
-          urlLabel: 'mcchandigarh.gov.in ’ਤੇ ਜਾਓ',
+          urlLabel: 'mcchandigarh.gov.in ਵੇਖੋ',
         },
       ],
-      guidanceTitle: 'ਵੋਟਰ ਤਿਆਰੀ ਚੈੱਕਲਿਸਟ',
+      guidanceTitle: 'ਵੋਟਰ ਤਿਆਰੀ ਸੂਚੀ',
       guidanceBadge: 'ਉਮੀਦਵਾਰ ਵੱਲੋਂ ਜਨਤਕ ਮਾਰਗਦਰਸ਼ਨ',
-      guidanceIntro:
-        'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਨਿਵਾਸੀਆਂ ਲਈ ਵੋਟ ਪਾਉਣ ਦੀ ਤਿਆਰੀ ਵਾਸਤੇ ਜ਼ਰੂਰੀ ਕਦਮ।',
+      guidanceIntro: 'ਸੈਕਟਰ 44 ਅਤੇ 51 ਦੇ ਵੋਟਰਾਂ ਲਈ ਵੋਟ ਪਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਜ਼ਰੂਰੀ ਕਦਮ।',
       checklist: [
         {
           title: 'ਵਾਰਡ ਨੰ. 32 ਦੀ ਵੋਟਰ ਸੂਚੀ ਵਿੱਚ ਆਪਣਾ ਨਾਮ ਜਾਂਚੋ',
-          detail:
-            'ਭਾਵੇਂ ਤੁਹਾਡੇ ਕੋਲ ਵੋਟਰ ਕਾਰਡ (EPIC) ਹੈ, ਪੋਲਿੰਗ ਤੋਂ ਪਹਿਲਾਂ ਆਨਲਾਈਨ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਤੁਹਾਡਾ ਨਾਮ ਵਾਰਡ ਨੰ. 32 ਦੀ ਸਰਗਰਮ ਸੂਚੀ ਵਿੱਚ ਦਰਜ ਹੈ।',
+          detail: 'ਵੋਟਿੰਗ ਵਾਲੇ ਦਿਨ ਤੋਂ ਪਹਿਲਾਂ ਆਨਲਾਈਨ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਤੁਹਾਡਾ ਨਾਮ ਵਾਰਡ ਨੰ. 32 ਦੀ ਸੂਚੀ ਵਿੱਚ ਹੈ।',
         },
         {
-          title: 'ਪ੍ਰਮਾਣਿਤ ਫੋਟੋ ਪਛਾਣ ਪੱਤਰ ਨਾਲ ਰੱਖੋ',
-          detail:
-            'ਆਪਣਾ ਵੋਟਰ ਕਾਰਡ (EPIC) ਜਾਂ ਚੋਣ ਕਮਿਸ਼ਨ ਵੱਲੋਂ ਮਨਜ਼ੂਰਸ਼ੁਦਾ ਵਿਕਲਪਕ ਫੋਟੋ ਪਛਾਣ ਪੱਤਰ (ਜਿਵੇਂ ਆਧਾਰ ਕਾਰਡ, ਪਾਸਪੋਰਟ ਜਾਂ ਡਰਾਈਵਿੰਗ ਲਾਇਸੈਂਸ) ਨਾਲ ਲੈ ਕੇ ਜਾਓ।',
+          title: 'ਵੈਧ ਫੋਟੋ ਪਛਾਣ ਪੱਤਰ ਨਾਲ ਰੱਖੋ',
+          detail: 'ਆਪਣਾ ਵੋਟਰ ਆਈਡੀ (EPIC) ਜਾਂ ਚੋਣ ਕਮਿਸ਼ਨ ਵੱਲੋਂ ਮਨਜ਼ੂਰ ਪਛਾਣ ਪੱਤਰ (ਆਧਾਰ, ਪਾਸਪੋਰਟ, ਡਰਾਈਵਿੰਗ ਲਾਇਸੈਂਸ) ਨਾਲ ਲੈ ਕੇ ਜਾਓ।',
         },
         {
           title: 'ਆਪਣਾ ਪੋਲਿੰਗ ਸਟੇਸ਼ਨ ਅਤੇ ਭਾਗ ਨੰਬਰ ਵੇਖੋ',
-          detail:
-            'ਵੋਟਰ ਸਲਿੱਪ ਜਾਂ ਅਧਿਕਾਰਤ SEC/ECI ਪੋਰਟਲ ਰਾਹੀਂ ਸੈਕਟਰ 44 ਜਾਂ 51 ਵਿੱਚ ਆਪਣੇ ਸਹੀ ਪੋਲਿੰਗ ਬੂਥ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।',
+          detail: 'ਵੋਟਰ ਪਰਚੀ ਜਾਂ SEC/ECI ਪੋਰਟਲ ਰਾਹੀਂ ਸੈਕਟਰ 44 ਜਾਂ 51 ਵਿੱਚ ਆਪਣਾ ਬੂਥ ਜਾਂਚੋ।',
         },
         {
-          title: 'ਬਜ਼ੁਰਗਾਂ ਅਤੇ ਦਿਵਿਆਂਗ ਵੋਟਰਾਂ ਲਈ ਸਹੂਲਤਾਂ',
-          detail:
-            'ਚੋਣ ਕਮਿਸ਼ਨ ਦੇ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਪੋਲਿੰਗ ਸਟੇਸ਼ਨਾਂ ’ਤੇ ਰੈਂਪ, ਵ੍ਹੀਲਚੇਅਰ ਅਤੇ ਤਰਜੀਹੀ ਕਤਾਰ ਦੀ ਸਹੂਲਤ ਉਪਲਬਧ ਹੁੰਦੀ ਹੈ।',
+          title: 'ਬਜ਼ੁਰਗਾਂ ਅਤੇ ਦਿਵਿਆਂਗ ਵੋਟਰਾਂ ਲਈ ਸਹਾਇਤਾ',
+          detail: 'ਚੋਣ ਕਮਿਸ਼ਨ ਦੇ ਨਿਯਮਾਂ ਅਨੁਸਾਰ ਪੋਲਿੰਗ ਬੂਥਾਂ ’ਤੇ ਰੈਂਪ, ਵ੍ਹੀਲਚੇਅਰ ਅਤੇ ਤਰਜੀਹੀ ਲਾਈਨ ਦੀ ਸਹੂਲਤ ਹੁੰਦੀ ਹੈ।',
         },
       ],
-      helplineTitle: 'ਰਾਸ਼ਟਰੀ ਵੋਟਰ ਹੈਲਪਲਾਈਨ (ਅਧਿਕਾਰਤ ECI)',
+      helplineTitle: 'ਰਾਸ਼ਟਰੀ ਵੋਟਰ ਹੈਲਪਲਾਈਨ (ECI)',
       helplineNumber: '1950',
-      helplineNote:
-        'ਵੋਟਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਵੋਟਰ ਸੂਚੀ ਸੰਬੰਧੀ ਸਵਾਲਾਂ ਲਈ ਭਾਰਤੀ ਚੋਣ ਕਮਿਸ਼ਨ ਦੀ ਟੋਲ-ਫ੍ਰੀ ਹੈਲਪਲਾਈਨ।',
+      helplineNote: 'ਵੋਟਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਅਤੇ ਸੂਚੀ ਸੰਬੰਧੀ ਜਾਣਕਾਰੀ ਲਈ ਭਾਰਤੀ ਚੋਣ ਕਮਿਸ਼ਨ ਦੀ ਟੋਲ-ਫ੍ਰੀ ਹੈਲਪਲਾਈਨ।',
     },
     faq: {
-      kicker: 'ਅਕਸਰ ਪੁੱਛੇ ਜਾਣ ਵਾਲੇ ਸਵਾਲ',
+      kicker: 'ਅਕਸਰ ਪੁੱਛੇ ਜਾਂਦੇ ਸਵਾਲ',
       heading: 'ਵਾਰਡ ਨੰ. 32 ਅਤੇ ਇਸ ਪੋਰਟਲ ਬਾਰੇ ਆਮ ਸਵਾਲ',
-      subheading:
-        'ਵਾਰਡ ਖੇਤਰ, ਸਮੱਸਿਆ ਦਰਜ ਕਰਨ, ਭਾਸ਼ਾ ਚੋਣ ਅਤੇ ਅਧਿਕਾਰਤ ਵੋਟਰ ਜਾਂਚ ਬਾਰੇ ਸਿੱਧੇ ਜਵਾਬ।',
+      subheading: 'ਵਾਰਡ ਖੇਤਰ, ਸਮੱਸਿਆ ਦਰਜ ਕਰਨ, ਭਾਸ਼ਾਵਾਂ ਅਤੇ ਅਧਿਕਾਰਤ ਵੋਟਰ ਜਾਂਚ ਬਾਰੇ ਸਿੱਧੇ ਜਵਾਬ।',
       items: [
         {
           id: 'faq-sectors',
-          question: 'ਚੰਡੀਗੜ੍ਹ ਦੇ ਕਿਹੜੇ ਇਲਾਕੇ ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਆਉਂਦੇ ਹਨ?',
+          question: 'ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਚੰਡੀਗੜ੍ਹ ਦੇ ਕਿਹੜੇ ਇਲਾਕੇ ਆਉਂਦੇ ਹਨ?',
           answer:
-            'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਦਾ ਵਾਰਡ ਨੰ. 32 ਮੁੱਖ ਤੌਰ ’ਤੇ ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਨੂੰ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਰਿਹਾਇਸ਼ੀ ਘਰ, ਕੋਆਪਰੇਟਿਵ ਸੁਸਾਇਟੀਆਂ, CHB ਕੰਪਲੈਕਸ, ਬਜ਼ਾਰ ਅਤੇ ਪਾਰਕ ਸ਼ਾਮਲ ਹਨ। ਸਹੀ ਵਾਰਡ ਹੱਦਾਂ ਦੀ ਪੁਸ਼ਟੀ ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ ਦੀ ਵੈੱਬਸਾਈਟ ’ਤੇ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ।',
+            'ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ ਦੇ ਵਾਰਡ ਨੰ. 32 ਵਿੱਚ ਮੁੱਖ ਤੌਰ ’ਤੇ ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਦੇ ਰਿਹਾਇਸ਼ੀ ਇਲਾਕੇ, ਸੁਸਾਇਟੀਆਂ, ਬਜ਼ਾਰ ਅਤੇ ਪਾਰਕ ਸ਼ਾਮਲ ਹਨ।',
         },
         {
           id: 'faq-submit-concern',
-          question: 'ਸੈਕਟਰ 44 ਜਾਂ ਸੈਕਟਰ 51 ਦੀ ਨਾਗਰਿਕ ਸਮੱਸਿਆ ਕਿਵੇਂ ਦਰਜ ਕਰੀਏ?',
+          question: 'ਸੈਕਟਰ 44 ਜਾਂ 51 ਵਿੱਚ ਨਾਗਰਿਕ ਸਮੱਸਿਆ ਕਿਵੇਂ ਦਰਜ ਕਰਾਂ?',
           answer:
-            'ਇਸ ਪੰਨੇ ’ਤੇ "ਆਪਣੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ" ਫਾਰਮ ਦੀ ਵਰਤੋਂ ਕਰੋ। ਆਪਣਾ ਇਲਾਕਾ ਅਤੇ ਸ਼੍ਰੇਣੀ ਚੁਣੋ ਅਤੇ ਸਹੀ ਟਿਕਾਣੇ ਸਮੇਤ ਵੇਰਵਾ ਲਿਖੋ। ਜਮ੍ਹਾਂ ਕਰਨ ’ਤੇ ਤੁਰੰਤ ਰੈਫਰੈਂਸ ਨੰਬਰ ਮਿਲਦਾ ਹੈ।',
+            'ਇਸ ਪੰਨੇ ਉੱਤੇ "ਆਪਣੀ ਸਮੱਸਿਆ ਸਾਂਝੀ ਕਰੋ" ਫਾਰਮ ਭਰੋ। ਆਪਣਾ ਸੈਕਟਰ, ਸ਼੍ਰੇਣੀ ਅਤੇ ਸਹੀ ਥਾਂ ਲਿਖੋ — ਤੁਹਾਨੂੰ ਤੁਰੰਤ ਰੈਫਰੈਂਸ ਨੰਬਰ ਮਿਲੇਗਾ।',
         },
         {
           id: 'faq-privacy',
-          question: 'ਸਮੱਸਿਆ ਦਰਜ ਕਰਨ ’ਤੇ ਮੇਰੀ ਨਿੱਜੀ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਕਿਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ?',
+          question: 'ਮੇਰੀ ਨਿੱਜੀ ਸੰਪਰਕ ਜਾਣਕਾਰੀ ਦੀ ਵਰਤੋਂ ਕਿਵੇਂ ਹੁੰਦੀ ਹੈ?',
           answer:
             'ਸਿਰਫ਼ ਤੁਹਾਡਾ ਨਾਮ, ਫ਼ੋਨ ਜਾਂ ਈਮੇਲ, ਇਲਾਕਾ ਅਤੇ ਸਮੱਸਿਆ ਦਾ ਵੇਰਵਾ ਹੀ ਲਿਆ ਜਾਂਦਾ ਹੈ। ਇਹ ਜਾਣਕਾਰੀ ਕੇਵਲ ਤੁਹਾਡੀ ਨਾਗਰਿਕ ਸਮੱਸਿਆ ਦੇ ਹੱਲ ਅਤੇ ਜਵਾਬ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।',
         },
@@ -1227,7 +1209,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
         'ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51 ਵਿੱਚ ਨਾਗਰਿਕ ਵਿਚਾਰ-ਵਟਾਂਦਰੇ, RWA ਮੁਲਾਕਾਤਾਂ ਜਾਂ ਸਮੱਸਿਆਵਾਂ ਦੀ ਪੈਰਵੀ ਲਈ ਸੰਪਰਕ ਕਰੋ।',
       officeTitle: 'ਵਾਰਡ ਦਫ਼ਤਰ ਅਤੇ ਜਨਤਕ ਡੈਸਕ ਵੇਰਵੇ',
       officeRows: [
-        { label: 'ਉਮੀਦਵਾਰ', value: 'ਲਕਿਸ਼ (ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ)' },
+        { label: 'ਉਮੀਦਵਾਰ', value: 'ਲਕਿਸ਼ (ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ)' },
         { label: 'ਹਲਕਾ / ਵਾਰਡ', value: 'ਵਾਰਡ ਨੰ. 32 — ਸੈਕਟਰ 44 ਅਤੇ ਸੈਕਟਰ 51, ਚੰਡੀਗੜ੍ਹ' },
         { label: 'ਜਨਤਕ ਡੈਸਕ ਸਮਾਂ', value: 'ਸੋਮਵਾਰ ਤੋਂ ਸ਼ਨੀਵਾਰ, ਸਵੇਰੇ 10:00 – ਸ਼ਾਮ 6:00' },
         { label: 'ਈਮੇਲ ਸੰਪਰਕ', value: 'contact@lakishward32.in' },
@@ -1241,7 +1223,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     },
     footer: {
       aboutSummary:
-        'ਲਕਿਸ਼ (ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ), ਵਾਰਡ ਨੰ. 32 (ਸੈਕਟਰ 44 ਅਤੇ 51), ਚੰਡੀਗੜ੍ਹ ਲਈ ਅਧਿਕਾਰਤ ਉਮੀਦਵਾਰ ਅਤੇ ਜਨਤਕ ਜਾਣਕਾਰੀ ਪੋਰਟਲ।',
+        'ਲਕਿਸ਼ (ਸਾਂਝੇ ਉਮੀਦਵਾਰ — ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ), ਵਾਰਡ ਨੰ. 32 (ਸੈਕਟਰ 44 ਅਤੇ 51), ਚੰਡੀਗੜ੍ਹ ਲਈ ਅਧਿਕਾਰਤ ਉਮੀਦਵਾਰ ਅਤੇ ਜਨਤਕ ਜਾਣਕਾਰੀ ਪੋਰਟਲ।',
       quickLinksTitle: 'ਤੁਰੰਤ ਨੇਵੀਗੇਸ਼ਨ',
       wardResourcesTitle: 'ਵਾਰਡ ਅਤੇ ਚੋਣ ਲਿੰਕ',
       contactTitle: 'ਵਾਰਡ ਨੰ. 32 ਡੈਸਕ',
@@ -1256,7 +1238,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       ],
       disclaimerModalTitle: 'ਜਨਤਕ ਜਾਣਕਾਰੀ ਬੇਦਾਅਵਾ',
       disclaimerModalParagraphs: [
-        'ਇਹ ਵੈੱਬਸਾਈਟ ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਨਾਲ ਜੁੜੇ ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ ਦਾ ਉਮੀਦਵਾਰ ਜਾਣਕਾਰੀ ਪੋਰਟਲ ਹੈ।',
+        'ਇਹ ਵੈੱਬਸਾਈਟ ਸ਼੍ਰੋਮਣੀ ਅਕਾਲੀ ਦਲ ਅਤੇ ਭਾਜਪਾ ਦੇ ਸਾਂਝੇ ਉਮੀਦਵਾਰ, ਵਾਰਡ ਨੰ. 32, ਚੰਡੀਗੜ੍ਹ ਦਾ ਜਾਣਕਾਰੀ ਪੋਰਟਲ ਹੈ।',
         'ਇਹ ਨਗਰ ਨਿਗਮ ਚੰਡੀਗੜ੍ਹ (MCC), ਰਾਜ ਚੋਣ ਕਮਿਸ਼ਨ, ਚੰਡੀਗੜ੍ਹ ਜਾਂ ਭਾਰਤੀ ਚੋਣ ਕਮਿਸ਼ਨ ਦੀ ਸਰਕਾਰੀ ਵੈੱਬਸਾਈਟ ਨਹੀਂ ਹੈ।',
         'ਅਧਿਕਾਰਤ ਚੋਣ ਤਾਰੀਖਾਂ, ਵੋਟਰ ਸੂਚੀਆਂ ਅਤੇ ਸਰਕਾਰੀ ਸੂਚਨਾਵਾਂ ਦੀ ਪੁਸ਼ਟੀ ਹਮੇਸ਼ਾ ਸਰਕਾਰੀ ਪੋਰਟਲਾਂ ’ਤੇ ਕਰੋ।',
       ],
@@ -1267,7 +1249,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
   hi: {
     langLabel: 'हिन्दी',
     candidateName: 'लकिश',
-    partyName: 'शिरोमणि अकाली दल',
+    partyName: 'शिरोमणि अकाली दल एवं भाजपा',
     designation: 'उम्मीदवार जानकारी पोर्टल · वार्ड नं. 32, चंडीगढ़',
     constituencyShort: 'वार्ड नं. 32 · सेक्टर 44 और 51, चंडीगढ़',
     utilityBar: {
@@ -1290,26 +1272,26 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     hero: {
       constituencyKicker: 'वार्ड नं. 32 · नगर निगम चंडीगढ़ · सेक्टर 44 और 51',
       headline: 'लकिश',
-      roleLine: 'शिरोमणि अकाली दल · वार्ड नं. 32, चंडीगढ़',
+      roleLine: 'संयुक्त उम्मीदवार (शिरोमणि अकाली दल एवं भाजपा) · वार्ड नं. 32, चंडीगढ़',
       intro:
         'सेक्टर 44 और सेक्टर 51 के निवासियों के लिए आधिकारिक उम्मीदवार और जन-जानकारी पोर्टल। वार्ड की नागरिक प्राथमिकताएँ देखें, सत्यापित चुनाव संसाधनों तक पहुँचें और अपने क्षेत्र की समस्याएँ सीधे वार्ड डेस्क के साथ साझा करें।',
       primaryCta: 'अपनी समस्या साझा करें',
       secondaryCta: 'मतदान जानकारी',
       tertiaryLink: 'उम्मीदवार को जानें',
       portraitFrameLabel: 'आधिकारिक उम्मीदवार फ़ोटो',
-      portraitCaption: 'लकिश — शिरोमणि अकाली दल, वार्ड नं. 32, चंडीगढ़',
+      portraitCaption: 'लकिश — संयुक्त उम्मीदवार (शिरोमणि अकाली दल एवं भाजपा), वार्ड नं. 32, चंडीगढ़',
       portraitPendingNote: 'सत्यापित मूल उम्मीदवार फ़ोटो यहाँ प्रदर्शित होगी।',
       metaFacts: [
         { label: 'क्षेत्र / वार्ड', value: 'वार्ड नं. 32, चंडीगढ़' },
         { label: 'शामिल क्षेत्र', value: 'सेक्टर 44 और सेक्टर 51' },
-        { label: 'राजनीतिक दल', value: 'शिरोमणि अकाली दल' },
+        { label: 'राजनीतिक गठबंधन', value: 'शिरोमणि अकाली दल एवं भाजपा' },
       ],
     },
     about: {
       kicker: 'अपने उम्मीदवार को जानें',
       heading: 'वार्ड नं. 32 के लिए जिम्मेदार जन-प्रतिनिधित्व',
       paragraphs: [
-        'यह जन-जानकारी पृष्ठ शिरोमणि अकाली दल से जुड़े लकिश का परिचय प्रस्तुत करता है, जिनका उद्देश्य चंडीगढ़ के वार्ड नं. 32 (सेक्टर 44 और सेक्टर 51) में नागरिक सुविधाओं और दैनिक नगर निगम जवाबदेही को मजबूत करना है।',
+        'यह जन-जानकारी पृष्ठ शिरोमणि अकाली दल एवं भारतीय जनता पार्टी (भाजपा) की संयुक्त उम्मीदवार लकिश का परिचय प्रस्तुत करता है, जिनका उद्देश्य चंडीगढ़ के वार्ड नं. 32 (सेक्टर 44 और सेक्टर 51) में नागरिक सुविधाओं और दैनिक नगर निगम जवाबदेही को मजबूत करना है।',
         'नगर निगम का कार्य सीधे रोज़मर्रा के जीवन को प्रभावित करता है—सड़क मरम्मत, पेयजल प्रेशर, बरसाती जल निकासी, स्वच्छ पार्क, व्यवस्थित पार्किंग और समय पर कचरा संग्रहण। इस पहल का मुख्य आधार रेजिडेंट वेलफेयर एसोसिएशन, दुकानदारों, वरिष्ठ नागरिकों और परिवारों के साथ सीधा संवाद है।',
         'इस पृष्ठ पर सभी तथ्यात्मक जानकारी पारदर्शिता के साथ प्रस्तुत की गई है, जिसमें उम्मीदवार द्वारा प्रदत्त जानकारी और राज्य चुनाव आयोग, चंडीगढ़ के आधिकारिक स्रोतों को स्पष्ट रूप से अलग रखा गया है।',
       ],
@@ -1318,7 +1300,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       factHeading: 'उम्मीदवार सारांश',
       facts: [
         { label: 'उम्मीदवार का नाम', value: 'लकिश' },
-        { label: 'राजनीतिक दल', value: 'शिरोमणि अकाली दल' },
+        { label: 'राजनीतिक गठबंधन', value: 'शिरोमणि अकाली दल एवं भाजपा' },
         { label: 'नगर निगम वार्ड', value: 'वार्ड नं. 32, नगर निगम चंडीगढ़' },
         { label: 'प्रमुख क्षेत्र', value: 'सेक्टर 44 और सेक्टर 51, चंडीगढ़' },
         { label: 'जन-सरोकार', value: 'नागरिक ढांचा, स्वच्छता, पार्क और निवासी शिकायतों का अनुवर्तन' },
@@ -1328,7 +1310,7 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       kicker: 'पृष्ठभूमि एवं जन प्रोफ़ाइल',
       heading: 'शिक्षा, व्यवसाय और जन प्रोफ़ाइल',
       subheading:
-        'वार्ड नं. 32 में उम्मीदवार की पृष्ठभूमि, दल से जुड़ाव और स्थानीय नागरिक संवाद का स्पष्ट विवरण।',
+        'वार्ड नं. 32 में उम्मीदवार की पृष्ठभूमि, गठबंधन जुड़ाव और स्थानीय नागरिक संवाद का स्पष्ट विवरण।',
       columns: [
         {
           key: 'education',
@@ -1353,15 +1335,15 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           title: 'व्यवसाय',
           items: [
             {
-              label: 'व्यावसायिक पृष्ठभूमि',
-              value: 'चंडीगढ़ में सक्रिय सामाजिक और व्यावसायिक सहभागिता।',
+              label: 'पेशेवर पृष्ठभूमि',
+              value: 'चंडीगढ़ में सक्रिय सामाजिक और पेशेवर जुड़ाव।',
             },
             {
               label: 'कार्य प्रणाली',
-              value: 'समस्याओं का व्यवस्थित पंजीकरण, नियमित फॉलो-अप और निवासियों के साथ समन्वय।',
+              value: 'समस्याओं का व्यवस्थित पंजीकरण, नियमित अनुवर्तन और स्थानीय निवासियों से समन्वय।',
             },
             {
-              label: 'उपलब्धता',
+              label: 'सुलभता',
               value: 'सेक्टर 44 और सेक्टर 51 के लिए समर्पित निवासी डेस्क और ऑनलाइन शिकायत फॉर्म।',
             },
           ],
@@ -1371,16 +1353,16 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           title: 'राजनीतिक एवं जन प्रोफ़ाइल',
           items: [
             {
-              label: 'दल संबद्धता',
-              value: 'शिरोमणि अकाली दल (SAD), चंडीगढ़ इकाई।',
+              label: 'गठबंधन एवं दल',
+              value: 'संयुक्त उम्मीदवार — शिरोमणि अकाली दल (SAD) एवं भारतीय जनता पार्टी (भाजपा), चंडीगढ़।',
             },
             {
               label: 'वार्ड क्षेत्र',
-              value: 'वार्ड नं. 32 — सेक्टर 44 और 51 के आवासीय क्षेत्र, सोसाइटियाँ और बाज़ार।',
+              value: 'वार्ड नं. 32 — सेक्टर 44 और 51 के आवासीय पॉकेट, सोसाइटियाँ और बाज़ार।',
             },
             {
-              label: 'सामुदायिक संपर्क',
-              value: 'रेजिडेंट वेलफेयर एसोसिएशन (RWA), मार्केट एसोसिएशन और वरिष्ठ नागरिकों से नियमित संवाद।',
+              label: 'सामुदायिक संवाद',
+              value: 'रेजिडेंट वेलफेयर एसोसिएशन, मार्केट एसोसिएशन और वरिष्ठ नागरिकों के साथ नियमित बैठकें।',
             },
           ],
         },
@@ -1389,50 +1371,49 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
     priorities: {
       kicker: 'नागरिक एजेंडा',
       heading: 'वार्ड नं. 32 की प्रमुख आवश्यकताएँ',
-      subheading:
-        'सेक्टर 44 और सेक्टर 51 के निवासियों की दैनिक नागरिक आवश्यकताओं के आधार पर मुख्य नगर निगम प्राथमिकताएँ।',
+      subheading: 'सेक्टर 44 और सेक्टर 51 के निवासियों की दैनिक आवश्यकताओं पर आधारित प्रमुख नगर निगम प्राथमिकताएँ।',
       items: [
         {
           number: '01',
-          title: 'आंतरिक सड़कों की मरम्मत और सुरक्षित फुटपाथ',
+          title: 'आंतरिक सड़कों की मरम्मत एवं सुरक्षित फुटपाथ',
           summary:
-            'क्षतिग्रस्त आंतरिक सड़कों की समय पर रीकार्पेटिंग, समतल मैनहोल ढक्कन और स्कूलों व बाज़ारों के पास सुरक्षित पैदल मार्ग।',
-          scope: 'सेक्टर 44 और 51 की आंतरिक सड़कें',
+            'क्षतिग्रस्त आंतरिक सड़कों की समय पर रीकार्पेटिंग, समतल मैनहोल ढक्कन और स्कूलों व बाज़ारों के पास साफ़ पैदल मार्ग।',
+          scope: 'सेक्टर 44 व 51 की आंतरिक सड़कें',
         },
         {
           number: '02',
-          title: 'बरसाती जल निकासी और मानसून तैयारी',
+          title: 'बरसाती जल निकासी एवं मानसून तैयारी',
           summary:
-            'मानसून से पूर्व रोड गली और स्टॉर्म ड्रेन की सफाई ताकि निचले आवासीय क्षेत्रों और पार्किंग में जलभराव न हो।',
+            'मानसून से पहले रोड गली और स्टॉर्म ड्रेन की सफाई ताकि निचली सड़कों और पार्किंग क्षेत्रों में जलभराव न हो।',
           scope: 'मानसून ड्रेनेज रखरखाव',
         },
         {
           number: '03',
-          title: 'स्वच्छ पेयजल और स्थिर जल प्रेशर',
+          title: 'विश्वसनीय पेयजल आपूर्ति एवं सही प्रेशर',
           summary:
-            'ऊपरी मंजिलों तक सुबह-शाम संतुलित पानी का प्रेशर और पाइपलाइन लीकेज या दूषित पानी की शिकायतों का त्वरित समाधान।',
-          scope: 'नगर निगम जल आपूर्ति नेटवर्क',
+            'ऊपरी मंजिलों तक सुबह-शाम नियमित जल दबाव और पाइपलाइन लीकेज या दूषित पानी की शिकायतों का त्वरित समाधान।',
+          scope: 'नगर निगम पेयजल नेटवर्क',
         },
         {
           number: '04',
-          title: 'स्वच्छता और घर-घर कचरा संग्रहण',
+          title: 'स्वच्छता एवं घर-घर कचरा संग्रहण',
           summary:
-            'नियमित समय पर दैनिक कचरा संग्रहण, बाज़ार की पिछली गलियों की सफाई और कचरा केंद्रों का सुव्यवस्थित रखरखाव।',
-          scope: 'दैनिक सफाई व्यवस्था',
+            'तय समय पर दैनिक कचरा संग्रहण, बाज़ार की पिछली गलियों की सफाई और कचरा संग्रह केंद्रों का सुव्यवस्थित रखरखाव।',
+          scope: 'दैनिक सफाई एवं MCC स्वच्छता',
         },
         {
           number: '05',
-          title: 'पार्क, ग्रीन बेल्ट और स्ट्रीट लाइट',
+          title: 'मोहल्ला पार्क, हरित क्षेत्र एवं स्ट्रीट लाइट',
           summary:
-            'वॉकिंग ट्रैक, बैठने के बेंच, बच्चों के खेल क्षेत्र और शाम की सुरक्षा हेतु कार्यशील LED स्ट्रीट लाइटें।',
-          scope: 'सार्वजनिक हरियाली और सुरक्षा',
+            'वॉकिंग ट्रैक, बेंच, बच्चों के खेल क्षेत्र और शाम को सुरक्षित आवागमन के लिए कार्यशील LED स्ट्रीट लाइटें।',
+          scope: 'हरियाली एवं रात्रि सुरक्षा',
         },
         {
           number: '06',
-          title: 'पार्किंग प्रबंधन और जवाबदेह MCC निवारण',
+          title: 'पार्किंग व्यवस्था एवं त्वरित MCC निवारण',
           summary:
-            'आवासीय सोसाइटियों और बाज़ारों के पास व्यावहारिक पार्किंग समन्वय और MCC शिकायतों की पारदर्शी निगरानी।',
-          scope: 'निवासी सुविधा और जवाबदेही',
+            'सोसाइटियों और बाज़ारों के पास व्यावहारिक पार्किंग समन्वय और नगर निगम शिकायतों की पारदर्शी निगरानी।',
+          scope: 'निवासी सुविधा एवं जवाबदेही',
         },
       ],
     },
@@ -1440,59 +1421,35 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       kicker: 'अपने वार्ड को जानें',
       heading: 'दो सेक्टर, साझा नागरिक आवश्यकताएँ',
       subheading:
-        'नगर निगम चंडीगढ़ का वार्ड नं. 32 सेक्टर 44 और सेक्टर 51 को सम्मिलित करता है, जिनमें प्रत्येक की अपनी आवासीय और नागरिक आवश्यकताएँ हैं।',
+        'नगर निगम चंडीगढ़ के वार्ड नं. 32 में सेक्टर 44 और सेक्टर 51 शामिल हैं, जिनकी आवासीय और नागरिक आवश्यकताएँ विशिष्ट हैं।',
       localities: [
         {
           id: 'sector-44',
           name: 'सेक्टर 44, चंडीगढ़',
-          subhead: 'स्थापित आवासीय क्षेत्र, बाज़ार और शैक्षणिक संस्थान',
+          subhead: 'सुस्थापित आवासीय क्षेत्र, बाज़ार और सामुदायिक सुविधाएँ',
           overview:
-            'सेक्टर 44 दक्षिण चंडीगढ़ का स्थापित सेक्टर है जिसमें स्वतंत्र आवास, कोऑपरेटिव फ्लैट्स, स्थानीय बाज़ार, विद्यालय और पार्क स्थित हैं।',
+            'सेक्टर 44 दक्षिणी चंडीगढ़ का प्रमुख सेक्टर है जहाँ स्वतंत्र आवास, कोऑपरेटिव फ्लैट, सक्रिय बाज़ार, स्कूल और पार्क स्थित हैं।',
           rows: [
-            {
-              label: 'आवासीय स्वरूप',
-              value: 'स्वतंत्र मकान, चंडीगढ़ हाउसिंग बोर्ड (CHB) आवास और बहु-मंजिला सोसाइटी ब्लॉक।',
-            },
-            {
-              label: 'प्रमुख सार्वजनिक स्थल',
-              value: 'सेक्टर 44 मुख्य व आंतरिक बाज़ार, ग्रीन बेल्ट, सामुदायिक केंद्र और विद्यालय।',
-            },
-            {
-              label: 'मुख्य नगर निगम आवश्यकताएँ',
-              value: 'आंतरिक सड़कों की रीकार्पेटिंग, बाज़ार पार्किंग व्यवस्था, पार्क रखरखाव और स्टॉर्म ड्रेन सफाई।',
-            },
-            {
-              label: 'नगर निगम अधिकार क्षेत्र',
-              value: 'वार्ड नं. 32 · नगर निगम चंडीगढ़ (MCC)।',
-            },
+            { label: 'आवासीय स्वरूप', value: 'स्वतंत्र मकान, CHB इकाइयाँ और बहुमंजिला सोसाइटी ब्लॉक।' },
+            { label: 'प्रमुख सार्वजनिक स्थल', value: 'सेक्टर 44 मुख्य व आंतरिक बाज़ार, हरित पट्टियाँ, सामुदायिक केंद्र व विद्यालय।' },
+            { label: 'प्रमुख नागरिक आवश्यकताएँ', value: 'आंतरिक सड़क मरम्मत, बाज़ार पार्किंग व्यवस्था, पार्क रखरखाव और ड्रेन सफाई।' },
+            { label: 'नगर निगम क्षेत्र', value: 'वार्ड नं. 32 · नगर निगम चंडीगढ़ (MCC)।' },
           ],
-          ctaLabel: 'सेक्टर 44 की समस्या दर्ज करें',
+          ctaLabel: 'सेक्टर 44 की समस्या साझा करें',
         },
         {
           id: 'sector-51',
           name: 'सेक्टर 51, चंडीगढ़',
           subhead: 'कोऑपरेटिव हाउसिंग सोसाइटियाँ और साझा सुविधाएँ',
           overview:
-            'सेक्टर 51 मुख्य रूप से चंडीगढ़ हाउसिंग बोर्ड और कोऑपरेटिव ग्रुप हाउसिंग सोसाइटियों के लिए जाना जाता है, जहाँ विश्वसनीय साझा बुनियादी ढाँचा आवश्यक है।',
+            'सेक्टर 51 मुख्य रूप से सुनियोजित CHB परिसरों और कोऑपरेटिव ग्रुप हाउसिंग सोसाइटियों के लिए जाना जाता है।',
           rows: [
-            {
-              label: 'आवासीय स्वरूप',
-              value: 'कोऑपरेटिव ग्रुप हाउसिंग सोसाइटियों और CHB आवासीय फ्लैट्स के समूह।',
-            },
-            {
-              label: 'प्रमुख सार्वजनिक स्थल',
-              value: 'सोसाइटी पार्क, स्थानीय बूथ बाज़ार, आंतरिक संपर्क सड़कें और साझा परिसर।',
-            },
-            {
-              label: 'मुख्य नगर निगम आवश्यकताएँ',
-              value: 'ऊपरी मंजिलों हेतु जल प्रेशर, व्यवस्थित पार्किंग, LED स्ट्रीट लाइटें और नियमित कचरा संग्रहण।',
-            },
-            {
-              label: 'नगर निगम अधिकार क्षेत्र',
-              value: 'वार्ड नं. 32 · नगर निगम चंडीगढ़ (MCC)।',
-            },
+            { label: 'आवासीय स्वरूप', value: 'कोऑपरेटिव ग्रुप हाउसिंग सोसाइटियों और CHB आवासीय फ्लैटों के समूह।' },
+            { label: 'प्रमुख सार्वजनिक स्थल', value: 'सोसाइटी पार्क, स्थानीय शॉपिंग बूथ, आंतरिक सड़कें व साझा सामुदायिक स्थान।' },
+            { label: 'प्रमुख नागरिक आवश्यकताएँ', value: 'ऊपरी मंजिलों में पेयजल प्रेशर, विज़िटर पार्किंग, LED स्ट्रीट लाइट और कचरा संग्रहण।' },
+            { label: 'नगर निगम क्षेत्र', value: 'वार्ड नं. 32 · नगर निगम चंडीगढ़ (MCC)।' },
           ],
-          ctaLabel: 'सेक्टर 51 की समस्या दर्ज करें',
+          ctaLabel: 'सेक्टर 51 की समस्या साझा करें',
         },
       ],
     },
@@ -1500,106 +1457,102 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
       kicker: 'निवासी संवाद',
       heading: 'वार्ड नं. 32 के लिए अपनी समस्या साझा करें',
       description:
-        'सेक्टर 44 और सेक्टर 51 के निवासी नागरिक समस्याएँ, सुझाव या सेवा कमियाँ सीधे इस फॉर्म के माध्यम से दर्ज कर सकते हैं।',
-      instructionsTitle: 'आपकी प्रविष्टि पर कार्यवाही कैसे होती है',
+        'सेक्टर 44 और सेक्टर 51 के निवासी अपनी नागरिक समस्याएँ, सुझाव या सेवा संबंधी कमियाँ सीधे इस फॉर्म के माध्यम से भेज सकते हैं।',
+      instructionsTitle: 'आपकी शिकायत पर कार्यप्रणाली',
       instructions: [
-        'सटीक स्थान (सेक्टर, ब्लॉक, सोसाइटी या नजदीकी पहचान) और नागरिक समस्या स्पष्ट रूप से लिखें।',
-        'प्रत्येक वैध प्रविष्टि के बाद आपके रिकॉर्ड के लिए तुरंत संदर्भ संख्या (Reference Number) जारी की जाती है।',
-        'दर्ज समस्याओं की समीक्षा और फॉलो-अप वार्ड नं. 32 निवासी डेस्क द्वारा किया जाता है।',
+        'सटीक स्थान (सेक्टर, ब्लॉक, गली या पास का चिह्न) और नागरिक समस्या का स्पष्ट विवरण लिखें।',
+        'प्रत्येक मान्य प्रविष्टि पर आपको तुरंत एक संदर्भ संख्या (Reference Number) प्राप्त होती है।',
+        'दर्ज की गई समस्याओं की वार्ड नं. 32 निवासी डेस्क द्वारा समीक्षा एवं अनुवर्तन किया जाता है।',
       ],
       privacyNote:
-        'गोपनीयता आश्वासन: केवल आपकी नागरिक समस्या पर संपर्क करने हेतु आवश्यक विवरण ही लिए जाते हैं। आपका मोबाइल नंबर या ईमेल किसी व्यावसायिक उद्देश्य से साझा नहीं किया जाता।',
+        'गोपनीयता आश्वासन: केवल आपकी नागरिक समस्या को समझने और उत्तर देने के लिए आवश्यक विवरण एकत्र किए जाते हैं।',
       form: {
         title: 'वार्ड नं. 32 नागरिक समस्या फॉर्म',
         nameLabel: 'आपका पूरा नाम',
-        namePlaceholder: 'अपना पूरा नाम दर्ज करें',
+        namePlaceholder: 'अपना पूरा नाम लिखें',
         contactLabel: 'मोबाइल नंबर या ईमेल पता',
         contactPlaceholder: 'जैसे: 9876543210 या name@example.com',
         localityLabel: 'वार्ड नं. 32 में क्षेत्र',
         localityOptions: [
           { value: 'sector-44', label: 'सेक्टर 44, चंडीगढ़' },
           { value: 'sector-51', label: 'सेक्टर 51, चंडीगढ़' },
-          { value: 'ward-32-general', label: 'दोनों सेक्टर / वार्ड नं. 32 सामान्य' },
+          { value: 'ward-32-general', label: 'सामान्य / दोनों सेक्टर (वार्ड नं. 32)' },
         ],
-        categoryLabel: 'नागरिक समस्या की श्रेणी',
+        categoryLabel: 'नागरिक समस्या श्रेणी',
         categoryOptions: [
           { value: 'roads', label: 'आंतरिक सड़कें और फुटपाथ' },
           { value: 'water', label: 'पेयजल आपूर्ति और प्रेशर' },
-          { value: 'drainage', label: 'बरसाती जल निकासी और जलभराव' },
+          { value: 'drainage', label: 'बरसाती निकासी और जलभराव' },
           { value: 'sanitation', label: 'स्वच्छता और कचरा संग्रहण' },
-          { value: 'parks-lights', label: 'पार्क, ग्रीन बेल्ट और स्ट्रीट लाइट' },
+          { value: 'parks-lights', label: 'पार्क, हरित क्षेत्र और स्ट्रीट लाइट' },
           { value: 'parking', label: 'पार्किंग और स्थानीय यातायात' },
           { value: 'other', label: 'अन्य वार्ड समस्या या सुझाव' },
         ],
-        messageLabel: 'समस्या का विवरण और नजदीकी स्थान',
-        messagePlaceholder: 'कृपया सेक्टर, ब्लॉक/सोसाइटी और समस्या का स्पष्ट विवरण लिखें...',
+        messageLabel: 'समस्या विवरण और स्थान चिह्न',
+        messagePlaceholder: 'कृपया सेक्टर, ब्लॉक/सोसाइटी/गली और समस्या का विवरण लिखें...',
         consentLabel:
-          'मैं सहमत हूँ कि मेरी संपर्क जानकारी केवल इस नागरिक समस्या के उत्तर हेतु वार्ड नं. 32 डेस्क द्वारा उपयोग की जा सकती है।',
-        submitLabel: 'समस्या दर्ज करें',
+          'मैं सहमत हूँ कि मेरी संपर्क जानकारी का उपयोग केवल वार्ड नं. 32 डेस्क द्वारा इस नागरिक समस्या के उत्तर हेतु किया जाए।',
+        submitLabel: 'वार्ड समस्या दर्ज करें',
         submittingLabel: 'दर्ज किया जा रहा है...',
-        resetLabel: 'अन्य समस्या दर्ज करें',
-        successTitle: 'आपकी समस्या सफलतापूर्वक दर्ज हो गई है',
-        successBody:
-          'अपने क्षेत्र की समस्या साझा करने के लिए धन्यवाद। आपकी समस्या समीक्षा और आगे की कार्रवाई के लिए दर्ज कर ली गई है।',
+        resetLabel: 'एक और समस्या दर्ज करें',
+        successTitle: 'समस्या सफलतापूर्वक दर्ज हुई',
+        successBody: 'अपने क्षेत्र की समस्या साझा करने के लिए धन्यवाद। आपकी प्रविष्टि समीक्षा हेतु प्राप्त हो गई है।',
         referenceLabel: 'संदर्भ संख्या',
         errors: {
           nameRequired: 'कृपया अपना नाम दर्ज करें (कम से कम 2 अक्षर)।',
-          contactRequired: 'कृपया वैध मोबाइल नंबर या ईमेल पता दर्ज करें।',
-          contactInvalid: 'वैध 10-अंकीय भारतीय मोबाइल नंबर या ईमेल पता लिखें।',
+          contactRequired: 'कृपया मान्य मोबाइल नंबर या ईमेल पता दर्ज करें।',
+          contactInvalid: '10 अंकों का मान्य मोबाइल नंबर या ईमेल पता दर्ज करें।',
           messageRequired: 'कृपया अपनी नागरिक समस्या का विवरण लिखें।',
-          messageShort: 'कृपया कम से कम 15 अक्षर लिखें ताकि स्थान और समस्या स्पष्ट हो सके।',
-          consentRequired: 'जमा करने से पहले कृपया गोपनीयता सहमति बॉक्स चुनें।',
-          genericError: 'अभी जमा नहीं किया जा सका। कृपया विवरण जांचें और पुनः प्रयास करें।',
+          messageShort: 'कृपया कम से कम 15 अक्षर लिखें ताकि स्थान और समस्या स्पष्ट हो।',
+          consentRequired: 'सबमिट करने से पहले कृपया गोपनीयता सहमति पर टिक करें।',
+          genericError: 'अभी सबमिट नहीं हो सका। कृपया विवरण जांचकर पुनः प्रयास करें।',
         },
       },
     },
     updates: {
       kicker: 'वार्ड से समाचार',
-      heading: 'जनता अपडेट और नागरिक बुलेटिन',
-      subheading:
-        'वार्ड नं. 32 के निवासियों के लिए सत्यापित सार्वजनिक सूचनाएँ, मतदाता सलाह और वार्ड डेस्क अपडेट।',
+      heading: 'जनता अपडेट एवं नागरिक बुलेटिन',
+      subheading: 'वार्ड नं. 32 के निवासियों के लिए सत्यापित जन सूचनाएँ, मतदाता सलाह और वार्ड डेस्क अपडेट।',
       filters: [
         { key: 'all', label: 'सभी अपडेट' },
         { key: 'civic', label: 'नागरिक सूचना' },
         { key: 'voter', label: 'मतदाता सलाह' },
-        { key: 'outreach', label: 'वार्ड संपर्क' },
+        { key: 'outreach', label: 'वार्ड संवाद' },
       ],
-      readFullLabel: 'पूरी सूचना पढ़ें',
-      closeLabel: 'सूचना बंद करें',
-      editionLabel: 'वार्ड नं. 32 जन-बुलेटिन',
-      noPhotoLabel: 'लिखित सूचना — कोई फ़ोटो संलग्न नहीं',
+      readFullLabel: 'पूरा नोटिस पढ़ें',
+      closeLabel: 'बंद करें',
+      editionLabel: 'वार्ड नं. 32 जन बुलेटिन',
+      noPhotoLabel: 'दस्तावेज़ी सूचना',
       items: [
         {
           id: 'resident-concern-desk',
           imageKey: 'resident-concern-desk',
           category: 'outreach',
-          categoryLabel: 'वार्ड संपर्क',
+          categoryLabel: 'वार्ड संवाद',
           date: 'वार्ड डेस्क सूचना',
-          headline: 'सेक्टर 44 और 51 के लिए ऑनलाइन व प्रत्यक्ष निवासी समस्या डेस्क सक्रिय',
+          headline: 'सेक्टर 44 व 51 के लिए ऑनलाइन और व्यक्तिगत निवासी डेस्क प्रारंभ',
           summary:
-            'वार्ड नं. 32 के निवासी सड़क, पानी, ड्रेनेज, स्वच्छता और स्ट्रीट लाइट से जुड़ी समस्याएँ हिन्दी, पंजाबी या अंग्रेज़ी में सीधे इस पोर्टल पर दर्ज कर सकते हैं।',
+            'वार्ड नं. 32 के निवासी हिन्दी, पंजाबी या अंग्रेज़ी में सड़क, पानी, निकासी, सफ़ाई और स्ट्रीट लाइट की समस्याएँ सीधे दर्ज कर सकते हैं।',
           body: [
-            'सेक्टर 44 और सेक्टर 51 के परिवारों, वरिष्ठ नागरिकों और व्यापारियों के लिए संवाद सरल बनाने हेतु वार्ड नं. 32 निवासी डेस्क ऑनलाइन और निर्धारित समय पर समस्याएँ प्राप्त करता है।',
-            'अपनी समस्या साझा करें अनुभाग से प्रत्येक प्रविष्टि पर तुरंत संदर्भ संख्या जारी की जाती है।',
-            'निवासियों से अनुरोध है कि नागरिक समस्या दर्ज करते समय सेक्टर, ब्लॉक या सोसाइटी का नाम और नजदीकी लैंडमार्क अवश्य लिखें।',
+            'सेक्टर 44 और सेक्टर 51 के परिवारों, वरिष्ठ नागरिकों और व्यापारियों की सुविधा के लिए वार्ड नं. 32 निवासी डेस्क ऑनलाइन एवं निर्धारित समय पर उपलब्ध है।',
+            'हर मान्य प्रविष्टि पर तुरंत संदर्भ संख्या जारी की जाती है।',
           ],
-          sourceNote: 'वार्ड नं. 32 उम्मीदवार जानकारी डेस्क द्वारा जारी।',
+          sourceNote: 'वार्ड नं. 32 उम्मीदवार जानकारी डेस्क',
         },
         {
           id: 'electoral-roll-advisory',
           imageKey: 'electoral-roll-advisory',
           category: 'voter',
           categoryLabel: 'मतदाता सलाह',
-          date: 'जन-जानकारी',
-          headline: 'आधिकारिक चुनाव पोर्टल पर अपना नाम और मतदान केंद्र विवरण सत्यापित करें',
+          date: 'जन सूचना',
+          headline: 'आधिकारिक चुनाव पोर्टल पर अपना नाम व मतदान केंद्र जांचें',
           summary:
-            'सेक्टर 44 और सेक्टर 51 के पात्र मतदाताओं को सलाह दी जाती है कि वे राज्य चुनाव आयोग, चंडीगढ़ और ECI पोर्टल पर अपना मतदाता विवरण जांचें।',
+            'सेक्टर 44 और 51 के पात्र मतदाता राज्य चुनाव आयोग, चंडीगढ़ और ECI पोर्टल पर अपने मतदाता पंजीकरण की पुष्टि करें।',
           body: [
-            'मतदान दिवस पर किसी असुविधा से बचने के लिए मतदाता सूची में अपना नाम पहले से जांचना आवश्यक है।',
-            'भारत निर्वाचन आयोग के वोटर सर्विस पोर्टल (voters.eci.gov.in) या राज्य चुनाव आयोग, चंडीगढ़ (sec.chd.gov.in) पर जाकर अपना नाम, EPIC विवरण और मतदान केंद्र देखा जा सकता है।',
-            'आधिकारिक सहायता के लिए राष्ट्रीय मतदाता हेल्पलाइन 1950 पर भी संपर्क किया जा सकता है।',
+            'मतदान दिवस से पहले voters.eci.gov.in या sec.chd.gov.in पर अपना नाम, EPIC विवरण और मतदान केंद्र जांचें।',
+            'आधिकारिक सहायता के लिए राष्ट्रीय मतदाता हेल्पलाइन 1950 पर कॉल करें।',
           ],
-          sourceNote: 'आधिकारिक SEC चंडीगढ़ एवं ECI संसाधनों पर आधारित जन सलाह।',
+          sourceNote: 'आधिकारिक SEC चंडीगढ़ एवं ECI संसाधन',
         },
         {
           id: 'monsoon-drainage-checklist',
@@ -1607,179 +1560,164 @@ export const SITE_CONTENT: Record<LanguageCode, SiteContent> = {
           category: 'civic',
           categoryLabel: 'नागरिक सूचना',
           date: 'नागरिक सलाह',
-          headline: 'सेक्टर 44 व 51 में रोड गली, स्ट्रीट लाइट और पार्क रखरखाव स्थानों का संकलन',
+          headline: 'सेक्टर 44 व 51 में रोड गली, स्ट्रीट लाइट और पार्क रखरखाव का संकलन',
           summary:
-            'आंतरिक सड़कों, सोसाइटी संपर्क मार्गों और पार्कों में मरम्मत की आवश्यकता वाले स्थानों का व्यवस्थित विवरण संकलित किया जा रहा है।',
+            'आंतरिक सड़कों, सोसाइटी मार्गों और मोहल्ला पार्कों में रखरखाव संबंधी स्थानों की सूची तैयार की जा रही है।',
           body: [
-            'आंतरिक सड़कों, कार्यशील LED स्ट्रीट लाइटों और स्वच्छ स्टॉर्मवॉटर रोड गलियों के लिए सटीक स्थान की पहचान आवश्यक है।',
-            'बंद गली, खराब स्ट्रीट लाइट या क्षतिग्रस्त पार्क बेंच का विवरण नीचे दिए गए समस्या फॉर्म में दर्ज किया जा सकता है।',
-            'तत्काल नगर निगम आपात स्थिति (जैसे मुख्य पानी पाइपलाइन टूटना या विद्युत खतरा) के लिए नगर निगम चंडीगढ़ की आधिकारिक हेल्पलाइन पर भी सूचना दें।',
+            'बंद रोड गली, खराब LED लाइट या क्षतिग्रस्त पार्क बेंच की सटीक जानकारी नीचे दिए फॉर्म के माध्यम से साझा करें।',
+            'आपातकालीन नगर निगम सेवाओं के लिए सीधे MCC हेल्पलाइन से भी संपर्क करें।',
           ],
-          sourceNote: 'वार्ड नं. 32 नागरिक जानकारी बुलेटिन।',
+          sourceNote: 'वार्ड नं. 32 नागरिक बुलेटिन',
         },
       ],
     },
     gallery: {
       kicker: 'तस्वीरों में',
       heading: 'वार्ड नं. 32 की दस्तावेज़ी तस्वीरें',
-      subheading:
-        'सेक्टर 44 और सेक्टर 51 में सामुदायिक संवाद, क्षेत्र भ्रमण और जन-कार्यक्रमों की वास्तविक तस्वीरें।',
-      emptyTitle: 'मूल तस्वीरें सत्यापन और अपलोड के लिए प्रतीक्षित हैं',
-      emptyBody:
-        'तथ्यात्मक प्रमाणिकता बनाए रखने के लिए इस गैलरी में केवल वार्ड नं. 32 की सत्यापित वास्तविक तस्वीरें ही प्रदर्शित की जाती हैं। इस पोर्टल पर कोई स्टॉक या AI-निर्मित राजनीतिक फ़ोटो उपयोग नहीं की जाती।',
-      closeLightbox: 'फ़ोटो व्यूअर बंद करें',
-      previousPhoto: 'पिछली तस्वीर',
-      nextPhoto: 'अगली तस्वीर',
+      subheading: 'सेक्टर 44 और सेक्टर 51 में सामुदायिक मुलाक़ातों और जन कार्यक्रमों की प्रामाणिक तस्वीरें।',
+      emptyTitle: 'मूल तस्वीरें सत्यापन एवं अपलोड हेतु प्रतीक्षित हैं',
+      emptyBody: 'तथ्यात्मक प्रामाणिकता के लिए इस गैलरी में केवल वार्ड नं. 32 की सत्यापित वास्तविक तस्वीरें प्रदर्शित की जाती हैं।',
+      closeLightbox: 'फ़ोटो दर्शक बंद करें',
+      previousPhoto: 'पिछली फ़ोटो',
+      nextPhoto: 'अगली फ़ोटो',
     },
     voting: {
       kicker: 'मतदान जानकारी',
       heading: 'आधिकारिक चुनाव संसाधन एवं मतदाता मार्गदर्शन',
-      subheading:
-        'वार्ड नं. 32 के निवासियों के लिए वैधानिक चुनाव प्राधिकरणों के विश्वसनीय लिंक और व्यावहारिक मतदान जानकारी।',
+      subheading: 'वार्ड नं. 32 के निवासियों के लिए वैधानिक चुनाव पोर्टल लिंक और व्यावहारिक मतदान तैयारी जानकारी।',
       officialBannerTitle: 'महत्वपूर्ण अंतर: आधिकारिक प्राधिकरण बनाम उम्मीदवार जानकारी',
       officialBannerNote:
-        'चुनाव की तिथियाँ, मतदाता सूचियाँ और मतदान केंद्रों का निर्धारण केवल राज्य चुनाव आयोग, चंडीगढ़ और भारत निर्वाचन आयोग द्वारा किया जाता है। आधिकारिक तिथियों और बूथ विवरण की पुष्टि सदैव नीचे दिए गए सरकारी पोर्टलों पर करें।',
+        'चुनाव तिथियाँ, मतदाता सूचियाँ और मतदान केंद्र केवल राज्य चुनाव आयोग, चंडीगढ़ और भारतीय चुनाव आयोग द्वारा निर्धारित किए जाते हैं। कृपया नीचे दिए गए सरकारी पोर्टलों पर हमेशा पुष्टि करें।',
       officialResourcesTitle: 'आधिकारिक सरकारी एवं चुनाव पोर्टल',
       officialResources: [
         {
           authority: 'वैधानिक प्राधिकरण',
           title: 'राज्य चुनाव आयोग, चंडीगढ़',
-          description:
-            'नगर निगम चंडीगढ़ के वार्ड परिसीमन, नगर निगम चुनाव अधिसूचना, मतदाता सूची और मतदान सूचनाओं का आधिकारिक पोर्टल।',
+          description: 'नगर निगम चंडीगढ़ वार्ड सीमाएँ, चुनाव अधिसूचनाएँ, मतदाता सूचियाँ और मतदान सूचनाएँ।',
           url: 'https://sec.chd.gov.in/',
-          urlLabel: 'sec.chd.gov.in पर जाएं',
+          urlLabel: 'sec.chd.gov.in देखें',
         },
         {
-          authority: 'भारत निर्वाचन आयोग',
+          authority: 'भारतीय चुनाव आयोग',
           title: 'मतदाता सेवा पोर्टल (ECI)',
-          description:
-            'मतदाता सूची में नाम खोजें, नए पंजीकरण (फॉर्म 6), पता सुधार (फॉर्म 8) और e-EPIC डाउनलोड के लिए आधिकारिक पोर्टल।',
+          description: 'मतदाता सूची में नाम खोजें, पंजीकरण (फॉर्म 6/8) करें और e-EPIC डाउनलोड करें।',
           url: 'https://voters.eci.gov.in/',
-          urlLabel: 'voters.eci.gov.in पर जाएं',
+          urlLabel: 'voters.eci.gov.in देखें',
         },
         {
-          authority: 'नगर निगम',
+          authority: 'नगर निकाय',
           title: 'नगर निगम चंडीगढ़ (MCC)',
-          description:
-            'चंडीगढ़ नगर निगम वार्ड प्रशासन, जल आपूर्ति, स्वच्छता और नागरिक शिकायत सेवाओं हेतु आधिकारिक पोर्टल।',
+          description: 'चंडीगढ़ नगर निगम सेवाएँ, पेयजल, स्वच्छता और नागरिक शिकायत सेवाओं का आधिकारिक पोर्टल।',
           url: 'https://mcchandigarh.gov.in/',
-          urlLabel: 'mcchandigarh.gov.in पर जाएं',
+          urlLabel: 'mcchandigarh.gov.in देखें',
         },
       ],
-      guidanceTitle: 'मतदाता तैयारी चेकलिस्ट',
-      guidanceBadge: 'उम्मीदवार द्वारा जन मार्गदर्शन',
-      guidanceIntro:
-        'सेक्टर 44 और सेक्टर 51 के निवासियों के लिए मतदान की तैयारी हेतु उपयोगी चरण।',
+      guidanceTitle: 'मतदाता तैयारी जांच-सूची',
+      guidanceBadge: 'उम्मीदवार द्वारा प्रदत्त जन मार्गदर्शन',
+      guidanceIntro: 'सेक्टर 44 और सेक्टर 51 के मतदाताओं के लिए मतदान से पूर्व उपयोगी चरण।',
       checklist: [
         {
-          title: 'वार्ड नं. 32 की मतदाता सूची में अपना नाम जांचें',
-          detail:
-            'मतदाता पहचान पत्र (EPIC) होने पर भी मतदान दिवस से पूर्व ऑनलाइन जांचें कि आपका नाम वार्ड नं. 32 की सक्रिय मतदाता सूची में दर्ज है।',
+          title: 'वार्ड नं. 32 मतदाता सूची में अपना नाम जांचें',
+          detail: 'मतदान दिवस से पहले ऑनलाइन सुनिश्चित करें कि आपका नाम सक्रिय वार्ड नं. 32 मतदाता सूची में दर्ज है।',
         },
         {
-          title: 'मान्य फ़ोटो पहचान पत्र साथ रखें',
-          detail:
-            'अपना मतदाता पहचान पत्र (EPIC) या चुनाव आयोग द्वारा मान्य वैकल्पिक फ़ोटो पहचान पत्र (जैसे आधार कार्ड, पासपोर्ट या ड्राइविंग लाइसेंस) साथ ले जाएं।',
+          title: 'मान्य फ़ोटो पहचान पत्र साथ ले जाएं',
+          detail: 'अपना वोटर आईडी (EPIC) या चुनाव आयोग द्वारा अनुमत पहचान पत्र (आधार, पासपोर्ट, ड्राइविंग लाइसेंस) साथ रखें।',
         },
         {
-          title: 'अपना मतदान केंद्र और भाग संख्या जांचें',
-          detail:
-            'मतदाता पर्ची या आधिकारिक SEC/ECI पोर्टल पर सेक्टर 44 या 51 में अपने निर्धारित मतदान केंद्र की पुष्टि करें।',
+          title: 'अपना निर्धारित मतदान केंद्र एवं भाग संख्या जांचें',
+          detail: 'वोटर पर्ची या SEC/ECI पोर्टल के माध्यम से सेक्टर 44 या 51 में अपना सटीक मतदान केंद्र देखें।',
         },
         {
-          title: 'वरिष्ठ नागरिक एवं दिव्यांग मतदाता सुविधा',
-          detail:
-            'चुनाव आयोग के नियमों के अनुसार मतदान केंद्रों पर रैंप, व्हीलचेयर और प्राथमिकता कतार की सुविधा उपलब्ध होती है।',
+          title: 'वरिष्ठ नागरिक एवं दिव्यांग सहायता',
+          detail: 'चुनाव आयोग मानकों के अनुसार मतदान केंद्रों पर रैंप, व्हीलचेयर और प्राथमिकता कतार की व्यवस्था रहती है।',
         },
       ],
       helplineTitle: 'राष्ट्रीय मतदाता हेल्पलाइन (आधिकारिक ECI)',
       helplineNumber: '1950',
-      helplineNote:
-        'मतदाता पंजीकरण और मतदाता सूची से जुड़े प्रश्नों हेतु भारत निर्वाचन आयोग की टोल-फ्री हेल्पलाइन।',
+      helplineNote: 'मतदाता पंजीकरण व सूची संबंधी प्रश्नों के लिए भारतीय चुनाव आयोग की टोल-फ्री हेल्पलाइन।',
     },
     faq: {
       kicker: 'अक्सर पूछे जाने वाले प्रश्न',
-      heading: 'वार्ड नं. 32 और इस पोर्टल से जुड़े सामान्य प्रश्न',
-      subheading:
-        'वार्ड क्षेत्र, समस्या पंजीकरण, भाषा विकल्प और आधिकारिक मतदाता सत्यापन पर स्पष्ट उत्तर।',
+      heading: 'वार्ड नं. 32 व इस पोर्टल से जुड़े सामान्य प्रश्न',
+      subheading: 'वार्ड क्षेत्र, समस्या दर्ज करने, भाषा विकल्पों और आधिकारिक मतदाता सत्यापन से जुड़े स्पष्ट उत्तर।',
       items: [
         {
           id: 'faq-sectors',
-          question: 'चंडीगढ़ के कौन से क्षेत्र वार्ड नं. 32 के अंतर्गत आते हैं?',
+          question: 'वार्ड नं. 32 में चंडीगढ़ के कौन-से क्षेत्र शामिल हैं?',
           answer:
-            'नगर निगम चंडीगढ़ का वार्ड नं. 32 मुख्य रूप से सेक्टर 44 और सेक्टर 51 को सम्मिलित करता है, जिसमें आवासीय मकान, कोऑपरेटिव सोसाइटियाँ, CHB परिसर, स्थानीय बाज़ार और पार्क शामिल हैं। सटीक वार्ड सीमा की पुष्टि राज्य चुनाव आयोग, चंडीगढ़ की वेबसाइट पर की जा सकती है।',
+            'नगर निगम चंडीगढ़ के वार्ड नं. 32 में मुख्य रूप से सेक्टर 44 और सेक्टर 51 के आवासीय पॉकेट, कोऑपरेटिव सोसाइटियाँ, बाज़ार और पार्क शामिल हैं।',
         },
         {
           id: 'faq-submit-concern',
-          question: 'सेक्टर 44 या सेक्टर 51 की नागरिक समस्या कैसे दर्ज करें?',
+          question: 'सेक्टर 44 या सेक्टर 51 में नागरिक समस्या कैसे दर्ज करें?',
           answer:
-            'इस पृष्ठ पर "अपनी समस्या साझा करें" फॉर्म का उपयोग करें। अपना क्षेत्र और श्रेणी चुनें तथा स्पष्ट स्थान विवरण लिखें। सबमिट करने पर आपको तुरंत संदर्भ संख्या प्राप्त होगी।',
+            'इस पृष्ठ पर "अपनी समस्या साझा करें" फॉर्म का उपयोग करें। अपना क्षेत्र व श्रेणी चुनें और स्पष्ट स्थान विवरण दें; आपको तुरंत संदर्भ संख्या प्राप्त होगी।',
         },
         {
           id: 'faq-privacy',
-          question: 'समस्या दर्ज करने पर मेरी व्यक्तिगत संपर्क जानकारी का उपयोग कैसे होता है?',
+          question: 'समस्या दर्ज करने पर मेरी संपर्क जानकारी कैसे सुरक्षित रहती है?',
           answer:
-            'केवल आपका नाम, फ़ोन या ईमेल, क्षेत्र और समस्या का विवरण लिया जाता है। इसका उपयोग केवल आपकी नागरिक समस्या के समाधान और उत्तर देने के लिए किया जाता है।',
+            'हम केवल आपका नाम, फ़ोन या ईमेल, क्षेत्र और समस्या विवरण एकत्र करते हैं, जिसका उपयोग केवल आपकी समस्या के अनुवर्तन और उत्तर के लिए किया जाता है।',
         },
         {
           id: 'faq-official-dates',
-          question: 'आधिकारिक चुनाव तिथियाँ और मेरा मतदान केंद्र कहाँ देख सकते हैं?',
+          question: 'आधिकारिक चुनाव तिथियाँ और मतदान केंद्र कहाँ देखें?',
           answer:
-            'सभी आधिकारिक चुनाव तिथियाँ, मतदाता सूचियाँ और मतदान केंद्र केवल राज्य चुनाव आयोग, चंडीगढ़ (sec.chd.gov.in) और भारत निर्वाचन आयोग (voters.eci.gov.in) द्वारा प्रकाशित किए जाते हैं।',
+            'सभी आधिकारिक चुनाव कार्यक्रम और मतदान केंद्र राज्य चुनाव आयोग, चंडीगढ़ (sec.chd.gov.in) और भारतीय चुनाव आयोग (voters.eci.gov.in) द्वारा प्रकाशित किए जाते हैं।',
         },
         {
           id: 'faq-languages',
-          question: 'क्या यह वेबसाइट हिन्दी, पंजाबी और अंग्रेज़ी में उपलब्ध है?',
+          question: 'क्या यह वेबसाइट हिन्दी और पंजाबी में उपलब्ध है?',
           answer:
-            'हाँ। आप शीर्ष बार या मोबाइल मेन्यू के भाषा विकल्प से किसी भी समय अंग्रेज़ी, पंजाबी और हिन्दी के बीच स्विच कर सकते हैं।',
+            'हाँ। आप शीर्ष पट्टी या मोबाइल मेन्यू के भाषा चयनकर्ता से किसी भी समय अंग्रेज़ी, पंजाबी और हिन्दी के बीच स्विच कर सकते हैं।',
         },
         {
           id: 'faq-official-mcc',
           question: 'क्या यह पोर्टल नगर निगम चंडीगढ़ की आधिकारिक हेल्पलाइन का विकल्प है?',
           answer:
-            'नहीं। यह वार्ड नं. 32 का उम्मीदवार जन-जानकारी और निवासी संवाद पोर्टल है। आपातकालीन नगर निगम सेवाओं के लिए सीधे नगर निगम चंडीगढ़ (MCC) से भी संपर्क करें।',
+            'नहीं। यह वार्ड नं. 32 के लिए उम्मीदवार जन-जानकारी और निवासी संवाद पोर्टल है। आपातकालीन नगर निगम सेवाओं के लिए सीधे MCC हेल्पलाइन से भी संपर्क करें।',
         },
       ],
     },
     contact: {
       kicker: 'संपर्क एवं संवाद',
-      heading: 'वार्ड नं. 32 डेस्क से संपर्क करें',
-      subheading:
-        'सेक्टर 44 और सेक्टर 51 में नागरिक चर्चा, RWA बैठक या क्षेत्र की समस्याओं के अनुवर्तन हेतु संपर्क करें।',
-      officeTitle: 'वार्ड कार्यालय और जन डेस्क विवरण',
+      heading: 'वार्ड नं. 32 डेस्क से जुड़ें',
+      subheading: 'सेक्टर 44 और सेक्टर 51 में नागरिक चर्चा, RWA बैठक या समस्या अनुवर्तन के लिए संपर्क करें।',
+      officeTitle: 'वार्ड कार्यालय एवं जन डेस्क विवरण',
       officeRows: [
-        { label: 'उम्मीदवार', value: 'लकिश (शिरोमणि अकाली दल)' },
-        { label: 'क्षेत्र / वार्ड', value: 'वार्ड नं. 32 — सेक्टर 44 और सेक्टर 51, चंडीगढ़' },
+        { label: 'उम्मीदवार', value: 'लकिश (शिरोमणि अकाली दल एवं भाजपा)' },
+        { label: 'वार्ड / क्षेत्र', value: 'वार्ड नं. 32 — सेक्टर 44 एवं सेक्टर 51, चंडीगढ़' },
         { label: 'जन डेस्क समय', value: 'सोमवार से शनिवार, सुबह 10:00 – शाम 6:00' },
         { label: 'ईमेल संपर्क', value: 'contact@lakishward32.in' },
         { label: 'वार्ड डेस्क क्षेत्र', value: 'वार्ड नं. 32 संपर्क डेस्क, सेक्टर 44 / सेक्टर 51, चंडीगढ़' },
       ],
       channelsTitle: 'सीधे संपर्क माध्यम',
       channelsNote:
-        'सड़क, पानी, ड्रेनेज या स्ट्रीट लाइट जैसी लिखित नागरिक समस्याओं के लिए कृपया ऑनलाइन फॉर्म का उपयोग करें ताकि संदर्भ संख्या स्वचालित रूप से जारी हो सके।',
+        'सड़क, पानी, ड्रेनेज या स्ट्रीट लाइट जैसी लिखित समस्याओं के लिए कृपया ऑनलाइन फॉर्म का उपयोग करें ताकि संदर्भ संख्या स्वतः जारी हो सके।',
       socialHeading: 'आधिकारिक संवाद लिंक',
-      directConcernCta: 'समस्या पंजीकरण फॉर्म खोलें',
+      directConcernCta: 'समस्या दर्ज करने का फॉर्म खोलें',
     },
     footer: {
       aboutSummary:
-        'लकिश (शिरोमणि अकाली दल), वार्ड नं. 32 (सेक्टर 44 और 51), चंडीगढ़ के लिए आधिकारिक उम्मीदवार एवं जन-जानकारी पोर्टल।',
+        'लकिश (संयुक्त उम्मीदवार — शिरोमणि अकाली दल एवं भाजपा), वार्ड नं. 32 (सेक्टर 44 एवं 51), चंडीगढ़ के लिए आधिकारिक उम्मीदवार एवं जन-जानकारी पोर्टल।',
       quickLinksTitle: 'त्वरित नेविगेशन',
       wardResourcesTitle: 'वार्ड एवं चुनाव लिंक',
       contactTitle: 'वार्ड नं. 32 डेस्क',
       privacyLink: 'गोपनीयता नीति',
-      disclaimerLink: 'जन-जानकारी अस्वीकरण',
+      disclaimerLink: 'जन सूचना अस्वीकरण',
       copyright: '© 2026 लकिश — वार्ड नं. 32, चंडीगढ़। सर्वाधिकार सुरक्षित।',
       privacyModalTitle: 'गोपनीयता नीति',
       privacyModalParagraphs: [
-        'यह पोर्टल व्यक्तिगत संपर्क विवरण केवल तब एकत्र करता है जब कोई निवासी स्वेच्छा से समस्या फॉर्म जमा करता है।',
-        'केवल नाम, फ़ोन या ईमेल, क्षेत्र, श्रेणी और समस्या का विवरण लिया जाता है। कोई वित्तीय या आधार विवरण नहीं मांगा जाता।',
-        'दर्ज विवरण का उपयोग केवल वार्ड नं. 32 की नागरिक समस्याओं के उत्तर और समन्वय हेतु किया जाता है।',
+        'यह पोर्टल व्यक्तिगत संपर्क विवरण केवल तभी एकत्र करता है जब कोई निवासी स्वेच्छा से समस्या फॉर्म सबमिट करता है।',
+        'एकत्र विवरण केवल नाम, फ़ोन या ईमेल, क्षेत्र, श्रेणी और समस्या विवरण तक सीमित हैं।',
+        'सबमिट किए गए विवरणों का उपयोग केवल वार्ड नं. 32 की नागरिक समस्या के उत्तर और समन्वय के लिए किया जाता है।',
       ],
-      disclaimerModalTitle: 'जन-जानकारी अस्वीकरण',
+      disclaimerModalTitle: 'जन सूचना अस्वीकरण',
       disclaimerModalParagraphs: [
-        'यह वेबसाइट शिरोमणि अकाली दल से जुड़े वार्ड नं. 32, चंडीगढ़ का उम्मीदवार जन-जानकारी पोर्टल है।',
-        'यह नगर निगम चंडीगढ़ (MCC), राज्य चुनाव आयोग, चंडीगढ़ या भारत निर्वाचन आयोग की आधिकारिक सरकारी वेबसाइट नहीं है।',
-        'आधिकारिक मतदान तिथियों, मतदाता सूची और सरकारी अधिसूचनाओं की पुष्टि सदैव संबंधित सरकारी पोर्टलों पर करें।',
+        'यह वेबसाइट शिरोमणि अकाली दल एवं भाजपा की संयुक्त उम्मीदवार, वार्ड नं. 32, चंडीगढ़ का जन-जानकारी पोर्टल है।',
+        'यह नगर निगम चंडीगढ़ (MCC), राज्य चुनाव आयोग, चंडीगढ़ या भारतीय चुनाव आयोग की आधिकारिक सरकारी वेबसाइट नहीं है।',
+        'आधिकारिक चुनाव तिथियों, मतदाता सूची और अधिसूचनाओं की पुष्टि हमेशा सरकारी पोर्टलों पर करें।',
       ],
       closeModal: 'बंद करें',
     },

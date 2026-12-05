@@ -22,7 +22,7 @@ function buildStructuredData() {
         '@type': 'WebPage',
         '@id': `${SITE_URL}/#webpage`,
         url: `${SITE_URL}/`,
-        name: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal',
+        name: 'Lakish — Ward No. 32, Chandigarh | Shiromani Akali Dal & BJP',
         description: en.hero.intro,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#person` },
