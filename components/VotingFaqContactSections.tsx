@@ -74,7 +74,7 @@ export default function VotingFaqContactSections({
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
           <div className="flex flex-col justify-between gap-4 border-b border-[#FDBA74]/60 pb-7 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
+              <p className="kicker font-extrabold text-[#C2410C]">
                 {content.voting.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -234,7 +234,7 @@ export default function VotingFaqContactSections({
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
             <div className="lg:col-span-4">
-              <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
+              <p className="kicker font-extrabold text-[#C2410C]">
                 {content.faq.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -300,11 +300,11 @@ export default function VotingFaqContactSections({
       </section>
 
       {/* Contact Band directly above Deep Navy Footer — Rich BJP Saffron & Deep Navy Alliance Accent */}
-      <section id="contact" className="bg-[#10245C] text-white border-t-4 border-[#FF6B00]">
+      <section id="contact" className="phulkari-texture bg-[#10245C] text-white border-t-4 border-[#FF6B00]">
         <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 md:px-10 lg:px-16 lg:py-20 xl:px-20">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
-              <p className="text-[14px] font-extrabold tracking-wide text-[#FF8A00]">
+              <p className="kicker font-extrabold text-[#FF8A00]">
                 {content.contact.kicker}
               </p>
               <h2 className="mt-1.5 text-[clamp(1.625rem,2.4vw,2.125rem)] font-extrabold text-white leading-tight">

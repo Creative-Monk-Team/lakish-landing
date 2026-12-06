@@ -72,7 +72,7 @@ export default function GalleryMediaSection({
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
           <div className="flex flex-col justify-between gap-4 border-b border-[#FDBA74]/60 pb-7 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
+              <p className="kicker font-extrabold text-[#C2410C]">
                 {content.gallery.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">

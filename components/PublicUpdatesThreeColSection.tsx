@@ -66,7 +66,7 @@ export default function PublicUpdatesThreeColSection({
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
           <div className="flex flex-col justify-between gap-5 border-b border-[#FDBA74]/60 pb-7 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
+              <p className="kicker font-extrabold text-[#C2410C]">
                 {content.updates.editionLabel} · {content.updates.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -176,17 +176,17 @@ export default function PublicUpdatesThreeColSection({
       {/* 2. Know Your Ward — Ward No. 32: Sector 44 & Sector 51 */}
       <section
         id="ward-info"
-        className="relative w-full bg-[#10245C] text-white py-14 sm:py-16 lg:py-24"
+        className="phulkari-texture relative w-full bg-[#10245C] text-white py-14 sm:py-16 lg:py-24"
       >
         <div
-          className="absolute inset-x-0 top-0 h-[4px] bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+          className="absolute inset-x-0 top-0 phulkari-band"
           aria-hidden="true"
         />
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
           {/* Header */}
           <div className="flex flex-col justify-between gap-5 border-b border-white/20 pb-8 lg:flex-row lg:items-end">
             <div>
-              <p className="text-[14px] font-extrabold tracking-wide text-[#FF8A00] sm:text-[15px]">
+              <p className="kicker font-extrabold text-[#FF8A00]">
                 {content.wardInfo.kicker}
               </p>
               <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-white leading-[1.14] text-balance">

@@ -41,7 +41,7 @@ export default function Footer({ content, partyLogo, bjpLogo }: FooterProps) {
       {/* Spacious 4-Column Deep Navy Footer with BJP Saffron & Green Alliance Accent */}
       <footer className="bg-[#081735] text-[#E2E8F0]">
         <div
-          className="h-[4px] w-full bg-gradient-to-r from-[#FF6B00] via-[#FF8A00] to-[#138808]"
+          className="phulkari-band w-full"
           aria-hidden="true"
         />
         <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 md:px-10 lg:px-16 lg:py-24 xl:px-20">

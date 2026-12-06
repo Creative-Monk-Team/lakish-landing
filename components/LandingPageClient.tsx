@@ -21,6 +21,7 @@ import ConcernSection from './ConcernSection';
 import VotingFaqContactSections from './VotingFaqContactSections';
 import Footer from './Footer';
 import SiteEnhancements from './SiteEnhancements';
+import PriorityTicker from './PriorityTicker';
 
 interface LandingPageClientProps {
   assets: SiteAssetManifest;
@@ -121,6 +122,9 @@ export default function LandingPageClient({ assets }: LandingPageClientProps) {
           heroMobilePortrait={assets.heroMobilePortrait}
           heroAvenuePhoto={assets.wardPhotos.heroAvenue}
         />
+
+        {/* Scrolling civic priorities */}
+        <PriorityTicker content={content} />
 
         {/* Know Your Candidate — Editorial Biography Section */}
         <KnowYourCandidateSection

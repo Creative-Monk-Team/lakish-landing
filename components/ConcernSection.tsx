@@ -237,13 +237,13 @@ export default function ConcernSection({
     /* Share Your Concern — Spacious 2-Column Editorial Layout with 52px Inputs & 24px Field Spacing */
     <section
       id="concern"
-      className="bg-[#FFF9F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
+      className="phulkari-texture bg-[#FFF9F3] py-14 sm:py-16 lg:py-24 xl:py-[104px] border-b border-[#E5E7EB]"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14 xl:gap-16">
           {/* Left 5 Cols: Editorial Introduction, Steps & Privacy Information */}
           <div className="lg:col-span-5">
-            <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
+            <p className="kicker font-extrabold text-[#C2410C]">
               {content.concern.kicker}
             </p>
             <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">

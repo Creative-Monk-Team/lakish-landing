@@ -39,7 +39,7 @@ export function KnowYourCandidateSection({
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,55fr)_minmax(0,45fr)] lg:gap-14 xl:gap-20">
           {/* Left 55%: Complete Biography + Readable Information Rows */}
           <div>
-            <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
+            <p className="kicker font-extrabold text-[#C2410C]">
               {content.about.kicker}
             </p>
             <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">
@@ -117,18 +117,18 @@ export function KnowYourCandidateSection({
               </figure>
 
               {/* Official Election Symbol — Balance (Tarazu) */}
-              <div className="flex items-center gap-5 rounded-[4px] border border-[#FDBA74]/70 bg-[#FFF8F1] px-5 py-4 sm:px-6 sm:py-5">
+              <div className="phulkari-texture flex items-center gap-6 overflow-hidden rounded-[8px] bg-[#10245C] px-6 py-5 text-white shadow-[0_14px_34px_rgba(16,36,92,0.22)] sm:px-7 sm:py-6">
                 <div
-                  className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-[#FF6B00]/50 bg-white text-[#C2410C]"
+                  className="ml-1 flex h-14 w-14 shrink-0 rotate-45 items-center justify-center rounded-[8px] bg-[#FF6B00] shadow-[0_8px_22px_rgba(255,107,0,0.35)]"
                   aria-hidden="true"
                 >
-                  <Scale className="h-7 w-7" strokeWidth={1.9} />
+                  <Scale className="h-7 w-7 -rotate-45 text-white" strokeWidth={2} />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#138808] sm:text-[13px]">
+                  <p className="text-[12px] font-extrabold uppercase tracking-[0.14em] text-[#FFB600] sm:text-[13px]">
                     {symbolCopy.kicker}
                   </p>
-                  <p className="mt-0.5 text-[22px] font-extrabold tracking-tight text-[#10245C] sm:text-[26px] leading-tight">
+                  <p className="font-display mt-0.5 text-[24px] font-extrabold tracking-tight text-white sm:text-[28px] leading-tight">
                     {symbolCopy.name}
                   </p>
                 </div>
@@ -161,7 +161,7 @@ export function ProfileHorizontalBand({ content }: ProfileHorizontalBandProps) {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 md:px-10 lg:px-16 xl:px-20">
         <div className="mb-12 flex flex-col justify-between gap-4 border-b border-[#DCE2EA] pb-7 lg:flex-row lg:items-end">
           <div>
-            <p className="text-[14px] font-extrabold tracking-wide text-[#C2410C] sm:text-[15px]">
+            <p className="kicker font-extrabold text-[#C2410C]">
               {content.profileLedger.kicker}
             </p>
             <h2 className="mt-2 text-[clamp(2rem,3vw,2.75rem)] font-extrabold tracking-tight text-[#10245C] leading-[1.14] text-balance">

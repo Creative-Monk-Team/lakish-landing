@@ -50,3 +50,129 @@ body {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Visual identity
+   ------------------------------------------------------------------ */
+
+:root {
+  /* Phulkari-style diamond chain, used for the saffron/green accent bands */
+  --phulkari-chain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cpath d='M9 0l5 5-5 5-5-5z' fill='%23FFF4D6' fill-opacity='.9'/%3E%3Cpath d='M9 2.6l2.4 2.4L9 7.4 6.6 5z' fill='%23B4400B'/%3E%3Ccircle cx='0' cy='5' r='1.2' fill='%23FFF4D6' fill-opacity='.75'/%3E%3Ccircle cx='18' cy='5' r='1.2' fill='%23FFF4D6' fill-opacity='.75'/%3E%3C/svg%3E");
+  /* Larger embroidery lattice for dark sections */
+  --phulkari-lattice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23FFB600' stroke-opacity='.075' stroke-width='1.2'%3E%3Cpath d='M32 4l28 28-28 28L4 32z'/%3E%3Cpath d='M32 16l16 16-16 16-16-16z'/%3E%3C/g%3E%3Cpath d='M32 27l5 5-5 5-5-5z' fill='%23FF8A00' fill-opacity='.13'/%3E%3Cpath d='M0 27l5 5-5 5zM64 27l-5 5 5 5zM32 0l5 5h-10zM32 64l5-5h-10z' fill='%23FFB600' fill-opacity='.08'/%3E%3C/svg%3E");
+}
+
+/* Headings use the Anek display face in the visitor's script */
+main :is(h1, h2, h3),
+.font-display {
+  font-family: var(--font-display-latin), var(--font-mukta), sans-serif;
+  font-stretch: 92%;
+}
+
+.lang-hi main :is(h1, h2, h3),
+.lang-hi .font-display {
+  font-family: var(--font-display-devanagari), var(--font-display-latin), var(--font-devanagari), sans-serif;
+}
+
+.lang-pa main :is(h1, h2, h3),
+.lang-pa .font-display {
+  font-family: var(--font-display-gurmukhi), var(--font-display-latin), var(--font-gurmukhi), sans-serif;
+}
+
+main h2 {
+  letter-spacing: -0.015em;
+}
+
+.font-condensed {
+  font-stretch: 78%;
+}
+
+/* Section kicker: small saffron + green diamonds before the label */
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  font-size: 12.5px !important;
+}
+
+.kicker::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: #ff6b00;
+  transform: rotate(45deg);
+  box-shadow: 9px -9px 0 -1px #138808;
+  margin-right: 9px;
+}
+
+.lang-hi .kicker,
+.lang-pa .kicker {
+  letter-spacing: 0.02em;
+  font-size: 14px !important;
+}
+
+/* Saffron-to-green accent band with an embroidered diamond chain */
+.phulkari-band {
+  height: 10px;
+  background-image:
+    var(--phulkari-chain),
+    linear-gradient(90deg, #ff6b00, #ff8a00 55%, #138808);
+  background-repeat: repeat-x, no-repeat;
+  background-position: center, 0 0;
+  background-size: 18px 10px, 100% 100%;
+}
+
+.phulkari-texture {
+  background-image: var(--phulkari-lattice);
+  background-size: 64px 64px;
+}
+
+/* Outlined numerals for the priorities list */
+.numeral-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 182, 0, 0.6);
+}
+
+/* Scrolling priorities ticker */
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 55s linear infinite;
+}
+
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hand-drawn underline under the candidate name */
+.name-swash path {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: swash 1.1s 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes swash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+  .name-swash path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

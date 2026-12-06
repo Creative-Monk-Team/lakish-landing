@@ -162,17 +162,24 @@ export default function Header({
                 {content.candidateName}
               </div>
               <div className="mt-0.5 flex items-center gap-1.5 text-[12px] font-bold sm:text-[13px]">
-                <span className="text-[#C2410C]">
+                <span className="whitespace-nowrap text-[#C2410C]">
                   {language === 'pa'
                     ? 'ਵਾਰਡ ਨੰ. 32'
                     : language === 'hi'
                       ? 'वार्ड नं. 32'
                       : 'Ward No. 32'}
                 </span>
-                <span className="text-[#94A3B8]" aria-hidden="true">
+                {/* Hindi/Punjabi party names are longer: on narrow phones the logos
+                    beside the name already show the alliance, so drop the text. */}
+                <span
+                  className={`text-[#94A3B8] ${language === 'en' ? '' : 'max-[430px]:hidden'}`}
+                  aria-hidden="true"
+                >
                   ·
                 </span>
-                <span className="text-[#138808]">
+                <span
+                  className={`whitespace-nowrap text-[#138808] ${language === 'en' ? '' : 'max-[430px]:hidden'}`}
+                >
                   {language === 'pa'
                     ? 'ਅਕਾਲੀ ਦਲ – ਭਾਜਪਾ'
                     : language === 'hi'

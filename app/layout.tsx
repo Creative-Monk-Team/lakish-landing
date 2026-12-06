@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import {
+  Anek_Devanagari,
+  Anek_Gurmukhi,
+  Anek_Latin,
   Mukta,
   Noto_Sans_Gurmukhi,
   Noto_Sans_Devanagari,
@@ -27,6 +30,32 @@ const notoDevanagari = Noto_Sans_Devanagari({
   subsets: ['devanagari'],
   weight: ['400', '600', '700'],
   variable: '--font-devanagari',
+  display: 'swap',
+  preload: false,
+});
+
+// Display face for headings: Anek has matching Latin, Devanagari and Gurmukhi
+// cuts with a width axis, so the three language versions share one voice.
+const anekLatin = Anek_Latin({
+  subsets: ['latin'],
+  axes: ['wdth'],
+  variable: '--font-display-latin',
+  display: 'swap',
+  preload: true,
+});
+
+const anekDevanagari = Anek_Devanagari({
+  subsets: ['devanagari'],
+  axes: ['wdth'],
+  variable: '--font-display-devanagari',
+  display: 'swap',
+  preload: false,
+});
+
+const anekGurmukhi = Anek_Gurmukhi({
+  subsets: ['gurmukhi'],
+  axes: ['wdth'],
+  variable: '--font-display-gurmukhi',
   display: 'swap',
   preload: false,
 });
@@ -99,7 +128,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${mukta.variable} ${notoGurmukhi.variable} ${notoDevanagari.variable} scroll-smooth`}
+      className={`${mukta.variable} ${notoGurmukhi.variable} ${notoDevanagari.variable} ${anekLatin.variable} ${anekDevanagari.variable} ${anekGurmukhi.variable} scroll-smooth`}
     >
       <body
         suppressHydrationWarning
